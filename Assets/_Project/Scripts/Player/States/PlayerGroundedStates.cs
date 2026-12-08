@@ -1,3 +1,5 @@
+using KeeperOfMemories.Core;
+
 namespace KeeperOfMemories.Player
 {
     /// <summary>
@@ -61,6 +63,8 @@ namespace KeeperOfMemories.Player
 
     public sealed class PlayerRunState : PlayerGroundedState
     {
+        private const float FootstepSeconds = 0.28f;
+
         public PlayerRunState(PlayerController player) : base(player) { }
 
         public override PlayerStateId Id => PlayerStateId.Run;
@@ -79,6 +83,11 @@ namespace KeeperOfMemories.Player
 
             Player.FaceInput();
             Player.SetVelocity(Player.MoveX * Player.Movement.runSpeed, Player.ComputeVerticalVelocity(false));
+
+            // Un paso cada FootstepSeconds (el primero no coincide con el sonido de aterrizar).
+            int stepTicks = Player.SecondsToTicks(FootstepSeconds);
+            if (stepTicks > 0 && TicksInState % stepTicks == 0)
+                PlayerEvents.RaiseAction(PlayerAction.Footstep, Player.transform.position);
         }
     }
 }

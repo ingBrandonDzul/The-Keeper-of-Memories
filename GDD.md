@@ -133,6 +133,8 @@ Para diseñar niveles: un hueco que se cruza con salto a máxima velocidad mide 
 | Feature | Estado | Alcance | Resumen | Código |
 |---|---|---|---|---|
 | Movimiento del jugador | in progress | MVP | Máquina de estados con física estilo Castlevania; respawn en checkpoint | [Player/](Assets/_Project/Scripts/Player/) |
+| Pluma de Luz | done | MVP | Arma a distancia (I / clic derecho): pluma dorada recta, 8 de daño, 0,4 s de espera, apunta ±30° con Arriba/Abajo (R(θ)) | [PlayerRangedAttack](Assets/_Project/Scripts/Player/PlayerRangedAttack.cs), [LightQuillProjectile](Assets/_Project/Scripts/Player/LightQuillProjectile.cs) |
+| Ascensión del Guardián | done | MVP | Transformación (Q) con la Resonancia llena: 15 s, escala ×1,15 con rebote, aura escalada T(c)·S·T(−c), runas en órbita elíptica, estelas, onda de luz; daño ×1,5, velocidad +25 %/+20 %, daño recibido ×0,5, tres plumas perforantes | [PlayerTransformation](Assets/_Project/Scripts/Player/PlayerTransformation.cs), [ResonanceMeterUI](Assets/_Project/Scripts/UI/ResonanceMeterUI.cs) |
 | Combo y hitstop | in progress | MVP | Tres golpes con fases e *hitstop* por evento; velocidad de ataque escalable | [PlayerCombat](Assets/_Project/Scripts/Player/PlayerCombat.cs), [HitStopController](Assets/_Project/Scripts/Combat/HitStopController.cs) |
 | Libros Malditos y memorias | in progress | MVP | `MemorySO` + `MemoryManager` + `CursedTome` + `MemorySeal` con disolución animada | [Memories/](Assets/_Project/Scripts/Memories/) |
 | Transformaciones geométricas 2D | in progress | MVP | Matrices homogéneas 3×3 (T·R·S): plataformas, libros, proyectiles, engranajes, runas, páginas orbitales, hojas y escalado del jefe | [GeometricTransform2D](Assets/_Project/Scripts/Core/GeometricTransform2D.cs) |
@@ -145,7 +147,7 @@ Para diseñar niveles: un hueco que se cruza con salto a máxima velocidad mide 
 | UI y HUD | in progress | MVP | Vida, contadores, iconos de habilidad, minimapa por nivel, diálogos, avisos, pausa, barra del jefe | [UI/](Assets/_Project/Scripts/UI/) |
 | Enemigos | in progress | MVP | Centinela (patrulla), Bibliotecario Espectral (dispara tinta), Caballero Gárgola (carga y salto) | [Enemies/](Assets/_Project/Scripts/Enemies/) |
 | Jefe: Devorador de Memorias | in progress | MVP | Tajo, invocación en anillo y acercamiento; fase 2 al 50 % (escala ×2, tinte carmesí, temblor) | [MemoryDevourer](Assets/_Project/Scripts/Enemies/MemoryDevourer.cs) |
-| Audio | in progress | MVP | Música con *crossfade*, 18 SFX enganchados a eventos; todo sintetizado | [Audio/](Assets/_Project/Scripts/Audio/), [generate_audio_assets.py](Tools/generate_audio_assets.py) |
+| Audio | in progress | MVP | Música con *crossfade* (el jefe cambia de tema en la fase 2), 36 SFX enganchados a eventos, gritos del Guardián y gruñidos del jefe por síntesis de formantes; todo sintetizado | [Audio/](Assets/_Project/Scripts/Audio/), [generate_audio_assets.py](Tools/generate_audio_assets.py) |
 | Construcción automática | in progress | MVP | `Tools › Keeper of Memories › Build Full Game Setup` | [KeeperGameBuilder](Assets/_Project/Scripts/Editor/KeeperGameBuilder.cs) |
 | Guardado en disco | idea | later | `MemoryManager.CaptureState` ya serializa; `PlayerProgress` vive en memoria | — |
 | Mapa del castillo | idea | later | Mapa por salas que se revela al explorar | — |
@@ -157,7 +159,7 @@ Versión jugable de principio a fin, más corta que el castillo completo descrit
 
 | Escena | Contenido |
 |---|---|
-| `MainMenu` | Fondo gótico 640×360, título flotante, JUGAR / CRÉDITOS / SALIR. Panel de créditos: Materia Graficación; Alumno / Desarrollador Brandon Isai Dzul Cupul; Docente / Maestra Ysenia; Proyecto The Keeper of Memories (2026) |
+| `MainMenu` | Fondo gótico 640×360, título flotante, JUGAR / CRÉDITOS / SALIR. Panel de créditos: Materia Graficación; Alumno / Desarrollador Brandon Isai Dzul Cupul; Voz del Guardián hecha por el Mtro. Leonel Pech May; Docente de la materia Genny Yesenia Cetina Marrufo; Proyecto The Keeper of Memories (2026) |
 | `IntroStory` | 4 ilustraciones con paneo y zoom, texto a máquina, música melancólica, botón Saltar |
 | `Castle_Demo` (Nivel 1) | Archivos. Libros I y II, Sello que pide *La promesa* (MEM_02), Archivista Ciego, 3 velas, plataforma móvil sobre el pozo, portal |
 | `Level2_ClockworkScriptorium` | Engranajes, 3 plataformas móviles, 3 Espectros, 2 Gárgolas que guardan los Libros III y IV, Eco de Ella, Sello de Resonancia, portal |
@@ -204,3 +206,7 @@ Transformaciones visibles: **traslación** (plataformas oscuras, libros flotante
 **0.3 (2026-12-08):** selector de dificultad en el menú, Amuleto de Tinta (nuevo ítem modelado en Blender) y el texto del diálogo se ajusta solo a la caja.
 
 **0.4 (2026-12-08):** corregido: en el Nivel 1 las paredes del abismo no tenían colisión bajo y = −1 (el jugador caía al vacío); ahora el colisionador llega hasta donde se dibuja el ladrillo y hay red de seguridad si se sale del mapa. Nuevo: puntaje, inventario con iconos y en la pausa, Libros Malditos que giran en reposo y rediseño del Eco de Ella (más legible y casi opaca).
+
+**0.5 (2026-12-08):** sonido de movimiento: pasos al correr, tajo pesado en el tercer golpe, corte ascendente, picada y onda de choque, planeo. Gritos del Guardián (ataque, salto, dash, daño, muerte) sintetizados por formantes, sin grabaciones. Nueva música del jefe: Re menor épico a 160 BPM con coro, guitarra saturada y galope; en la fase 2 cambia a una versión más rápida y un semitono más alta con doble bombo.
+
+**0.6 (2026-12-08):** Ascensión del Guardián (transformación con barra de Resonancia) y Pluma de Luz (arma a distancia), con sonidos y grito propios. Créditos: Voz del Guardián hecha por el Mtro. Leonel Pech May y Docente de la materia Genny Yesenia Cetina Marrufo.

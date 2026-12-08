@@ -16,15 +16,22 @@ Música:
   mus_menu_theme      Re menor, órgano + arpegios de piano + campanas (menú)
   mus_exploration     La menor, clave + cuerdas (niveles)
   mus_intro_story     Mi menor, piano solo con colchón (cinemática)
-  mus_boss_battle     Do menor, 150 BPM, ostinato de órgano, coro y timbales (jefe)
+  mus_boss_battle     Re menor épico, 160 BPM: galope de bajo y guitarra saturada, coro por formantes,
+                      tema en metal, taikos y redoble (jefe, fase 1)
+  mus_boss_phase2     El mismo tema un semitono arriba, 174 BPM, doble bombo (jefe, fase 2)
   mus_epilogue        Re mayor, caja de música y cuerdas (El Árbol que Susurra / créditos)
 SFX:
   corte de espada, impacto, salto, dash, aterrizaje, purificación (acorde dorado), ítem, curación,
   rugido/transformación del jefe, daño recibido, muerte de enemigo, disparo de tinta, checkpoint,
-  apertura de sello, portal, clic y hover de UI, tecla de máquina de escribir.
+  apertura de sello, portal, clic y hover de UI, tecla de máquina de escribir, pasos, tajo pesado,
+  corte ascendente, picada, onda de choque, planeo, zarpazo del jefe, Pluma de Luz y Ascensión.
+Voz (síntesis de formantes, ver voice()):
+  vox_attack_1..3, vox_attack_heavy, vox_jump, vox_dash, vox_hurt_1..2, vox_death,
+  vox_transform                                                                 (el Guardián)
+  vox_boss_growl                                                                (el Devorador)
 
 Uso:
-  python Tools/generate_audio_assets.py [--only music|sfx] [--fast]
+  python Tools/generate_audio_assets.py [--only music|sfx|voice] [--names nombre ...] [--fast]
 """
 
 import argparse
@@ -657,11 +664,563 @@ def sfx_typewriter():
     return finalize(buf, 0.35)
 
 
+# ================================================================================ voz (formantes)
+#
+# Gritos y gruñidos sin grabaciones: síntesis fuente-filtro (modelo de Klatt simplificado).
+#   Fuente: tren de pulsos glotales de Rosenberg (derivada del flujo = radiación labial) + ruido de
+#   aspiración, con jitter (deriva de tono) y "rasp" (pulsos alternos más débiles = voz rasgada).
+#   Filtro: cascada de 4 resonadores de dos polos en F1..F4 de la vocal; las vocales se interpolan
+#   en el tiempo ("hya" = i → a) y todo se puede desplazar (shift < 1 = tracto más largo, más grave).
+
+VOWELS = {
+    "a": (730.0, 1090.0, 2440.0, 3300.0),
+    "uh": (640.0, 1190.0, 2390.0, 3300.0),
+    "ae": (660.0, 1720.0, 2410.0, 3300.0),
+    "e": (530.0, 1840.0, 2480.0, 3300.0),
+    "i": (300.0, 2200.0, 2950.0, 3400.0),
+    "o": (570.0, 840.0, 2410.0, 3300.0),
+    "u": (320.0, 870.0, 2240.0, 3300.0),
+}
+FORMANT_BW = (80.0, 100.0, 140.0, 220.0)
+
+
+def interp(points, t):
+    """Interpolación lineal por tramos: points = [(t 0..1, valor)]."""
+    if t <= points[0][0]:
+        return points[0][1]
+    for (t0, v0), (t1, v1) in zip(points, points[1:]):
+        if t <= t1:
+            k = (t - t0) / (t1 - t0) if t1 > t0 else 1.0
+            return v0 + (v1 - v0) * k
+    return points[-1][1]
+
+
+def vowel_at(points, t, shift=1.0):
+    """Formantes interpolados entre vocales: points = [(t 0..1, 'a')]."""
+    if t <= points[0][0] or len(points) == 1:
+        return [f * shift for f in VOWELS[points[0][1]]]
+    for (t0, v0), (t1, v1) in zip(points, points[1:]):
+        if t <= t1:
+            k = (t - t0) / (t1 - t0) if t1 > t0 else 1.0
+            return [(a + (b - a) * k) * shift for a, b in zip(VOWELS[v0], VOWELS[v1])]
+    return [f * shift for f in VOWELS[points[-1][1]]]
+
+
+def resonator(freq, bw):
+    """Coeficientes de un resonador de dos polos con ganancia unitaria en continua (Klatt)."""
+    r = math.exp(-math.pi * bw / SR)
+    c = -r * r
+    b = 2.0 * r * math.cos(2.0 * math.pi * min(freq, SR * 0.45) / SR)
+    return 1.0 - b - c, b, c
+
+
+def formant_cascade(src, formants_at, block=32, bws=FORMANT_BW):
+    """Pasa src por 4 resonadores en cascada; formants_at(t 0..1) → [F1, F2, F3, F4]."""
+    total = len(src)
+    out = array("f", bytes(4 * total))
+    y = [0.0] * 8
+    co = None
+    for i in range(total):
+        if i % block == 0:
+            co = [resonator(f, bw) for f, bw in zip(formants_at(i / total), bws)]
+        x = src[i]
+        for k in range(4):
+            a, b, c = co[k]
+            v = a * x + b * y[2 * k] + c * y[2 * k + 1]
+            y[2 * k + 1] = y[2 * k]
+            y[2 * k] = v
+            x = v
+        out[i] = x
+    return out
+
+
+def voice(dur, f0, vowels, amp, breath, oq=0.45, rasp=0.0, jitter=0.012, shift=1.0, drive=1.4,
+          room=0.1, peak=0.85):
+    """Un grito o gruñido. f0/amp/breath: [(t, valor)]; vowels: [(t, 'a')]."""
+    total = int(dur * SR)
+    src = array("f", bytes(4 * total))
+    phase = 0.0
+    prev_g = 0.0
+    pulse_amp = 1.0
+    wander = 0.0
+    count = 0
+    for i in range(total):
+        t = i / total
+        wander += (rng.random() * 2.0 - 1.0) * 0.08 - wander * 0.01
+        f = interp(f0, t) * (1.0 + jitter * wander)
+        phase += f / SR
+        if phase >= 1.0:
+            phase -= 1.0
+            count += 1
+            # Voz rasgada: pulsos alternos más débiles (subarmónico) y algo de azar.
+            pulse_amp = 1.0 - rasp * (0.55 if count % 2 else 0.1) * (0.5 + rng.random() * 0.5)
+        if phase < oq * 0.75:
+            g = 0.5 - 0.5 * math.cos(math.pi * phase / (oq * 0.75))
+        elif phase < oq:
+            g = math.cos(0.5 * math.pi * (phase - oq * 0.75) / (oq * 0.25))
+        else:
+            g = 0.0
+        dg = (g - prev_g) * (SR / max(f, 40.0)) * 0.12
+        prev_g = g
+        a = interp(amp, t)
+        noise = (rng.random() * 2.0 - 1.0) * interp(breath, t) * 0.35 * (0.5 + 0.5 * g + 0.5 * (1.0 - a))
+        src[i] = dg * pulse_amp * a + noise
+    out = formant_cascade(src, lambda t: vowel_at(vowels, t, shift))
+    # Se normaliza antes de saturar: drive mide cuánto se "aprieta" la voz, no el nivel de entrada.
+    pk = max(abs(v) for v in out) or 1.0
+    norm = math.tanh(drive)
+    for i in range(total):
+        out[i] = math.tanh(out[i] / pk * drive) / norm
+    buf = buffer(dur + 0.25)
+    for i in range(total):
+        buf[i] = out[i]
+    if room > 0.0:
+        buf = reverb(buf, mix=room, room=0.6, damp=0.4)
+    return finalize(buf, peak)
+
+
+# Gritos del Guardián (voz masculina, 120–250 Hz).
+
+def vox_attack_1():
+    """«¡Ha!» corto y seco."""
+    return voice(0.24, [(0, 150), (0.25, 178), (1, 132)], [(0, "a"), (0.7, "a"), (1, "uh")],
+                 [(0, 0), (0.14, 1), (0.55, 0.85), (1, 0)], [(0, 1.0), (0.16, 0.35), (0.4, 0.08), (1, 0.2)],
+                 oq=0.4, drive=1.6)
+
+
+def vox_attack_2():
+    """«¡Hya!»: de i a a, sube y cae."""
+    return voice(0.3, [(0, 160), (0.3, 195), (1, 145)], [(0, "i"), (0.28, "ae"), (0.6, "a"), (1, "uh")],
+                 [(0, 0), (0.12, 0.8), (0.3, 1), (0.7, 0.8), (1, 0)], [(0, 0.8), (0.12, 0.25), (0.4, 0.06), (1, 0.2)],
+                 oq=0.38, drive=1.7)
+
+
+def vox_attack_3():
+    """«¡Hah!» grave, más aire."""
+    return voice(0.22, [(0, 138), (0.3, 150), (1, 118)], [(0, "uh"), (0.5, "a"), (1, "uh")],
+                 [(0, 0), (0.18, 0.9), (0.6, 0.7), (1, 0)], [(0, 1.0), (0.2, 0.5), (0.5, 0.2), (1, 0.3)],
+                 oq=0.45, drive=1.5)
+
+
+def vox_attack_heavy():
+    """«¡Hyaaah!» del remate: tenso, rasgado y largo."""
+    return voice(0.62, [(0, 170), (0.18, 232), (0.6, 218), (1, 158)],
+                 [(0, "i"), (0.15, "ae"), (0.35, "a"), (0.8, "a"), (1, "uh")],
+                 [(0, 0), (0.1, 0.85), (0.25, 1), (0.75, 0.9), (1, 0)], [(0, 0.9), (0.1, 0.3), (0.3, 0.12), (1, 0.3)],
+                 oq=0.32, rasp=0.35, jitter=0.02, drive=2.2, room=0.14)
+
+
+def vox_jump():
+    """«¡Hup!»: corte brusco al cerrar los labios."""
+    return voice(0.16, [(0, 148), (1, 176)], [(0, "uh"), (1, "u")],
+                 [(0, 0), (0.25, 1), (0.78, 0.9), (0.84, 0), (1, 0)], [(0, 0.9), (0.25, 0.3), (0.8, 0.1), (1, 0)],
+                 oq=0.45, drive=1.4, room=0.06, peak=0.8)
+
+
+def vox_dash():
+    """«¡Hmf!»: exhalación con poca voz."""
+    return voice(0.22, [(0, 132), (1, 112)], [(0, "uh"), (1, "o")],
+                 [(0, 0), (0.15, 0.35), (0.6, 0.2), (1, 0)], [(0, 0.2), (0.1, 1.0), (0.6, 0.6), (1, 0)],
+                 oq=0.5, drive=1.2, room=0.05, peak=0.75)
+
+
+def vox_hurt_1():
+    """«¡Agh!» de dolor."""
+    return voice(0.36, [(0, 245), (0.25, 215), (1, 148)], [(0, "ae"), (0.3, "a"), (1, "uh")],
+                 [(0, 0), (0.06, 1), (0.6, 0.75), (1, 0)], [(0, 0.6), (0.1, 0.25), (1, 0.35)],
+                 oq=0.34, rasp=0.4, jitter=0.025, drive=2.0)
+
+
+def vox_hurt_2():
+    """«¡Ugh!» seco, como un golpe en el estómago."""
+    return voice(0.3, [(0, 205), (0.3, 180), (1, 128)], [(0, "uh"), (0.6, "uh"), (1, "o")],
+                 [(0, 0), (0.05, 1), (0.5, 0.7), (1, 0)], [(0, 0.5), (0.1, 0.2), (1, 0.4)],
+                 oq=0.36, rasp=0.3, jitter=0.02, drive=1.9)
+
+
+def vox_death():
+    """Grito largo que se apaga."""
+    return voice(1.35, [(0, 225), (0.15, 252), (0.5, 205), (0.8, 150), (1, 92)],
+                 [(0, "a"), (0.5, "a"), (0.8, "o"), (1, "u")],
+                 [(0, 0), (0.05, 1), (0.45, 0.9), (0.8, 0.45), (1, 0)], [(0, 0.5), (0.1, 0.2), (0.7, 0.4), (1, 0.8)],
+                 oq=0.34, rasp=0.45, jitter=0.035, drive=2.1, room=0.22, peak=0.9)
+
+
+def vox_boss_growl():
+    """Gruñido del Devorador al atacar: tracto enorme (shift 0,72), voz rasgada y saturada."""
+    a = voice(0.6, [(0, 62), (0.2, 78), (1, 52)], [(0, "o"), (0.3, "a"), (1, "uh")],
+              [(0, 0), (0.12, 1), (0.7, 0.85), (1, 0)], [(0, 0.8), (0.2, 0.5), (1, 0.6)],
+              oq=0.55, rasp=0.75, jitter=0.05, shift=0.72, drive=3.2, room=0.25, peak=0.9)
+    sweep_tone(a, 0.0, 0.5, 90.0, 48.0, TABLES["sine"], amp=0.35, attack=0.02, curve=0.6)
+    return finalize(a, 0.92)
+
+
+# Efectos de movimiento.
+
+def sfx_footstep(variant):
+    """Paso sobre piedra: golpe grave del talón + roce agudo de la suela."""
+    buf = buffer(0.14)
+    base = (95.0, 82.0)[variant]
+    sweep_tone(buf, 0.0, 0.08, base * 1.6, base, TABLES["sine"], amp=0.8, attack=0.001, decay=0.03)
+    noise_burst(buf, 0.0, 0.05, amp=0.35, decay=0.01, lowpass=0.25)
+    noise_burst(buf, 0.025 + 0.01 * variant, 0.04, amp=0.08, decay=0.012, lowpass=0.5, highpass=0.5)
+    return finalize(buf, 0.6)
+
+
+def sfx_slash_heavy():
+    """Tajo de remate: barrido más grave y largo con un timbre metálico."""
+    buf = buffer(0.55)
+    svf_noise_sweep(buf, 0.0, 0.42, 4200.0, 350.0, q=0.3, amp=1.0, attack=0.02, shape=1.3)
+    sweep_tone(buf, 0.0, 0.3, 300.0, 90.0, TABLES["sine"], amp=0.25, attack=0.01)
+    for f in (1850.0, 2780.0, 3710.0):
+        osc_note(buf, 0.05, 0.06, f, TABLES["bell"], amp=0.05, attack=0.001, decay=0.18, release=0.15)
+    buf = reverb(buf, mix=0.15)
+    return finalize(buf, 0.88)
+
+
+def sfx_rising_slash():
+    """Corte ascendente: barrido que sube."""
+    buf = buffer(0.42)
+    svf_noise_sweep(buf, 0.0, 0.36, 500.0, 6500.0, q=0.35, amp=0.9, attack=0.03, shape=1.2)
+    sweep_tone(buf, 0.0, 0.25, 220.0, 700.0, TABLES["square"], amp=0.08, attack=0.005)
+    return finalize(buf, 0.82)
+
+
+def sfx_plunge():
+    """Picada: silbido que cae."""
+    buf = buffer(0.5)
+    svf_noise_sweep(buf, 0.0, 0.45, 5000.0, 600.0, q=0.6, amp=0.8, attack=0.04, shape=0.8)
+    sweep_tone(buf, 0.0, 0.4, 1200.0, 260.0, TABLES["sine"], amp=0.12, attack=0.02, curve=0.7)
+    return finalize(buf, 0.8)
+
+
+def sfx_shockwave():
+    """Onda de choque al aterrizar la picada: estruendo grave y escombros."""
+    buf = buffer(1.0)
+    sweep_tone(buf, 0.0, 0.7, 140.0, 32.0, TABLES["sine"], amp=1.0, attack=0.001, curve=0.35, decay=0.22)
+    noise_burst(buf, 0.0, 0.3, amp=0.8, decay=0.05, lowpass=0.5)
+    noise_burst(buf, 0.0, 0.8, amp=0.4, decay=0.25, lowpass=0.08)
+    for k in range(6):
+        noise_burst(buf, 0.08 + k * 0.06 + rng.random() * 0.03, 0.04, amp=0.15, decay=0.01, lowpass=0.7,
+                    highpass=0.4)
+    for i in range(len(buf)):
+        buf[i] = math.tanh(buf[i] * 1.8)
+    buf = reverb(buf, mix=0.25, room=0.8)
+    return finalize(buf, 0.92)
+
+
+def sfx_glide():
+    """Planeo de páginas: aleteo de papel (ruido modulado en amplitud)."""
+    buf = buffer(0.6)
+    svf_noise_sweep(buf, 0.0, 0.55, 2500.0, 1800.0, q=0.5, amp=0.9, attack=0.05, shape=1.0)
+    for i in range(len(buf)):
+        t = i / SR
+        buf[i] *= 0.45 + 0.55 * abs(math.sin(2.0 * math.pi * 14.0 * t))
+    return finalize(buf, 0.55)
+
+
+def sfx_boss_slash():
+    """Zarpazo del jefe: barrido enorme y grave."""
+    buf = buffer(0.8)
+    svf_noise_sweep(buf, 0.0, 0.6, 2500.0, 180.0, q=0.25, amp=1.0, attack=0.03, shape=1.1)
+    sweep_tone(buf, 0.0, 0.5, 160.0, 45.0, TABLES["saw"], amp=0.25, attack=0.01, curve=0.6)
+    for i in range(len(buf)):
+        buf[i] = math.tanh(buf[i] * 1.6)
+    lowpass(buf, 3500)
+    buf = reverb(buf, mix=0.22)
+    return finalize(buf, 0.9)
+
+
+def sfx_light_shot():
+    """Pluma de Luz: chispazo brillante que sube + soplo corto."""
+    buf = buffer(0.4)
+    sweep_tone(buf, 0.0, 0.18, 900.0, 2600.0, TABLES["sine"], amp=0.35, attack=0.002, curve=0.5)
+    for i, note in enumerate(("E6", "B6")):
+        osc_note(buf, 0.01 + i * 0.03, 0.08, midi(n(note)), TABLES["bell"], amp=0.12, attack=0.001, decay=0.12,
+                 release=0.1)
+    svf_noise_sweep(buf, 0.0, 0.2, 2500.0, 7000.0, q=0.5, amp=0.45, attack=0.005, shape=1.5)
+    buf = reverb(buf, mix=0.2)
+    return finalize(buf, 0.75)
+
+
+def sfx_transform_burst():
+    """Ascensión: subida de coro y ruido, estallido grave y acorde mayor brillante."""
+    buf = buffer(2.8)
+    svf_noise_sweep(buf, 0.0, 0.5, 300.0, 8000.0, q=0.5, amp=0.5, attack=0.49, shape=1.0)
+    for note in ("D4", "A4", "D5", "F#5", "A5"):
+        osc_note(buf, 0.0, 0.45, midi(n(note)), TABLES["choir"], amp=0.05, attack=0.4, release=0.1, vibrato=0.006)
+    sweep_tone(buf, 0.48, 1.2, 160.0, 36.0, TABLES["sine"], amp=0.9, attack=0.001, curve=0.35, decay=0.3)
+    noise_burst(buf, 0.48, 0.6, amp=0.6, decay=0.12, lowpass=0.5)
+    for i, note in enumerate(("D5", "F#5", "A5", "D6", "F#6", "A6")):
+        osc_note(buf, 0.5 + i * 0.04, 1.4, midi(n(note)), TABLES["bell"], amp=0.12, attack=0.002, decay=1.0, release=0.8)
+    for note in ("D4", "A4", "F#5", "D5"):
+        osc_note(buf, 0.5, 1.6, midi(n(note)), TABLES["choir"], amp=0.07, attack=0.05, release=0.8, vibrato=0.005)
+    buf = reverb(buf, mix=0.4, room=0.88)
+    return finalize(buf, 0.92)
+
+
+def sfx_transform_end():
+    """Fin de la Ascensión: brillo que baja y se apaga."""
+    buf = buffer(1.4)
+    for i, note in enumerate(("A6", "F#6", "D6", "A5")):
+        osc_note(buf, i * 0.08, 0.5, midi(n(note)), TABLES["bell"], amp=0.12, attack=0.002, decay=0.5, release=0.4)
+    svf_noise_sweep(buf, 0.0, 0.9, 6000.0, 400.0, q=0.6, amp=0.25, attack=0.02, shape=1.2)
+    buf = reverb(buf, mix=0.4)
+    return finalize(buf, 0.75)
+
+
+def vox_transform():
+    """Grito de poder largo: «¡Haaaaah!» que sube y se sostiene, rasgado."""
+    return voice(1.2, [(0, 150), (0.2, 210), (0.5, 240), (0.85, 232), (1, 190)],
+                 [(0, "uh"), (0.15, "a"), (0.85, "a"), (1, "uh")],
+                 [(0, 0), (0.12, 0.8), (0.3, 1), (0.85, 0.95), (1, 0)], [(0, 0.9), (0.15, 0.3), (0.5, 0.12), (1, 0.4)],
+                 oq=0.32, rasp=0.38, jitter=0.03, drive=2.3, room=0.25, peak=0.9)
+
+
+# ================================================================================ música épica del jefe
+
+def compress(buf, threshold=0.3, ratio=4.0, attack=0.004, release=0.15):
+    """Compresor de picos (seguidor de envolvente): sube la sonoridad percibida sin saturar."""
+    a_att = math.exp(-1.0 / (attack * SR))
+    a_rel = math.exp(-1.0 / (release * SR))
+    env = 0.0
+    for i in range(len(buf)):
+        x = abs(buf[i])
+        if x > env:
+            env = a_att * env + (1.0 - a_att) * x
+        else:
+            env = a_rel * env + (1.0 - a_rel) * x
+        if env > threshold:
+            buf[i] *= (threshold + (env - threshold) / ratio) / env
+    return buf
+
+
+def hihat(buf, t, amp=0.06, open_=False):
+    noise_burst(buf, t, 0.25 if open_ else 0.05, amp=amp, decay=0.07 if open_ else 0.012, lowpass=1.0,
+                highpass=0.3)
+
+
+def crash(buf, t, amp=0.16):
+    noise_burst(buf, t, 2.0, amp=amp, attack=0.001, decay=0.6, lowpass=1.0, highpass=0.35)
+    for f in (3150.0, 4470.0, 5320.0, 6880.0):
+        osc_note(buf, t, 0.05, f, TABLES["sine"], amp=amp * 0.08, attack=0.001, decay=0.7, release=0.5)
+
+
+def taiko(buf, t, amp=0.5):
+    sweep_tone(buf, t, 0.6, 105.0, 55.0, TABLES["sine"], amp=amp, attack=0.001, curve=0.3, decay=0.22)
+    noise_burst(buf, t, 0.12, amp=amp * 0.35, decay=0.04, lowpass=0.12)
+
+
+def big_kick(buf, t, amp=0.6):
+    drum_kick(buf, t, amp)
+    noise_burst(buf, t, 0.012, amp=amp * 0.3, decay=0.003, lowpass=0.9)
+
+
+def big_snare(buf, t, amp=0.3):
+    sweep_tone(buf, t, 0.14, 230.0, 165.0, TABLES["sine"], amp=amp * 0.8, decay=0.05)
+    noise_burst(buf, t, 0.3, amp=amp, decay=0.1, lowpass=0.75, highpass=0.6)
+
+
+def song_boss_epic(fast, phase=1):
+    """Re menor épico (fase 1, 160 BPM) o Mi bemol menor (fase 2, 174 BPM).
+
+    32 compases en cuatro secciones:
+      A (riff)      galope de bajo y guitarra saturada, cuerdas en semicorcheas, coro en acordes.
+      B (tema)      el tema heroico en el coro sobre acordes largos de guitarra.
+      C (quiebre)   taikos y órgano, luego bombo a negras y un redoble con subida de ruido.
+      D (clímax)    todo junto: tema en metal + coro, doble bombo, platos cada dos compases.
+    La fase 2 sube un semitono, acelera, usa doble bombo en A y D, hi-hats en semicorcheas y coro más alto.
+    """
+    p2 = phase == 2
+    bpm = 174 if p2 else 160
+    tr = 1 if p2 else 0
+    beat = 60.0 / bpm
+    bar = beat * 4
+    sec_a = [("D3", "m"), ("D3", "m"), ("Bb2", "M"), ("Bb2", "M"), ("G2", "m"), ("G2", "m"), ("A2", "M"),
+             ("A2", "7")]
+    sec_b = [("D3", "m"), ("Bb2", "M"), ("F2", "M"), ("C3", "M"), ("D3", "m"), ("Bb2", "M"), ("G2", "m"),
+             ("A2", "M")]
+    sec_c = [("D3", "m"), ("Eb3", "M"), ("D3", "m"), ("Eb3", "M"), ("Bb2", "M"), ("C3", "M"), ("G2", "m"),
+             ("A2", "7")]
+    sections = [("A", sec_a), ("B", sec_b), ("C", sec_c), ("D", sec_b)]
+    if fast:
+        sections = [("A", sec_a[:2]), ("D", sec_b[:2])]
+    bars = [(name, i, root, q) for name, prog in sections for i, (root, q) in enumerate(prog)]
+    loop = bar * len(bars)
+
+    mix = buffer(loop + 3.0)
+    guitar = buffer(loop + 3.0)
+    bass = buffer(loop + 3.0)
+    choir = buffer(loop + 3.0)
+    lead = buffer(loop + 3.0)
+
+    theme = [(0, 0, "A4", 1), (0, 1, "D5", 1), (0, 2, "E5", 1), (0, 3, "F5", 1),
+             (1, 0, "F5", 2), (1, 2, "D5", 1), (1, 3, "F5", 1),
+             (2, 0, "C6", 2), (2, 2, "A5", 1), (2, 3, "F5", 1),
+             (3, 0, "G5", 3), (3, 3, "E5", 1),
+             (4, 0, "F5", 1), (4, 1, "E5", 1), (4, 2, "D5", 1), (4, 3, "A5", 1),
+             (5, 0, "Bb5", 2), (5, 2, "A5", 1), (5, 3, "G5", 1),
+             (6, 0, "G5", 1), (6, 1, "A5", 1), (6, 2, "Bb5", 1), (6, 3, "D6", 1),
+             (7, 0, "C#6", 3), (7, 3, "A5", 1)]
+
+    gallop = [0.0, 0.5, 0.75]  # corchea + dos semicorcheas por pulso
+
+    for b, (sec, i, root, q) in enumerate(bars):
+        t0 = b * bar
+        chord = [x + tr for x in triad(n(root), q)]
+        r = chord[0]
+        last_of_section = i == 7
+
+        # --- bajo (sierra grave en galope) y sub-bajo
+        osc_note(bass, t0, bar * 0.98, midi(r - 24), TABLES["sine"], amp=0.16, attack=0.01, release=0.05)
+        if sec != "C" or i >= 4:
+            for k in range(4):
+                for g in gallop:
+                    osc_note(bass, t0 + (k + g) * beat, beat * 0.22, midi(r - 12), TABLES["saw"], amp=0.11,
+                             attack=0.003, release=0.04)
+
+        # --- guitarra saturada (quinta + octava)
+        power = [r - 12, r - 5, r]
+        if sec in ("A", "D") or (sec == "C" and i >= 4):
+            for k in range(4):
+                for g in gallop:
+                    accent = g == 0.0 and k in (0, 2)
+                    for note in power:
+                        osc_note(guitar, t0 + (k + g) * beat, beat * (0.4 if accent else 0.18), midi(note),
+                                 TABLES["saw"], amp=0.07 if accent else 0.045, attack=0.002, release=0.03,
+                                 detune=0.003 * (note - r))
+        elif sec == "B":
+            for note in power:
+                for d in (-0.004, 0.004):
+                    osc_note(guitar, t0, bar * 0.96, midi(note), TABLES["saw"], amp=0.04, attack=0.01,
+                             release=0.1, detune=d)
+
+        # --- cuerdas en semicorcheas (staccato)
+        if sec != "C" or i >= 4:
+            ost = [r, r + 12, chord[2], r + 12, chord[1], r + 12, chord[2], chord[1] + 12]
+            octave = 24 if (p2 and sec == "D") else 12
+            for k in range(16):
+                osc_note(mix, t0 + k * beat / 4, beat / 4 * 0.55, midi(ost[k % 8] + octave), TABLES["strings"],
+                         amp=0.04, attack=0.003, release=0.05)
+
+        # --- coro ("ah" por formantes): acordes largos; en B y D canta el tema
+        choir_amp = 0.05 if p2 else 0.04
+        for note in chord:
+            for d in (-0.005, 0.0, 0.006):
+                osc_note(choir, t0, bar, midi(note + 12), TABLES["saw"], amp=choir_amp, attack=0.18, release=0.4,
+                         vibrato=0.006, vib_rate=5.2, detune=d)
+        if p2:
+            for d in (-0.004, 0.005):
+                osc_note(choir, t0, bar, midi(chord[2] + 24), TABLES["saw"], amp=choir_amp * 0.7, attack=0.2,
+                         release=0.4, vibrato=0.006, vib_rate=5.4, detune=d)
+        if sec in ("B", "D"):
+            for tb, off, note, beats in theme:
+                if tb != i:
+                    continue
+                m = n(note) + tr
+                for d in (-0.004, 0.0, 0.005):
+                    osc_note(choir, t0 + off * beat, beats * beat * 0.95, midi(m - (12 if sec == "D" else 0)),
+                             TABLES["saw"], amp=0.07, attack=0.05, release=0.15, vibrato=0.008, vib_rate=5.5,
+                             detune=d)
+                if sec == "D":
+                    # metal (sierra con vibrato retardado) a la octava
+                    osc_note(lead, t0 + off * beat, beats * beat * 0.95, midi(m), TABLES["saw"], amp=0.09,
+                             attack=0.03, release=0.12, vibrato=0.007, vib_rate=5.8)
+                    osc_note(lead, t0 + off * beat, beats * beat * 0.95, midi(m), TABLES["saw"], amp=0.06,
+                             attack=0.03, release=0.12, vibrato=0.007, vib_rate=5.8, detune=0.005)
+
+        # --- órgano y campanas
+        if sec == "C" and i < 4:
+            for note in chord:
+                osc_note(mix, t0, bar, midi(note), TABLES["organ"], amp=0.06, attack=0.3, release=0.6)
+            osc_note(mix, t0, bar, midi(r - 12), TABLES["organ_reed"], amp=0.07, attack=0.3, release=0.6)
+        if i == 0 or (sec == "C" and i in (2, 4)):
+            for note in (r + 12, r + 24):
+                osc_note(mix, t0, bar, midi(note), TABLES["bell"], amp=0.09, attack=0.002, decay=1.5, release=1.0)
+
+        # --- batería
+        if i == 0 and sec != "C":
+            crash(mix, t0)
+        if sec == "D" and i % 2 == 0 and i > 0:
+            crash(mix, t0, 0.12)
+        if sec == "C" and i < 4:
+            taiko(mix, t0, 0.55)
+            taiko(mix, t0 + beat * 2, 0.45)
+            taiko(mix, t0 + beat * 3.5, 0.3)
+            if i == 3:
+                for k in range(4):
+                    taiko(mix, t0 + beat * 3 + k * beat / 4, 0.3 + k * 0.07)
+        elif sec == "C" and i in (4, 5):
+            for k in range(4):
+                big_kick(mix, t0 + k * beat, 0.55)
+            for k in range(8):
+                hihat(mix, t0 + k * beat / 2, 0.05)
+        elif sec == "C":
+            # redoble que se acelera hacia el clímax
+            hits = 8 if i == 6 else 16
+            for k in range(hits):
+                big_snare(mix, t0 + k * bar / hits, 0.12 + 0.18 * (k / hits) + (0.1 if i == 7 else 0.0))
+            big_kick(mix, t0, 0.5)
+            big_kick(mix, t0 + beat * 2, 0.5)
+        else:
+            double = p2 and sec in ("A", "D")
+            if double:
+                for k in range(16):
+                    big_kick(mix, t0 + k * beat / 4, 0.42 if k % 4 else 0.58)
+            elif sec == "B":
+                big_kick(mix, t0, 0.6)
+                big_kick(mix, t0 + beat * 2, 0.55)
+                big_kick(mix, t0 + beat * 2.5, 0.4)
+            else:
+                for off in (0.0, 1.5, 2.0, 3.5):
+                    big_kick(mix, t0 + off * beat, 0.6)
+            big_snare(mix, t0 + beat)
+            big_snare(mix, t0 + beat * 3)
+            sixteenths = p2 or sec == "D"
+            step = 4 if sixteenths else 2
+            for k in range(4 * step):
+                hihat(mix, t0 + k * beat / step, 0.06 if k % step == 0 else 0.035)
+            if last_of_section:
+                for k in range(4):
+                    taiko(mix, t0 + beat * 3 + k * beat / 4, 0.3 + k * 0.08)
+
+        if sec == "C" and i == 6:
+            svf_noise_sweep(mix, t0, bar * 2, 250.0, 7000.0, q=0.6, amp=0.25, attack=bar * 2 - 0.01, shape=1.0)
+
+    # Guitarra: saturación fuerte y dos pasabajos (gabinete).
+    for k in range(len(guitar)):
+        guitar[k] = math.tanh(guitar[k] * 7.0) * 0.16
+    lowpass(guitar, 3200)
+    lowpass(guitar, 4200)
+    for k in range(len(bass)):
+        bass[k] = math.tanh(bass[k] * 2.5) * 0.35
+    lowpass(bass, 1100)
+    # Coro: vocal "a" que se abre/cierra lentamente hacia "o".
+    choir_rms = math.sqrt(sum(v * v for v in choir) / len(choir)) or 1.0
+    sung = formant_cascade(choir, lambda t: vowel_at([(0, "a"), (0.5, "o"), (0.75, "a"), (1, "a")], t, 1.15),
+                           block=128, bws=(90.0, 110.0, 160.0, 250.0))
+    sung_rms = math.sqrt(sum(v * v for v in sung) / len(sung)) or 1.0
+    g_choir = choir_rms / sung_rms * (1.15 if p2 else 1.0)
+    lowpass(lead, 2600)
+    for k in range(len(mix)):
+        mix[k] += guitar[k] + bass[k] + sung[k] * g_choir + lead[k]
+
+    lowpass(mix, 8500)
+    mix = reverb(mix, mix=0.2, room=0.8)
+    compress(mix, threshold=0.28, ratio=4.0)
+    return finalize(fold_loop(mix, loop), 0.9)
+
+
+def song_boss_phase2(fast):
+    return song_boss_epic(fast, phase=2)
+
+
 MUSIC = {
     "mus_menu_theme": song_menu,
     "mus_exploration": song_exploration,
     "mus_intro_story": song_intro,
-    "mus_boss_battle": song_boss,
+    "mus_boss_battle": song_boss_epic,
+    "mus_boss_phase2": song_boss_phase2,
     "mus_epilogue": song_epilogue,
 }
 
@@ -672,20 +1231,42 @@ SFX = {
     "sfx_enemy_death": sfx_enemy_death, "sfx_ink_shot": sfx_ink_shot, "sfx_checkpoint": sfx_checkpoint,
     "sfx_seal_open": sfx_seal_open, "sfx_portal": sfx_portal, "sfx_ui_click": sfx_ui_click,
     "sfx_ui_hover": sfx_ui_hover, "sfx_typewriter": sfx_typewriter,
+    "sfx_footstep_1": lambda: sfx_footstep(0), "sfx_footstep_2": lambda: sfx_footstep(1),
+    "sfx_slash_heavy": sfx_slash_heavy, "sfx_rising_slash": sfx_rising_slash, "sfx_plunge": sfx_plunge,
+    "sfx_shockwave": sfx_shockwave, "sfx_glide": sfx_glide, "sfx_boss_slash": sfx_boss_slash,
+    "sfx_light_shot": sfx_light_shot, "sfx_transform": sfx_transform_burst, "sfx_transform_end": sfx_transform_end,
+}
+
+VOICE = {
+    "vox_attack_1": vox_attack_1, "vox_attack_2": vox_attack_2, "vox_attack_3": vox_attack_3,
+    "vox_attack_heavy": vox_attack_heavy, "vox_jump": vox_jump, "vox_dash": vox_dash,
+    "vox_hurt_1": vox_hurt_1, "vox_hurt_2": vox_hurt_2, "vox_death": vox_death,
+    "vox_boss_growl": vox_boss_growl, "vox_transform": vox_transform,
 }
 
 
 def main():
     p = argparse.ArgumentParser(description="Audio procedural de The Keeper of Memories")
-    p.add_argument("--only", choices=["music", "sfx"], default=None)
+    p.add_argument("--only", choices=["music", "sfx", "voice"], default=None)
+    p.add_argument("--names", nargs="*", default=None, help="genera solo estos archivos (sin extensión)")
     p.add_argument("--fast", action="store_true", help="música corta (4 compases) para probar")
     args = p.parse_args()
+
+    def wanted(name):
+        return args.names is None or name in args.names
+
     if args.only in (None, "sfx"):
         for name, fn in SFX.items():
-            write_wav(os.path.join(OUT_SFX, name + ".wav"), fn())
+            if wanted(name):
+                write_wav(os.path.join(OUT_SFX, name + ".wav"), fn())
+    if args.only in (None, "voice"):
+        for name, fn in VOICE.items():
+            if wanted(name):
+                write_wav(os.path.join(OUT_SFX, name + ".wav"), fn())
     if args.only in (None, "music"):
         for name, fn in MUSIC.items():
-            write_wav(os.path.join(OUT_MUSIC, name + ".wav"), fn(args.fast))
+            if wanted(name):
+                write_wav(os.path.join(OUT_MUSIC, name + ".wav"), fn(args.fast))
     print("[KOM] Audio listo.")
 
 

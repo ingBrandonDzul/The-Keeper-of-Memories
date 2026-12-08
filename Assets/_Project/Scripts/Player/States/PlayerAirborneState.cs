@@ -39,6 +39,7 @@ namespace KeeperOfMemories.Player
                 // Sin saltos disponibles: la pulsación abre el planeo mientras se mantenga el botón.
                 Player.ConsumeJumpBuffer();
                 Player.IsGliding = true;
+                PlayerEvents.RaiseAction(PlayerAction.Glide, Player.transform.position);
             }
 
             if (Player.IsGliding && !Player.JumpHeld) Player.IsGliding = false;

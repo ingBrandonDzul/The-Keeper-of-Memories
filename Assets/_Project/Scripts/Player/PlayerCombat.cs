@@ -50,6 +50,16 @@ namespace KeeperOfMemories.Player
         /// <summary>1 = normal. Los Amuletos de Tinta lo suben: cada golpe hace más daño.</summary>
         public float DamageMultiplier { get; set; } = 1f;
 
+        /// <summary>Bonificación temporal (Ascensión del Guardián). Aparte de los ítems para no pisarlos.</summary>
+        public float BuffDamageMultiplier { get; set; } = 1f;
+        public float BuffSpeedMultiplier { get; set; } = 1f;
+
+        /// <summary>Velocidad de ataque real: ítems × bonificación temporal.</summary>
+        public float EffectiveAttackSpeed => AttackSpeedMultiplier * BuffSpeedMultiplier;
+
+        /// <summary>Daño final de un golpe con ítems y bonificación.</summary>
+        public int ScaleDamage(int baseDamage) => Mathf.Max(1, Mathf.RoundToInt(baseDamage * DamageMultiplier * BuffDamageMultiplier));
+
         public int ComboLength => comboSteps != null ? comboSteps.Length : 0;
         public int AirComboLength => airComboSteps != null ? airComboSteps.Length : 0;
         public AttackStep RisingSlash => risingSlash;
@@ -88,7 +98,7 @@ namespace KeeperOfMemories.Player
                 _hitThisSwing.Add(target);
 
                 Vector2 point = col.ClosestPoint(center);
-                int damage = Mathf.Max(1, Mathf.RoundToInt(step.damage * DamageMultiplier));
+                int damage = ScaleDamage(step.damage);
                 var info = new DamageInfo(damage, new Vector2(step.knockback.x * facing, step.knockback.y),
                                           point, team, gameObject, step.hitStop);
                 if (!target.TryTakeDamage(info)) continue;

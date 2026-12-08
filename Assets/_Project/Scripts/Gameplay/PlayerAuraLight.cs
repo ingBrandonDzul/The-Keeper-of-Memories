@@ -19,10 +19,21 @@ namespace KeeperOfMemories.Gameplay
         [SerializeField, Min(0f)] private float flashIntensity = 1.6f;
         [SerializeField, Min(0.05f)] private float flashDecay = 2.5f;
 
+        [Tooltip("Color e intensidad extra durante la Ascensión del Guardián.")]
+        [SerializeField] private Color ascensionColor = new Color(1f, 0.8f, 0.4f);
+        [SerializeField, Min(0f)] private float ascensionIntensity = 1.1f;
+
         private Light2D _light;
         private float _flash;
+        private Color _baseColor;
+        private bool _ascended;
+        private float _ascension;
 
-        private void Awake() => _light = GetComponent<Light2D>();
+        private void Awake()
+        {
+            _light = GetComponent<Light2D>();
+            _baseColor = _light.color;
+        }
 
         private void OnEnable()
         {
@@ -42,14 +53,28 @@ namespace KeeperOfMemories.Gameplay
         {
             if (action == PlayerAction.AirDash || action == PlayerAction.Backdash) _flash = Mathf.Max(_flash, 0.35f);
             else if (action == PlayerAction.Respawn) _flash = 1f;
+            else if (action == PlayerAction.TransformStart)
+            {
+                _ascended = true;
+                _flash = 1.5f;
+            }
+            else if (action == PlayerAction.TransformEnd || action == PlayerAction.Death)
+            {
+                _ascended = false;
+                _flash = Mathf.Max(_flash, 0.5f);
+            }
+            else if (action == PlayerAction.Shoot) _flash = Mathf.Max(_flash, 0.2f);
         }
 
         private void Update()
         {
             float breath = Mathf.Sin(Time.time * Mathf.PI * 2f * breathFrequency);
             _flash = Mathf.MoveTowards(_flash, 0f, flashDecay * Time.unscaledDeltaTime);
-            _light.intensity = baseIntensity + breath * breathAmplitude + _flash * flashIntensity;
-            _light.pointLightOuterRadius = baseRadius * (1f + 0.04f * breath + 0.5f * _flash);
+            _ascension = Mathf.MoveTowards(_ascension, _ascended ? 1f : 0f, Time.unscaledDeltaTime * 2f);
+            float ascensionPulse = _ascension * (ascensionIntensity + 0.25f * Mathf.Sin(Time.time * 7f));
+            _light.intensity = baseIntensity + breath * breathAmplitude + _flash * flashIntensity + ascensionPulse;
+            _light.pointLightOuterRadius = baseRadius * (1f + 0.04f * breath + 0.5f * _flash + 0.6f * _ascension);
+            _light.color = Color.Lerp(_baseColor, ascensionColor, _ascension);
         }
     }
 }

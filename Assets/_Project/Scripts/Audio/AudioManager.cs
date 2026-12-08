@@ -34,6 +34,10 @@ namespace KeeperOfMemories.Audio
         private float _currentTrackVolume = 1f;
         private float _duck = 1f;
         private AudioSource _voiceSource;
+        private AudioSource _gruntSource;
+        private int _footstep;
+        private Sfx _lastAttackGrunt = Sfx.VoxAttack3;
+        private Sfx _lastHurtGrunt = Sfx.VoxHurt2;
 
         public MusicTrack CurrentTrack => _currentTrack;
 
@@ -72,6 +76,9 @@ namespace KeeperOfMemories.Audio
                 _voices[i] = gameObject.AddComponent<AudioSource>();
                 _voices[i].playOnAwake = false;
             }
+            // Los gritos del Guardián van por una fuente propia: uno nuevo corta al anterior, como una garganta.
+            _gruntSource = gameObject.AddComponent<AudioSource>();
+            _gruntSource.playOnAwake = false;
             _lastPlayed = new float[64];
             for (int i = 0; i < _lastPlayed.Length; i++) _lastPlayed[i] = -10f;
         }
@@ -197,15 +204,91 @@ namespace KeeperOfMemories.Audio
         {
             switch (action)
             {
-                case PlayerAction.Jump: Play(Sfx.Jump, 0.8f, 1f); break;
-                case PlayerAction.AirJump: Play(Sfx.Jump, 0.8f, 1.18f); break;
+                case PlayerAction.Jump:
+                    Play(Sfx.Jump, 0.8f, 1f);
+                    Grunt(Sfx.VoxJump, 0.45f, 1f, 0.8f);
+                    break;
+                case PlayerAction.AirJump:
+                    Play(Sfx.Jump, 0.8f, 1.18f);
+                    Grunt(Sfx.VoxJump, 0.7f, 1.12f, 0.85f);
+                    break;
                 case PlayerAction.Land: Play(Sfx.Land, 0.6f, 1f); break;
-                case PlayerAction.Attack: Play(Sfx.SwordSlash, 1f, 1f); break;
-                case PlayerAction.Backdash: Play(Sfx.Dash, 0.9f, 0.92f); break;
-                case PlayerAction.AirDash: Play(Sfx.Dash, 1f, 1.1f); break;
-                case PlayerAction.Hurt: Play(Sfx.PlayerHurt, 1f, 1f); break;
+                case PlayerAction.Footstep:
+                    _footstep = 1 - _footstep;
+                    Play(_footstep == 0 ? Sfx.Footstep1 : Sfx.Footstep2, 1f, 1f);
+                    break;
+                case PlayerAction.Attack:
+                    Play(Sfx.SwordSlash, 1f, 1f);
+                    Grunt(NextAttackGrunt(), 0.7f, 1f, 1f);
+                    break;
+                case PlayerAction.AttackFinisher:
+                    Play(Sfx.SwordSlash, 0.8f, 0.9f);
+                    Play(Sfx.SlashHeavy, 1f, 1f);
+                    Grunt(Sfx.VoxAttackHeavy, 1f, 1f, 1f);
+                    break;
+                case PlayerAction.RisingSlash:
+                    Play(Sfx.RisingSlash, 1f, 1f);
+                    Grunt(Sfx.VoxAttack2, 1f, 1.1f, 1f);
+                    break;
+                case PlayerAction.Plunge:
+                    Play(Sfx.Plunge, 1f, 1f);
+                    Grunt(Sfx.VoxAttackHeavy, 1f, 0.92f, 1f);
+                    break;
+                case PlayerAction.PlungeLand: Play(Sfx.Shockwave, 1f, 1f); break;
+                case PlayerAction.Glide: Play(Sfx.Glide, 1f, 1f); break;
+                case PlayerAction.Backdash:
+                    Play(Sfx.Dash, 0.9f, 0.92f);
+                    Grunt(Sfx.VoxDash, 0.8f, 1f, 0.9f);
+                    break;
+                case PlayerAction.AirDash:
+                    Play(Sfx.Dash, 1f, 1.1f);
+                    Grunt(Sfx.VoxDash, 0.8f, 1.08f, 0.9f);
+                    break;
+                case PlayerAction.Hurt:
+                    Play(Sfx.PlayerHurt, 1f, 1f);
+                    _lastHurtGrunt = _lastHurtGrunt == Sfx.VoxHurt1 ? Sfx.VoxHurt2 : Sfx.VoxHurt1;
+                    Grunt(_lastHurtGrunt, 1f, 1f, 1f);
+                    break;
+                case PlayerAction.Death:
+                    Grunt(Sfx.VoxDeath, 1f, 1f, 1f);
+                    break;
                 case PlayerAction.Respawn: Play(Sfx.Checkpoint, 0.7f, 1f); break;
+                case PlayerAction.Shoot:
+                    Play(Sfx.LightShot, 1f, 1f);
+                    Grunt(Sfx.VoxDash, 0.3f, 1.15f, 0.7f);
+                    break;
+                case PlayerAction.TransformStart:
+                    Play(Sfx.TransformBurst, 1f, 1f);
+                    Grunt(Sfx.VoxTransform, 1f, 1f, 1f);
+                    break;
+                case PlayerAction.TransformEnd: Play(Sfx.TransformEnd, 1f, 1f); break;
             }
+        }
+
+        /// <summary>Uno de los tres gritos de ataque, nunca el mismo dos veces seguidas.</summary>
+        private Sfx NextAttackGrunt()
+        {
+            Sfx next;
+            do next = (Sfx)Random.Range((int)Sfx.VoxAttack1, (int)Sfx.VoxAttack3 + 1);
+            while (next == _lastAttackGrunt);
+            _lastAttackGrunt = next;
+            return next;
+        }
+
+        /// <summary>
+        /// Grito del Guardián con probabilidad <paramref name="chance"/> (no grita en cada salto o golpe:
+        /// cansaría). Usa la fuente de voz del jugador, así que corta el grito anterior.
+        /// </summary>
+        private void Grunt(Sfx id, float chance, float pitch, float volumeScale)
+        {
+            if (_gruntSource == null || library == null || Random.value > chance) return;
+            AudioLibrary.SfxEntry entry = library.Find(id);
+            if (entry == null || entry.clip == null) return;
+            _gruntSource.Stop();
+            _gruntSource.clip = entry.clip;
+            _gruntSource.volume = entry.volume * volumeScale * sfxVolume * masterVolume;
+            _gruntSource.pitch = pitch * (1f + Random.Range(-entry.pitchVariance, entry.pitchVariance));
+            _gruntSource.Play();
         }
 
         private void OnHitConfirmed(HitEvent hit)

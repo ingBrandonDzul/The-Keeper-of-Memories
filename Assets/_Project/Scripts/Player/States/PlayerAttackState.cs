@@ -42,7 +42,7 @@ namespace KeeperOfMemories.Player
             _stepTick = 0;
             _queued = false;
 
-            float speed = Mathf.Max(0.1f, Player.Combat.AttackSpeedMultiplier);
+            float speed = Mathf.Max(0.1f, Player.Combat.EffectiveAttackSpeed);
             _startupTicks = Player.SecondsToTicks(_step.startup / speed, 0);
             _activeTicks = Player.SecondsToTicks(_step.active);
             _recoveryTicks = Player.SecondsToTicks(_step.recovery / speed, 0);

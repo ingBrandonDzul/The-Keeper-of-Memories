@@ -173,10 +173,12 @@ namespace KeeperOfMemories.Enemies
             float speed = SpeedMultiplier;
             EnemyUtility.Play(animator, "attack_slash", true);
             if (animator != null) animator.speed = speed;
+            AudioManager.PlaySfx(Sfx.VoxBossGrowl, 1f, _phaseTwo ? 0.85f : 1f);
             // Frames 0–1 (0,16 + 0,18 s): aviso. Frame 2 (0,06 s): golpe. 3–5: recuperación.
             yield return new WaitForSeconds(0.34f / speed);
             if (!_dead && !_transforming)
             {
+                AudioManager.PlaySfx(Sfx.BossSlash, 1f, _phaseTwo ? 0.85f : 1f);
                 DoSlashHit();
                 CameraShake.AddTrauma(0.15f * ScaleFactor);
             }
@@ -210,6 +212,7 @@ namespace KeeperOfMemories.Enemies
             _busy = true;
             EnemyUtility.Play(animator, "summon", true);
             AudioManager.PlaySfx(Sfx.InkShot, 1f, 0.7f);
+            AudioManager.PlaySfx(Sfx.VoxBossGrowl, 0.9f, 0.75f);
             yield return new WaitForSeconds(0.56f);
             if (!_dead && !_transforming) FireRing();
             yield return new WaitForSeconds(0.3f);
@@ -258,6 +261,8 @@ namespace KeeperOfMemories.Enemies
             if (animator != null) animator.speed = 1f;
             EnemyUtility.Play(animator, "enrage_transform", true);
             AudioManager.PlaySfx(Sfx.BossRoar, 1f, 0.85f);
+            // Tema de la fase 2 (más rápido y un semitono arriba); entra bajo el rugido y sube al terminar.
+            AudioManager.PlayMusic(MusicTrack.BossPhaseTwo, 1.5f);
             AudioManager.SetMusicDuck(0.5f);
             BossEvents.RaisePhaseTwo();
             GameNotifications.Post("¡El Devorador se transforma!", "Su forma verdadera despierta");

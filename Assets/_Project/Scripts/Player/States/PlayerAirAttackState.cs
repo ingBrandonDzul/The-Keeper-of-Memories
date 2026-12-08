@@ -1,4 +1,3 @@
-using KeeperOfMemories.Audio;
 using KeeperOfMemories.Combat;
 using KeeperOfMemories.Core;
 using UnityEngine;
@@ -74,13 +73,13 @@ namespace KeeperOfMemories.Player
         {
             _move = Move.Rising;
             Player.RisingSlashUsed = true;
-            BeginStep(Player.Combat.RisingSlash, 0, 1);
+            BeginStep(Player.Combat.RisingSlash, 0, 1, PlayerAction.RisingSlash);
         }
 
         private void BeginPlunge()
         {
             _move = Move.Plunge;
-            BeginStep(Player.Combat.PlungeStrike, 0, 2);
+            BeginStep(Player.Combat.PlungeStrike, 0, 2, PlayerAction.Plunge);
         }
 
         private void BeginLanding()
@@ -90,20 +89,21 @@ namespace KeeperOfMemories.Player
             SetVisualAngle(0f);
             Vector2 feet = Player.transform.position;
             CameraShake.AddTrauma(0.4f);
-            AudioManager.PlaySfx(Sfx.HitImpact, 1f, 0.65f);
+            PlayerEvents.RaiseAction(PlayerAction.PlungeLand, feet);
             SpriteFx.Burst(feet + Vector2.right * 0.8f, InkColor, 10, 4f, 0.5f, -2f);
             SpriteFx.Burst(feet + Vector2.left * 0.8f, InkColor, 10, 4f, 0.5f, -2f);
         }
 
         /// <param name="visualIndex">Golpe del Animator (0, 1, 2) cuyo sprite se usa; −1 = no cambiar.</param>
-        private void BeginStep(AttackStep step, int index, int visualIndex)
+        /// <param name="sound">Lo que oye el audio al empezar el golpe.</param>
+        private void BeginStep(AttackStep step, int index, int visualIndex, PlayerAction sound = PlayerAction.Attack)
         {
             _stepIndex = index;
             _step = step;
             _stepTick = 0;
             _queued = false;
 
-            float speed = Mathf.Max(0.1f, Player.Combat.AttackSpeedMultiplier);
+            float speed = Mathf.Max(0.1f, Player.Combat.EffectiveAttackSpeed);
             _startupTicks = Player.SecondsToTicks(step.startup / speed, 0);
             _activeTicks = Player.SecondsToTicks(step.active);
             _recoveryTicks = Player.SecondsToTicks(step.recovery / speed, 0);
@@ -111,7 +111,7 @@ namespace KeeperOfMemories.Player
 
             if (_move != Move.Landing) Player.FaceInput();
             Player.Combat.BeginSwing();
-            if (visualIndex >= 0) Player.NotifyAttackStarted(visualIndex);
+            if (visualIndex >= 0) Player.NotifyAttackStarted(visualIndex, sound);
         }
 
         private Phase CurrentPhase

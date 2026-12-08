@@ -21,7 +21,8 @@ namespace KeeperOfMemories.EditorTools
         {
             "Materia: Graficación",
             "Alumno / Desarrollador: Brandon Isai Dzul Cupul",
-            "Docente / Maestra: Ysenia",
+            "Voz del Guardián hecha por: Mtro. Leonel Pech May",
+            "Docente de la materia: Genny Yesenia Cetina Marrufo",
             "Proyecto: The Keeper of Memories (2026)",
         };
 
@@ -37,6 +38,8 @@ namespace KeeperOfMemories.EditorTools
             ("Corte ascendente", "Arriba + J en el aire"),
             ("Picada (rebota)", "Abajo + J en el aire"),
             ("Backdash / Air Dash *", "Shift izquierdo / L"),
+            ("Pluma de Luz (a distancia)", "I / Clic derecho  ·  Arriba/Abajo apunta"),
+            ("Ascensión (Resonancia llena)", "Q / O"),
             ("Interactuar (velas, NPC)", "E"),
             ("Pausa", "Esc"),
         };
@@ -105,12 +108,12 @@ namespace KeeperOfMemories.EditorTools
             RectTransform panel = Stretch("Credits Panel", root);
             Img(panel, UiSprite("ui_white"), new Color(0.02f, 0.02f, 0.05f, 0.7f), raycast: true);
             CanvasGroup panelGroup = Group(panel.gameObject, 0f);
-            RectTransform card = Rect("Card", panel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(440f, 220f));
+            RectTransform card = Rect("Card", panel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(460f, 246f));
             Img(card, UiSprite("ui_panel_frame"), Color.white, sliced: true);
             Label("Header", card, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -14f), new Vector2(400f, 22f), "CRÉDITOS", 20f, Gold);
             Img(Rect("Ornament", card, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -46f), new Vector2(320f, 24f)), UiSprite("ui_title_ornament"), Color.white);
             for (int i = 0; i < CreditLines.Length; i++)
-                Label($"Line {i + 1}", card, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -66f - i * 22f), new Vector2(420f, 14f),
+                Label($"Line {i + 1}", card, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -66f - i * 22f), new Vector2(440f, 14f),
                       CreditLines[i], 10f, i == 1 ? Gold : Parchment);
             Button back = GothicButton("Btn_Volver", card, new Vector2(0.5f, 0f), new Vector2(0f, 26f), new Vector2(120f, 30f), "VOLVER", 10f);
 
@@ -124,15 +127,15 @@ namespace KeeperOfMemories.EditorTools
             Img(Rect("Ornament", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -46f), new Vector2(320f, 24f)), UiSprite("ui_title_ornament"), Color.white);
             for (int i = 0; i < ControlRows.Length; i++)
             {
-                float y = -64f - i * 18f;
+                float y = -64f - i * 16f;
                 Label($"Action {i + 1}", controlsCard, new Vector2(0.5f, 1f), new Vector2(1f, 1f), new Vector2(-10f, y), new Vector2(210f, 14f),
                       ControlRows[i].action, 10f, Gold, TextAlignmentOptions.Right);
                 Label($"Keys {i + 1}", controlsCard, new Vector2(0.5f, 1f), new Vector2(0f, 1f), new Vector2(10f, y), new Vector2(210f, 14f),
                       ControlRows[i].keys, 10f, Parchment, TextAlignmentOptions.Left);
             }
-            Label("Gamepad", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -268f), new Vector2(460f, 14f),
-                  "Mando: stick o cruceta · A saltar · X atacar · RB dash · Y interactuar", 10f, Silver);
-            Label("Note", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -284f), new Vector2(460f, 14f),
+            Label("Gamepad", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -276f), new Vector2(460f, 14f),
+                  "Mando: A saltar · X atacar · B Pluma de Luz · RB dash · LB Ascensión · Y interactuar", 10f, Silver);
+            Label("Note", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -291f), new Vector2(460f, 14f),
                   "* Se desbloquea al recuperar recuerdos de los Libros Malditos", 10f, new Color(Silver.r, Silver.g, Silver.b, 0.7f));
             Button controlsBack = GothicButton("Btn_Volver", controlsCard, new Vector2(0.5f, 0f), new Vector2(0f, 24f), new Vector2(120f, 30f), "VOLVER", 10f);
 
@@ -380,6 +383,7 @@ namespace KeeperOfMemories.EditorTools
                 (CreditLines[1], 20f, Gold),
                 (CreditLines[2], 20f, Parchment),
                 (CreditLines[3], 20f, Parchment),
+                (CreditLines[4], 20f, Parchment),
                 ("", 10f, Parchment),
                 ("— Graficación aplicada —", 20f, Silver),
                 ("Transformaciones 2D con matrices homogéneas 3x3:", 10f, Parchment),
@@ -387,6 +391,7 @@ namespace KeeperOfMemories.EditorTools
                 ("Iluminación 2D (URP Light2D + normal maps) · Parallax", 10f, Parchment),
                 ("Animación por sprites renderizados en Blender (toon)", 10f, Parchment),
                 ("Interfaz, fuente pixel gótica y audio generados por código", 10f, Parchment),
+                ("Ascensión del Guardián: escalado, órbitas y estelas", 10f, Parchment),
                 ("", 10f, Parchment),
                 ("Gracias por jugar.", 20f, Gold),
                 ("«Recuérdame con luz, no con miedo.»", 10f, Silver),

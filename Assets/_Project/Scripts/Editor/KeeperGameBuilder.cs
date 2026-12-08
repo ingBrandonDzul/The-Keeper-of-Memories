@@ -101,6 +101,25 @@ namespace KeeperOfMemories.EditorTools
             }
         }
 
+        /// <summary>Batch mode: reconstruye el Menú Principal y los Créditos (textos de créditos y controles).</summary>
+        public static void BatchBuildMenuAndCredits()
+        {
+            try
+            {
+                BuildAudioLibrary();
+                BuildMainMenu();
+                BuildCredits();
+                AssetDatabase.SaveAssets();
+                Debug.Log("[KeeperGameBuilder] OK");
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                EditorApplication.Exit(1);
+            }
+        }
+
         public static void BuildAll()
         {
             Log("1/4 Visuales pixel art (Nivel 1, hojas de sprites, clips)");
@@ -293,6 +312,7 @@ namespace KeeperOfMemories.EditorTools
                 new AudioLibrary.MusicEntry { track = MusicTrack.Intro, clip = Clip("Music", "mus_intro_story"), volume = 0.75f },
                 new AudioLibrary.MusicEntry { track = MusicTrack.Exploration, clip = Clip("Music", "mus_exploration"), volume = 0.6f },
                 new AudioLibrary.MusicEntry { track = MusicTrack.Boss, clip = Clip("Music", "mus_boss_battle"), volume = 0.7f },
+                new AudioLibrary.MusicEntry { track = MusicTrack.BossPhaseTwo, clip = Clip("Music", "mus_boss_phase2"), volume = 0.7f },
                 new AudioLibrary.MusicEntry { track = MusicTrack.Epilogue, clip = Clip("Music", "mus_epilogue"), volume = 0.75f },
             };
 
@@ -318,6 +338,28 @@ namespace KeeperOfMemories.EditorTools
                 Sfx(Audio.Sfx.UiClick, "sfx_ui_click", 0.6f, 0.03f),
                 Sfx(Audio.Sfx.UiHover, "sfx_ui_hover", 0.35f, 0.05f, 0.05f),
                 Sfx(Audio.Sfx.Typewriter, "sfx_typewriter", 0.35f, 0.15f, 0.03f),
+                Sfx(Audio.Sfx.Footstep1, "sfx_footstep_1", 0.28f, 0.08f, 0.05f),
+                Sfx(Audio.Sfx.Footstep2, "sfx_footstep_2", 0.28f, 0.08f, 0.05f),
+                Sfx(Audio.Sfx.SlashHeavy, "sfx_slash_heavy", 0.75f, 0.05f, 0.05f),
+                Sfx(Audio.Sfx.RisingSlash, "sfx_rising_slash", 0.7f, 0.05f, 0.05f),
+                Sfx(Audio.Sfx.Plunge, "sfx_plunge", 0.65f, 0.03f, 0.1f),
+                Sfx(Audio.Sfx.Shockwave, "sfx_shockwave", 0.9f, 0.04f, 0.1f),
+                Sfx(Audio.Sfx.Glide, "sfx_glide", 0.4f, 0.08f, 0.25f),
+                Sfx(Audio.Sfx.BossSlash, "sfx_boss_slash", 0.9f, 0.05f, 0.1f),
+                Sfx(Audio.Sfx.VoxAttack1, "vox_attack_1", 0.5f, 0.06f, 0.03f),
+                Sfx(Audio.Sfx.VoxAttack2, "vox_attack_2", 0.5f, 0.06f, 0.03f),
+                Sfx(Audio.Sfx.VoxAttack3, "vox_attack_3", 0.5f, 0.06f, 0.03f),
+                Sfx(Audio.Sfx.VoxAttackHeavy, "vox_attack_heavy", 0.6f, 0.04f, 0.03f),
+                Sfx(Audio.Sfx.VoxJump, "vox_jump", 0.38f, 0.06f, 0.03f),
+                Sfx(Audio.Sfx.VoxDash, "vox_dash", 0.4f, 0.06f, 0.03f),
+                Sfx(Audio.Sfx.VoxHurt1, "vox_hurt_1", 0.65f, 0.05f, 0.03f),
+                Sfx(Audio.Sfx.VoxHurt2, "vox_hurt_2", 0.65f, 0.05f, 0.03f),
+                Sfx(Audio.Sfx.VoxDeath, "vox_death", 0.75f, 0.0f, 0.5f),
+                Sfx(Audio.Sfx.VoxBossGrowl, "vox_boss_growl", 0.85f, 0.06f, 0.25f),
+                Sfx(Audio.Sfx.LightShot, "sfx_light_shot", 0.6f, 0.08f, 0.05f),
+                Sfx(Audio.Sfx.TransformBurst, "sfx_transform", 1.0f, 0.0f, 0.5f),
+                Sfx(Audio.Sfx.TransformEnd, "sfx_transform_end", 0.7f, 0.0f, 0.5f),
+                Sfx(Audio.Sfx.VoxTransform, "vox_transform", 0.85f, 0.0f, 0.5f),
             };
             int missing = library.music.Count(m => m.clip == null) + library.sfx.Count(s => s.clip == null);
             if (missing > 0) Debug.LogWarning($"[KeeperGameBuilder] {missing} clips de audio sin encontrar: ejecuta Tools/generate_audio_assets.py.");

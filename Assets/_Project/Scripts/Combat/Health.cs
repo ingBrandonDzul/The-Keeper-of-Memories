@@ -25,6 +25,8 @@ namespace KeeperOfMemories.Combat
         public Team Team => team;
         public bool IsAlive => Current > 0;
         public bool IsInvulnerable => Time.time < _invulnerableUntil;
+        /// <summary>Multiplica el daño recibido (la Ascensión del Guardián lo baja a la mitad).</summary>
+        public float DamageTakenMultiplier { get; set; } = 1f;
 
         private void Awake()
         {
@@ -45,6 +47,7 @@ namespace KeeperOfMemories.Combat
 
             int amount = Mathf.Max(0, info.Amount);
             if (team == Team.Player && info.SourceTeam == Team.Enemy) amount = Difficulty.ScaleDamage(amount);
+            if (DamageTakenMultiplier != 1f && amount > 0) amount = Mathf.Max(1, Mathf.RoundToInt(amount * DamageTakenMultiplier));
             Current = Mathf.Max(0, Current - amount);
             if (invulnerabilityOnHit > 0f) GrantInvulnerability(invulnerabilityOnHit);
 

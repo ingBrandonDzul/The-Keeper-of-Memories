@@ -132,6 +132,8 @@ namespace KeeperOfMemories.Player
         public bool RisingSlashUsed { get; set; }
         /// <summary>Raíz visual (sprite + Animator): los ataques aéreos la giran.</summary>
         public Transform VisualRoot => visualRoot;
+        /// <summary>Capas de suelo (los proyectiles del jugador se deshacen contra ellas).</summary>
+        public LayerMask GroundMask => groundCheck.groundMask;
         public int BackdashReadyTick { get; set; }
         public int LastGroundedTick { get; private set; } = Never;
         public int KnockbackDirection { get; private set; } = -1;
@@ -186,6 +188,10 @@ namespace KeeperOfMemories.Player
             AirAttackState = new PlayerAirAttackState(this);
             HurtState = new PlayerHurtState(this);
             DeadState = new PlayerDeadState(this);
+
+            // Arma a distancia y transformación: se añaden solas, sin tocar el prefab ni las escenas.
+            if (GetComponent<PlayerRangedAttack>() == null) gameObject.AddComponent<PlayerRangedAttack>();
+            if (GetComponent<PlayerTransformation>() == null) gameObject.AddComponent<PlayerTransformation>();
         }
 
         private void OnEnable()
@@ -420,7 +426,16 @@ namespace KeeperOfMemories.Player
             else StateMachine.ChangeState(IdleState);
         }
 
-        internal void NotifyAttackStarted(int stepIndex) => AttackStarted?.Invoke(stepIndex);
+        /// <param name="stepIndex">Golpe del Animator (0, 1, 2).</param>
+        /// <param name="sound">Acción que oye el audio: Attack (el tercer golpe pasa a AttackFinisher solo),
+        /// RisingSlash o Plunge.</param>
+        internal void NotifyAttackStarted(int stepIndex, PlayerAction sound = PlayerAction.Attack)
+        {
+            _attackSound = sound;
+            AttackStarted?.Invoke(stepIndex);
+        }
+
+        private PlayerAction _attackSound = PlayerAction.Attack;
 
         #endregion
 
@@ -441,6 +456,7 @@ namespace KeeperOfMemories.Player
         private void OnDied(DamageInfo info)
         {
             StateMachine.ChangeState(DeadState);
+            PlayerEvents.RaiseAction(PlayerAction.Death, transform.position);
             PlayerEvents.RaiseDied();
         }
 
@@ -472,7 +488,11 @@ namespace KeeperOfMemories.Player
         private void RaiseJumpAction() => PlayerEvents.RaiseAction(PlayerAction.Jump, transform.position);
         private void RaiseAirJumpAction() => PlayerEvents.RaiseAction(PlayerAction.AirJump, transform.position);
         private void RaiseLandAction() => PlayerEvents.RaiseAction(PlayerAction.Land, transform.position);
-        private void RaiseAttackAction(int step) => PlayerEvents.RaiseAction(PlayerAction.Attack, transform.position);
+        private void RaiseAttackAction(int step)
+        {
+            PlayerAction action = _attackSound == PlayerAction.Attack && step >= 2 ? PlayerAction.AttackFinisher : _attackSound;
+            PlayerEvents.RaiseAction(action, transform.position);
+        }
 
         private void OnStateChanged(PlayerState previous, PlayerState next)
         {

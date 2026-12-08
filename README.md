@@ -3,7 +3,8 @@
 Metroidvania 2D gótico de acción y aventura. Proyecto final de **Graficación** (2026).
 
 - **Alumno / Desarrollador:** Brandon Isai Dzul Cupul
-- **Docente:** Ysenia
+- **Docente de la materia:** Genny Yesenia Cetina Marrufo
+- **Voz del Guardián hecha por:** Mtro. Leonel Pech May
 
 ## Cómo abrirlo y jugar
 
@@ -28,10 +29,14 @@ Metroidvania 2D gótico de acción y aventura. Proyecto final de **Graficación*
 | Planear* | Mantener Saltar al caer | Mantener A |
 | Atacar (combo de 3 golpes) | J / Clic izquierdo | X |
 | Backdash / Air Dash* | Shift izquierdo / L | RB / RT |
+| Pluma de Luz (disparo a distancia; Arriba/Abajo apunta) | I / Clic derecho | B |
+| Ascensión del Guardián (con la Resonancia llena) | Q / O | LB / LT |
 | Interactuar (velas, NPC) | E | Y |
 | Pausa | Esc | Start |
 
 \* Se desbloquea al recuperar recuerdos de los Libros Malditos.
+
+**Ascensión del Guardián:** la barra de Resonancia (bajo los objetos del HUD) se llena golpeando y derrotando enemigos, y de golpe al purificar un recuerdo. Llena, Q transforma al Guardián durante 15 s: forma dorada más grande, daño ×1,5, ataques y movimiento más rápidos, mitad de daño recibido, onda de luz al despertar y la Pluma de Luz dispara tres plumas que atraviesan enemigos.
 
 ## Flujo del juego
 

@@ -11,6 +11,8 @@ namespace KeeperOfMemories.Audio
         Exploration = 3,
         Boss = 4,
         Epilogue = 5,
+        /// <summary>Segunda fase del Devorador: un semitono más alto, más rápido y con doble bombo.</summary>
+        BossPhaseTwo = 6,
     }
 
     public enum Sfx
@@ -33,6 +35,34 @@ namespace KeeperOfMemories.Audio
         UiClick = 15,
         UiHover = 16,
         Typewriter = 17,
+
+        // Movimiento
+        Footstep1 = 18,
+        Footstep2 = 19,
+        SlashHeavy = 20,
+        RisingSlash = 21,
+        Plunge = 22,
+        Shockwave = 23,
+        Glide = 24,
+        BossSlash = 25,
+
+        // Voz del Guardián (gritos sintetizados por formantes) y del jefe
+        VoxAttack1 = 26,
+        VoxAttack2 = 27,
+        VoxAttack3 = 28,
+        VoxAttackHeavy = 29,
+        VoxJump = 30,
+        VoxDash = 31,
+        VoxHurt1 = 32,
+        VoxHurt2 = 33,
+        VoxDeath = 34,
+        VoxBossGrowl = 35,
+
+        // Pluma de Luz y Ascensión del Guardián
+        LightShot = 36,
+        TransformBurst = 37,
+        TransformEnd = 38,
+        VoxTransform = 39,
     }
 
     /// <summary>
