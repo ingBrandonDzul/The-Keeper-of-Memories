@@ -20,6 +20,8 @@ namespace KeeperOfMemories.UI
         {
             public Sprite illustration;
             [TextArea(2, 5)] public string[] lines;
+            [Tooltip("Narración (voz clonada) de cada línea, en el mismo orden que Lines. Opcional.")]
+            public AudioClip[] voices;
             [Tooltip("Paneo: posición inicial y final de la imagen (px de la referencia 640×360).")]
             public Vector2 panFrom;
             public Vector2 panTo;
@@ -68,13 +70,19 @@ namespace KeeperOfMemories.UI
                 _kenBurns = StartCoroutine(KenBurns(panel, duration + fadeSeconds * 2f));
                 yield return FadeIllustration(0f, 1f);
 
-                foreach (string line in panel.lines)
+                for (int i = 0; i < panel.lines.Length; i++)
                 {
-                    yield return TypeLine(line);
-                    float until = Time.time + holdAfterLine;
+                    AudioClip voice = VoiceFor(panel, i);
+                    float voiceLength = AudioManager.PlayVoice(voice);
+                    float voiceEnd = Time.time + voiceLength;
+                    yield return TypeLine(panel.lines[i], voiceLength);
+                    // Con voz: la línea se queda hasta que termina de hablar (+ un respiro); sin voz, la pausa fija.
+                    float until = voice != null ? Mathf.Max(Time.time + 0.6f, voiceEnd + 0.5f) : Time.time + holdAfterLine;
                     if (continueHint != null) continueHint.SetActive(true);
                     yield return null;
-                    while (Time.time < until && !UIInput.ConfirmPressedThisFrame()) yield return null;
+                    bool skipped = false;
+                    while (Time.time < until && !(skipped = UIInput.ConfirmPressedThisFrame())) yield return null;
+                    if (skipped) AudioManager.StopVoice(false);
                     if (continueHint != null) continueHint.SetActive(false);
                 }
 
@@ -84,10 +92,17 @@ namespace KeeperOfMemories.UI
             Leave();
         }
 
+        private static AudioClip VoiceFor(Panel panel, int line) =>
+            panel.voices != null && line < panel.voices.Length ? panel.voices[line] : null;
+
         private float EstimateDuration(Panel panel)
         {
             float total = 0f;
-            foreach (string line in panel.lines) total += line.Length / charactersPerSecond + holdAfterLine;
+            for (int i = 0; i < panel.lines.Length; i++)
+            {
+                AudioClip voice = VoiceFor(panel, i);
+                total += voice != null ? voice.length + 0.5f : panel.lines[i].Length / charactersPerSecond + holdAfterLine;
+            }
             return Mathf.Max(3f, total);
         }
 
@@ -106,7 +121,8 @@ namespace KeeperOfMemories.UI
             }
         }
 
-        private IEnumerator TypeLine(string line)
+        /// <summary>Máquina de escribir. Con voz, el texto avanza al ritmo de la narración (termina al 85 % del audio).</summary>
+        private IEnumerator TypeLine(string line, float voiceLength = 0f)
         {
             if (storyText == null) yield break;
             storyText.alpha = 1f;
@@ -115,15 +131,16 @@ namespace KeeperOfMemories.UI
             storyText.ForceMeshUpdate();
             int total = storyText.textInfo.characterCount;
             yield return null;
+            float speed = voiceLength > 0f ? Mathf.Max(8f, total / (voiceLength * 0.85f)) : charactersPerSecond;
             float shown = 0f;
             int lastTick = 0;
             while (shown < total)
             {
                 if (UIInput.ConfirmPressedThisFrame()) break;
-                shown += charactersPerSecond * Time.deltaTime;
+                shown += speed * Time.deltaTime;
                 int visible = Mathf.Min(total, Mathf.FloorToInt(shown));
                 storyText.maxVisibleCharacters = visible;
-                if (visible - lastTick >= 2)
+                if (voiceLength <= 0f && visible - lastTick >= 2)
                 {
                     lastTick = visible;
                     AudioManager.PlaySfx(Sfx.Typewriter, 0.3f);
@@ -159,6 +176,7 @@ namespace KeeperOfMemories.UI
         {
             if (_leaving) return;
             _leaving = true;
+            AudioManager.StopVoice();
             AudioManager.StopMusic(1.2f);
             SceneFlow.Load(nextScene, 1.2f, 1f);
         }

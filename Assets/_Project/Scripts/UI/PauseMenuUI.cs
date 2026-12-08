@@ -42,7 +42,7 @@ namespace KeeperOfMemories.UI
 
         private void Update()
         {
-            if (!PausePressed() || SceneFlow.IsTransitioning) return;
+            if (!PausePressed() || SceneFlow.IsTransitioning || GameOverScreenUI.IsOpen) return;
             if (_open) Close();
             else if (!TimeScaleController.IsPaused) Open();
         }

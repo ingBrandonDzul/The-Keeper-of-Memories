@@ -18,6 +18,24 @@ namespace KeeperOfMemories.Player
             new AttackStep("Estocada", 18, 0.10f, 0.10f, 0.28f, new Vector2(1.35f, 1.25f), new Vector2(2.3f, 0.9f), new Vector2(7f, 3.5f), 0.10f, 4f),
         };
 
+        [Header("Ataques aéreos")]
+        [Tooltip("Combo en el aire (Atacar sin dirección): tajo, revés y giro completo que golpea alrededor.")]
+        [SerializeField] private AttackStep[] airComboSteps =
+        {
+            new AttackStep("Tajo Aéreo", 11, 0.05f, 0.08f, 0.14f, new Vector2(1.1f, 1.2f), new Vector2(2.0f, 1.5f), new Vector2(3f, 3f), 0.05f, 0f),
+            new AttackStep("Revés Aéreo", 12, 0.05f, 0.08f, 0.16f, new Vector2(1.0f, 1.0f), new Vector2(2.0f, 1.7f), new Vector2(3.5f, 3.5f), 0.06f, 0f),
+            new AttackStep("Giro del Guardián", 16, 0.06f, 0.22f, 0.18f, new Vector2(0f, 1.2f), new Vector2(3.4f, 2.8f), new Vector2(6f, 4f), 0.08f, 0f),
+        };
+        [Tooltip("Arriba + Atacar en el aire: corte que sube y lanza al enemigo hacia arriba.")]
+        [SerializeField] private AttackStep risingSlash =
+            new AttackStep("Corte Ascendente", 15, 0.05f, 0.12f, 0.18f, new Vector2(0.4f, 2.6f), new Vector2(2.4f, 2.2f), new Vector2(1.5f, 9f), 0.07f, 0f);
+        [Tooltip("Abajo + Atacar en el aire: picada con la espada hacia abajo; rebota al golpear.")]
+        [SerializeField] private AttackStep plungeStrike =
+            new AttackStep("Picada de Tinta", 18, 0.08f, 0.6f, 0.0f, new Vector2(0.2f, -0.1f), new Vector2(1.8f, 1.6f), new Vector2(2f, -2f), 0.08f, 0f);
+        [Tooltip("Onda al aterrizar de la picada (golpea a ambos lados).")]
+        [SerializeField] private AttackStep plungeShockwave =
+            new AttackStep("Onda de Tinta", 12, 0f, 0.08f, 0.22f, new Vector2(0f, 0.5f), new Vector2(5f, 1.2f), new Vector2(6f, 4f), 0.06f, 0f);
+
         [Tooltip("Capas que el ataque puede golpear (enemigos, libros, objetos rompibles).")]
         [SerializeField] private LayerMask hittableLayers = ~0;
         [SerializeField] private Team team = Team.Player;
@@ -33,6 +51,12 @@ namespace KeeperOfMemories.Player
         public float DamageMultiplier { get; set; } = 1f;
 
         public int ComboLength => comboSteps != null ? comboSteps.Length : 0;
+        public int AirComboLength => airComboSteps != null ? airComboSteps.Length : 0;
+        public AttackStep RisingSlash => risingSlash;
+        public AttackStep PlungeStrike => plungeStrike;
+        public AttackStep PlungeShockwave => plungeShockwave;
+
+        public AttackStep GetAirStep(int index) => airComboSteps[Mathf.Clamp(index, 0, airComboSteps.Length - 1)];
 
         private void Awake()
         {
@@ -89,6 +113,12 @@ namespace KeeperOfMemories.Player
             Gizmos.color = new Color(1f, 0.85f, 0.2f, 0.8f);
             foreach (AttackStep step in comboSteps)
                 Gizmos.DrawWireCube(HitboxCenter(step, facing), step.hitboxSize);
+            Gizmos.color = new Color(0.6f, 0.8f, 1f, 0.8f);
+            if (airComboSteps != null)
+                foreach (AttackStep step in airComboSteps)
+                    Gizmos.DrawWireCube(HitboxCenter(step, facing), step.hitboxSize);
+            foreach (AttackStep step in new[] { risingSlash, plungeStrike, plungeShockwave })
+                if (step != null) Gizmos.DrawWireCube(HitboxCenter(step, facing), step.hitboxSize);
         }
     }
 }

@@ -4,6 +4,7 @@ using KeeperOfMemories.Audio;
 using KeeperOfMemories.Combat;
 using KeeperOfMemories.Core;
 using KeeperOfMemories.Player;
+using KeeperOfMemories.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -24,6 +25,10 @@ namespace KeeperOfMemories.Gameplay
         [SerializeField] private float levelEndX = 50f;
         [Tooltip("Segundos entre la muerte y la recarga desde el último punto de control.")]
         [SerializeField, Min(0.2f)] private float respawnDelay = 1.6f;
+        [Tooltip("Segundos entre la muerte y la pantalla de derrota (se ve caer al Guardián).")]
+        [SerializeField, Min(0f)] private float gameOverDelay = 1.1f;
+        [Tooltip("Mostrar la pantalla de derrota (Resources/KeeperGameOverScreen) en vez de recargar sola.")]
+        [SerializeField] private bool showGameOverScreen = true;
         [Tooltip("Si el jugador cae por debajo de esta Y (fuera del mapa), vuelve al último punto seguro con daño.")]
         [SerializeField] private float fallKillY = -16f;
         [SerializeField, Min(0)] private int fallDamage = 20;
@@ -125,6 +130,17 @@ namespace KeeperOfMemories.Gameplay
         {
             CameraShake.AddTrauma(0.5f);
             AudioManager.SetMusicDuck(0.4f);
+            if (showGameOverScreen)
+            {
+                var prefab = Resources.Load<GameOverScreenUI>(GameOverScreenUI.ResourcePath);
+                if (prefab != null)
+                {
+                    yield return new WaitForSecondsRealtime(gameOverDelay);
+                    // La pantalla decide: reintentar (recarga desde el punto de control) o ir al menú.
+                    Instantiate(prefab).Show();
+                    yield break;
+                }
+            }
             yield return new WaitForSecondsRealtime(respawnDelay);
             AudioManager.SetMusicDuck(1f);
             SceneFlow.ReloadCurrent();

@@ -33,6 +33,7 @@ namespace KeeperOfMemories.Audio
         private MusicTrack _currentTrack = MusicTrack.None;
         private float _currentTrackVolume = 1f;
         private float _duck = 1f;
+        private AudioSource _voiceSource;
 
         public MusicTrack CurrentTrack => _currentTrack;
 
@@ -133,6 +134,39 @@ namespace KeeperOfMemories.Audio
             Instance._duck = Mathf.Clamp01(factor);
             Instance.ApplyMusicVolume();
         }
+
+        /// <summary>
+        /// Narración de las cinemáticas (voz clonada): una sola fuente dedicada, la música baja mientras habla.
+        /// Devuelve la duración del clip en segundos (0 si no hay clip).
+        /// </summary>
+        public static float PlayVoice(AudioClip clip, float volume = 1f)
+        {
+            if (clip == null) return 0f;
+            AudioManager manager = Ensure();
+            if (manager == null) return 0f;
+            if (manager._voiceSource == null)
+            {
+                manager._voiceSource = manager.gameObject.AddComponent<AudioSource>();
+                manager._voiceSource.playOnAwake = false;
+                manager._voiceSource.ignoreListenerPause = true;
+            }
+            manager._voiceSource.Stop();
+            manager._voiceSource.clip = clip;
+            manager._voiceSource.volume = Mathf.Clamp01(volume) * manager.masterVolume;
+            manager._voiceSource.Play();
+            SetMusicDuck(0.45f);
+            return clip.length;
+        }
+
+        /// <summary>Corta la narración en curso; con <paramref name="restoreMusic"/> la música vuelve a su volumen.</summary>
+        public static void StopVoice(bool restoreMusic = true)
+        {
+            if (!HasInstance) return;
+            if (Instance._voiceSource != null) Instance._voiceSource.Stop();
+            if (restoreMusic) SetMusicDuck(1f);
+        }
+
+        public static bool IsVoicePlaying => HasInstance && Instance._voiceSource != null && Instance._voiceSource.isPlaying;
 
         #endregion
 

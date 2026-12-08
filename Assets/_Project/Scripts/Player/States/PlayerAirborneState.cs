@@ -19,7 +19,8 @@ namespace KeeperOfMemories.Player
         {
             if (Player.TryConsumeAttack())
             {
-                Machine.ChangeState(Player.AttackState);
+                // En el aire: combo aéreo, Corte Ascendente (arriba) o Picada (abajo).
+                Machine.ChangeState(Player.AirAttackState);
                 return;
             }
 

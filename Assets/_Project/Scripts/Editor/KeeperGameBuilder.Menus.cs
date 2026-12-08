@@ -33,6 +33,9 @@ namespace KeeperOfMemories.EditorTools
             ("Doble salto *", "Saltar en el aire"),
             ("Planear *", "Mantener Saltar al caer"),
             ("Atacar (combo x3)", "J / Clic izquierdo"),
+            ("Combo aéreo + giro", "J en el aire"),
+            ("Corte ascendente", "Arriba + J en el aire"),
+            ("Picada (rebota)", "Abajo + J en el aire"),
             ("Backdash / Air Dash *", "Shift izquierdo / L"),
             ("Interactuar (velas, NPC)", "E"),
             ("Pausa", "Esc"),
@@ -61,6 +64,9 @@ namespace KeeperOfMemories.EditorTools
             runeSpin.Scaling.pulseMin = new Vector2(1.9f, 1.9f);
             runeSpin.Scaling.pulseMax = new Vector2(2.05f, 2.05f);
             runeSpin.Scaling.frequency = 0.25f;
+
+            // El Guardián y Ella: la pareja y los recuerdos que se le escapan (detrás de los botones).
+            BuildTitleVignette(root);
 
             var main = new GameObject("Main", typeof(RectTransform));
             main.transform.SetParent(root, false);
@@ -112,7 +118,7 @@ namespace KeeperOfMemories.EditorTools
             RectTransform controlsPanel = Stretch("Controls Panel", root);
             Img(controlsPanel, UiSprite("ui_white"), new Color(0.02f, 0.02f, 0.05f, 0.7f), raycast: true);
             CanvasGroup controlsGroup = Group(controlsPanel.gameObject, 0f);
-            RectTransform controlsCard = Rect("Card", controlsPanel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(480f, 290f));
+            RectTransform controlsCard = Rect("Card", controlsPanel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(480f, 344f));
             Img(controlsCard, UiSprite("ui_panel_frame"), Color.white, sliced: true);
             Label("Header", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -14f), new Vector2(440f, 22f), "CONTROLES", 20f, Gold);
             Img(Rect("Ornament", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -46f), new Vector2(320f, 24f)), UiSprite("ui_title_ornament"), Color.white);
@@ -124,9 +130,9 @@ namespace KeeperOfMemories.EditorTools
                 Label($"Keys {i + 1}", controlsCard, new Vector2(0.5f, 1f), new Vector2(0f, 1f), new Vector2(10f, y), new Vector2(210f, 14f),
                       ControlRows[i].keys, 10f, Parchment, TextAlignmentOptions.Left);
             }
-            Label("Gamepad", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -214f), new Vector2(460f, 14f),
+            Label("Gamepad", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -268f), new Vector2(460f, 14f),
                   "Mando: stick o cruceta · A saltar · X atacar · RB dash · Y interactuar", 10f, Silver);
-            Label("Note", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -230f), new Vector2(460f, 14f),
+            Label("Note", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -284f), new Vector2(460f, 14f),
                   "* Se desbloquea al recuperar recuerdos de los Libros Malditos", 10f, new Color(Silver.r, Silver.g, Silver.b, 0.7f));
             Button controlsBack = GothicButton("Btn_Volver", controlsCard, new Vector2(0.5f, 0f), new Vector2(0f, 24f), new Vector2(120f, 30f), "VOLVER", 10f);
 
@@ -160,20 +166,25 @@ namespace KeeperOfMemories.EditorTools
             Transform root = canvas.transform;
             Img(Stretch("Black", root), UiSprite("ui_white"), Color.black);
 
-            RectTransform frame = Rect("Illustration Frame", root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 30f), new Vector2(640f, 360f));
+            RectTransform frame = Rect("Illustration Frame", root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(640f, 360f));
             frame.gameObject.AddComponent<RectMask2D>();
             CanvasGroup illustrationGroup = Group(frame.gameObject, 0f);
             RectTransform illustrationRect = Rect("Illustration", frame, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(640f, 360f));
             Image illustration = Img(illustrationRect, UiSprite("intro_01_tree"), Color.white);
             Img(Stretch("Vignette", root), UiSprite("ui_vignette"), Color.white);
 
-            RectTransform band = Rect("Text Band", root, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(640f, 96f));
+            // Texto de la historia en la parte superior (las ilustraciones tienen a los personajes abajo).
+            RectTransform band = Rect("Text Band", root, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(640f, 100f));
             Img(band, UiSprite("ui_white"), new Color(0f, 0f, 0f, 0.72f));
-            TextMeshProUGUI story = Label("Story Text", band, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 6f), new Vector2(580f, 70f),
+            TextMeshProUGUI story = Label("Story Text", band, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 2f), new Vector2(600f, 84f),
                                           "", 20f, Parchment);
             story.lineSpacing = 4f;
+            // Hasta 3 líneas a 20 pt; si una frase no cabe, baja hasta 14 pt en vez de salirse de la banda.
+            story.enableAutoSizing = true;
+            story.fontSizeMax = 20f;
+            story.fontSizeMin = 14f;
             TextMeshProUGUI hint = Label("Continue", band, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-12f, 6f), new Vector2(20f, 12f), "▸", 10f, Gold);
-            Button skip = GothicButton("Btn_Saltar", root, new Vector2(1f, 1f), new Vector2(-62f, -22f), new Vector2(100f, 26f), "SALTAR ▸", 10f);
+            Button skip = GothicButton("Btn_Saltar", root, new Vector2(1f, 0f), new Vector2(-62f, 22f), new Vector2(100f, 26f), "SALTAR ▸", 10f);
 
             var controller = new GameObject("IntroStoryController").AddComponent<IntroStoryController>();
             Set(controller, "illustration", illustration);
@@ -205,6 +216,7 @@ namespace KeeperOfMemories.EditorTools
                     "Purifica los Libros. Recupera tus memorias. Cumple la promesa.",
                 }, new Vector2(0f, -16f), new Vector2(0f, 8f), 1f, 1.18f),
             };
+            int introLine = 0;
             var so = new SerializedObject(controller);
             SerializedProperty array = so.FindProperty("panels");
             array.arraySize = panels.Length;
@@ -215,6 +227,11 @@ namespace KeeperOfMemories.EditorTools
                 SerializedProperty lines = p.FindPropertyRelative("lines");
                 lines.arraySize = panels[i].lines.Length;
                 for (int j = 0; j < panels[i].lines.Length; j++) lines.GetArrayElementAtIndex(j).stringValue = panels[i].lines[j];
+                // Narración con la voz clonada: vo_intro_01… en el orden de las líneas.
+                SerializedProperty voices = p.FindPropertyRelative("voices");
+                voices.arraySize = panels[i].lines.Length;
+                for (int j = 0; j < panels[i].lines.Length; j++)
+                    voices.GetArrayElementAtIndex(j).objectReferenceValue = VoiceClip($"vo_intro_{++introLine:00}");
                 p.FindPropertyRelative("panFrom").vector2Value = panels[i].from;
                 p.FindPropertyRelative("panTo").vector2Value = panels[i].to;
                 p.FindPropertyRelative("zoomFrom").floatValue = panels[i].z0;
@@ -282,13 +299,17 @@ namespace KeeperOfMemories.EditorTools
             Set(spawner, "material", Lit);
 
             Canvas canvas = CreateCanvas("Epilogue Canvas", 0);
-            RectTransform band = Rect("Text Panel", canvas.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 12f), new Vector2(520f, 84f));
+            // Diálogo en la parte superior: abajo están el Guardián, el Eco y el árbol.
+            RectTransform band = Rect("Text Panel", canvas.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -8f), new Vector2(600f, 104f));
             Img(band, UiSprite("ui_panel_frame"), new Color(1f, 1f, 1f, 0.92f), sliced: true);
             CanvasGroup textGroup = Group(band.gameObject, 0f);
             TextMeshProUGUI speaker = Label("Speaker", band, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -9f), new Vector2(300f, 12f), "", 10f, Gold, TextAlignmentOptions.Left);
-            TextMeshProUGUI body = Label("Body", band, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -26f), new Vector2(492f, 52f), "", 20f, Parchment, TextAlignmentOptions.TopLeft);
+            TextMeshProUGUI body = Label("Body", band, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -24f), new Vector2(572f, 74f), "", 20f, Parchment, TextAlignmentOptions.TopLeft);
             body.lineSpacing = 4f;
-            Button skip = GothicButton("Btn_Saltar", canvas.transform, new Vector2(1f, 1f), new Vector2(-62f, -22f), new Vector2(100f, 26f), "SALTAR ▸", 10f);
+            body.enableAutoSizing = true;
+            body.fontSizeMax = 20f;
+            body.fontSizeMin = 14f;
+            Button skip = GothicButton("Btn_Saltar", canvas.transform, new Vector2(1f, 0f), new Vector2(-62f, 22f), new Vector2(100f, 26f), "SALTAR ▸", 10f);
 
             var controller = new GameObject("EpilogueController").AddComponent<EpilogueController>();
             Set(controller, "keeper", keeper.transform);
@@ -322,6 +343,7 @@ namespace KeeperOfMemories.EditorTools
                 b.FindPropertyRelative("speaker").stringValue = beats[i].speaker;
                 b.FindPropertyRelative("text").stringValue = beats[i].text;
                 b.FindPropertyRelative("action").intValue = (int)beats[i].action;
+                b.FindPropertyRelative("voice").objectReferenceValue = VoiceClip($"vo_epi_{i + 1:00}");
             }
             so.ApplyModifiedPropertiesWithoutUndo();
             RetargetLights();
@@ -378,17 +400,17 @@ namespace KeeperOfMemories.EditorTools
                 y += h;
             }
             content.sizeDelta = new Vector2(600f, y);
-            Button back = GothicButton("Btn_Menu", root, new Vector2(1f, 0f), new Vector2(-62f, 22f), new Vector2(100f, 26f), "MENÚ ▸", 10f);
-            TextMeshProUGUI finalScore = Label("Final Score", root, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -10f),
-                                               new Vector2(500f, 14f), "", 10f, Gold);
-            var finalUi = finalScore.gameObject.AddComponent<ScoreUI>();
-            Set(finalUi, "mode", ScoreUI.Mode.Final);
-            Set(finalUi, "label", finalScore);
+            CanvasGroup scrollGroup = Group(content.gameObject, 1f);
+            Button back = GothicButton("Btn_Saltar", root, new Vector2(1f, 0f), new Vector2(-62f, 22f), new Vector2(100f, 26f), "SALTAR ▸", 10f);
+            // Al final de los créditos: imagen del puntaje final + VOLVER A JUGAR / MENÚ PRINCIPAL.
+            FinalScoreScreenUI finalScore = BuildFinalScoreCard(root);
 
             var controller = new GameObject("CreditsController").AddComponent<CreditsController>();
             Set(controller, "scrollContent", content);
             Set(controller, "endY", 180f + y / 2f);
             Set(controller, "backButton", back);
+            Set(controller, "finalScore", finalScore);
+            Set(controller, "scrollGroup", scrollGroup);
             SaveScene(scene, SceneNames.Credits);
         }
 

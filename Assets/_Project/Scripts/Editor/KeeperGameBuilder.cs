@@ -110,6 +110,7 @@ namespace KeeperOfMemories.EditorTools
             ImportUiArt();
             ImportWorldSingles();
             ImportAudio();
+            ImportVoice();
             BuildFontAsset();
             BuildAudioLibrary();
             BuildFxLibrary();
@@ -125,6 +126,7 @@ namespace KeeperOfMemories.EditorTools
             BuildMainMenu();
             BuildIntroStory();
             BuildCredits();
+            BuildGameOverScreenPrefab();
 
             Log("4/4 Build Settings y proyectos C#");
             RegisterScenes();

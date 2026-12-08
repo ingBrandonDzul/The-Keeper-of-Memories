@@ -126,6 +126,12 @@ namespace KeeperOfMemories.Player
         public bool AirJumpUsed { get; set; }
         public bool AirDashUsed { get; set; }
         public bool IsGliding { get; set; }
+        /// <summary>Combos aéreos hechos desde el último aterrizaje (los dos primeros frenan la caída).</summary>
+        public int AirCombosThisJump { get; set; }
+        /// <summary>El Corte Ascendente se puede usar una vez por salto.</summary>
+        public bool RisingSlashUsed { get; set; }
+        /// <summary>Raíz visual (sprite + Animator): los ataques aéreos la giran.</summary>
+        public Transform VisualRoot => visualRoot;
         public int BackdashReadyTick { get; set; }
         public int LastGroundedTick { get; private set; } = Never;
         public int KnockbackDirection { get; private set; } = -1;
@@ -144,6 +150,7 @@ namespace KeeperOfMemories.Player
         public PlayerBackdashState BackdashState { get; private set; }
         public PlayerAirDashState AirDashState { get; private set; }
         public PlayerAttackState AttackState { get; private set; }
+        public PlayerAirAttackState AirAttackState { get; private set; }
         public PlayerHurtState HurtState { get; private set; }
         public PlayerDeadState DeadState { get; private set; }
 
@@ -176,6 +183,7 @@ namespace KeeperOfMemories.Player
             BackdashState = new PlayerBackdashState(this);
             AirDashState = new PlayerAirDashState(this);
             AttackState = new PlayerAttackState(this);
+            AirAttackState = new PlayerAirAttackState(this);
             HurtState = new PlayerHurtState(this);
             DeadState = new PlayerDeadState(this);
         }
@@ -286,6 +294,7 @@ namespace KeeperOfMemories.Player
         }
 
         public float MoveX => InputReader.MoveX;
+        public float MoveY => InputReader.MoveY;
         public bool JumpHeld => InputReader.JumpHeld;
         public bool HasBufferedJump => Tick - _lastJumpPressTick <= BufferTicks;
         public bool HasBufferedDash => Tick - _lastDashPressTick <= BufferTicks;
@@ -317,6 +326,8 @@ namespace KeeperOfMemories.Player
             LastGroundedTick = Tick;
             AirJumpUsed = false;
             AirDashUsed = false;
+            AirCombosThisJump = 0;
+            RisingSlashUsed = false;
             if (!wasGrounded) Landed?.Invoke();
         }
 
@@ -444,6 +455,8 @@ namespace KeeperOfMemories.Player
             IsGliding = false;
             AirJumpUsed = false;
             AirDashUsed = false;
+            AirCombosThisJump = 0;
+            RisingSlashUsed = false;
             Health.Revive();
             Health.GrantInvulnerability(1f);
             _damageInvulnerableUntil = Time.time + 1f;

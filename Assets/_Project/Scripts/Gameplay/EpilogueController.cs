@@ -22,6 +22,8 @@ namespace KeeperOfMemories.Gameplay
             [TextArea(2, 4)] public string text;
             [Tooltip("Acción al empezar esta línea.")]
             public BeatAction action;
+            [Tooltip("Narración (voz clonada) de esta línea. Opcional.")]
+            public AudioClip voice;
         }
 
         public enum BeatAction { None, EchoAppears, KneelAtTree, EchoFades }
@@ -81,8 +83,9 @@ namespace KeeperOfMemories.Gameplay
             {
                 if (_leaving) yield break;
                 yield return DoAction(beat.action);
-                yield return ShowLine(beat.speaker, beat.text);
+                yield return ShowLine(beat.speaker, beat.text, beat.voice);
             }
+            AudioManager.StopVoice();
             if (textGroup != null) yield return FadeGroup(textGroup, 1f, 0f, 1f);
             yield return new WaitForSeconds(2.5f);
             Leave();
@@ -119,27 +122,33 @@ namespace KeeperOfMemories.Gameplay
             }
         }
 
-        private IEnumerator ShowLine(string speaker, string text)
+        private IEnumerator ShowLine(string speaker, string text, AudioClip voice)
         {
             if (speakerText != null) speakerText.text = speaker;
+            float voiceLength = AudioManager.PlayVoice(voice);
+            float voiceEnd = Time.time + voiceLength;
             if (bodyText == null) yield break;
             bodyText.text = text;
             bodyText.maxVisibleCharacters = 0;
             bodyText.ForceMeshUpdate();
             int total = bodyText.textInfo.characterCount;
             yield return null;
+            // Con voz, el texto se escribe al ritmo de la narración y la línea espera a que termine de hablar.
+            float speed = voiceLength > 0f ? Mathf.Max(8f, total / (voiceLength * 0.85f)) : charactersPerSecond;
             float shown = 0f;
             while (shown < total)
             {
                 if (UIInput.ConfirmPressedThisFrame()) break;
-                shown += charactersPerSecond * Time.deltaTime;
+                shown += speed * Time.deltaTime;
                 bodyText.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(shown));
                 yield return null;
             }
             bodyText.maxVisibleCharacters = int.MaxValue;
-            float until = Time.time + holdPerLine;
+            float until = voice != null ? Mathf.Max(Time.time + 0.6f, voiceEnd + 0.7f) : Time.time + holdPerLine;
             yield return null;
-            while (Time.time < until && !UIInput.ConfirmPressedThisFrame()) yield return null;
+            bool skipped = false;
+            while (Time.time < until && !(skipped = UIInput.ConfirmPressedThisFrame())) yield return null;
+            if (skipped) AudioManager.StopVoice(false);
         }
 
         private void SetKeeperState(int state)
@@ -170,6 +179,7 @@ namespace KeeperOfMemories.Gameplay
         {
             if (_leaving) return;
             _leaving = true;
+            AudioManager.StopVoice();
             SceneFlow.Load(SceneNames.Credits, 2f, 1.2f);
         }
     }

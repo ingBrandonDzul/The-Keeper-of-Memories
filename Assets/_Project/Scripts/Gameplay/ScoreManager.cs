@@ -34,6 +34,18 @@ namespace KeeperOfMemories.Gameplay
 
         public static int Score { get; private set; }
 
+        /// <summary>Puntos que restó la última muerte (para la pantalla de derrota).</summary>
+        public static int LastDeathPenalty { get; private set; }
+
+        /// <summary>Muertes de esta partida.</summary>
+        public static int Deaths { get; private set; }
+
+        /// <summary>Récord que había al empezar la partida (para saber si se batió).</summary>
+        public static int RecordAtStart { get; private set; }
+
+        /// <summary>True si el puntaje de esta partida superó el récord anterior.</summary>
+        public static bool IsNewRecord => Score > 0 && Score > RecordAtStart;
+
         public static int Record
         {
             get
@@ -58,6 +70,9 @@ namespace KeeperOfMemories.Gameplay
         private static void ResetStatics()
         {
             Score = 0;
+            LastDeathPenalty = 0;
+            Deaths = 0;
+            RecordAtStart = 0;
             Changed = null;
             _subscribed = false;
             _recordLoaded = false;
@@ -77,6 +92,9 @@ namespace KeeperOfMemories.Gameplay
         public static void NewGame()
         {
             Score = 0;
+            Deaths = 0;
+            LastDeathPenalty = 0;
+            RecordAtStart = Record;
             Changed?.Invoke(Score, 0);
         }
 
@@ -111,7 +129,9 @@ namespace KeeperOfMemories.Gameplay
 
         private static void OnPlayerDied()
         {
+            Deaths++;
             int lost = Mathf.Min(Score, DeathPenalty);
+            LastDeathPenalty = lost;
             if (lost <= 0) return;
             Score -= lost;
             Changed?.Invoke(Score, -lost);
