@@ -36,6 +36,7 @@ tmp/
 # --- Unity (si el proyecto usa Unity) ---
 # Proyecto plantilla vacío que Unity Hub creó por error dentro del repo: el juego está en la raíz.
 /The Keeper of Memories/
+/The-Keeper-of-Memories/
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
