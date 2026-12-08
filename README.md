@@ -7,16 +7,16 @@ Metroidvania 2D gótico de acción y aventura. Proyecto final de **Graficación*
 
 ## Cómo abrirlo y jugar
 
-> **No uses "New project" en Unity Hub:** crea un proyecto vacío (`SampleScene`) en vez de abrir el juego.
+> **No uses "Nuevo proyecto" en Unity Hub:** crea un proyecto vacío (`SampleScene`) dentro de la carpeta en vez de abrir el juego.
 
-1. Instala **Unity 6.6 (6000.6.1f1)** desde Unity Hub (**Installs › Install Editor**).
+1. Instala **Unity 6.6 (6000.6.1f1)** desde Unity Hub (**Instalaciones › Instalar Editor**).
 2. Descarga el repositorio:
    ```
    git clone https://github.com/ingBrandonDzul/The-Keeper-of-Memories.git
    ```
-3. Entra a la carpeta descargada y haz **doble clic en `ABRIR_JUEGO.bat`**. Abre esta carpeta como proyecto en Unity.
-   - Alternativa desde Unity Hub: **Add › Add project from disk** y elige la carpeta raíz del repositorio (la que tiene `Assets/`, `Packages/` y `ProjectSettings/`).
-4. La primera vez Unity tarda varios minutos en importar todo. Al terminar se abre sola la escena **MainMenu**.
+3. En Unity Hub: **Añadir › Añadir proyecto desde el disco** y elige la carpeta descargada `The-Keeper-of-Memories` (la que tiene `Assets/`, `Packages/` y `ProjectSettings/`). Solo se hace una vez; después aparece en la lista de **Proyectos**.
+   - Alternativa sin Hub: doble clic en `ABRIR_JUEGO.bat`.
+4. Abre el proyecto desde la lista. La primera vez Unity tarda unos minutos en importar todo y al terminar abre sola la escena **MainMenu**.
 5. Pulsa **▶ Play**. El juego siempre arranca desde el Menú Principal, tengas abierta la escena que tengas. Para probar un nivel suelto, desactívalo en **Tools › Keeper of Memories › Play desde el Menú**.
 
 ## Controles
