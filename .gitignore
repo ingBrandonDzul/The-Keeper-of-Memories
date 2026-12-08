@@ -1,0 +1,75 @@
+# --- Claude Code / agentes IA ---
+.claude/
+.agents/
+CLAUDE.local.md
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Editores / IDEs ---
+.vscode/
+.idea/
+.vs/
+*.swp
+*~
+*.suo
+*.user
+*.userprefs
+
+# --- Secretos y entorno ---
+.env
+.env.*
+*.pem
+*.key
+
+# --- Logs y temporales ---
+*.log
+*.tmp
+*.bak
+logs/
+tmp/
+
+# --- Unity (si el proyecto usa Unity) ---
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+/[Aa]ssets/StreamingAssets/aa.meta
+/[Aa]ssets/StreamingAssets/aa/*
+*.csproj
+*.sln
+*.unityproj
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+sysinfo.txt
+crashlytics-build.properties
+*.apk
+*.aab
+*.unitypackage
+
+# --- Godot (si el proyecto usa Godot) ---
+.godot/
+.import/
+export.cfg
+export_credentials.cfg
+.mono/
+data_*/
+mono_crash.*.json
