@@ -181,9 +181,23 @@ namespace KeeperOfMemories.EditorTools
                                                "Recuerdos 0/4", 10f, Gold, TextAlignmentOptions.Left);
             var counter = memoryText.gameObject.AddComponent<MemoryCounterUI>();
             Set(counter, "label", memoryText);
-            TextMeshProUGUI itemsText = Label("Item Counter", root, topLeft, topLeft, new Vector2(30f, -46f), new Vector2(200f, 12f),
-                                              "Páginas 0", 10f, Parchment, TextAlignmentOptions.Left);
-            Set(itemsText.gameObject.AddComponent<ItemCounterUI>(), "label", itemsText);
+            // Inventario: icono de cada objeto + cantidad (el detalle está en la pausa).
+            RectTransform items = Rect("Item Counter", root, topLeft, topLeft, new Vector2(30f, -42f), new Vector2(150f, 18f));
+            var itemCounter = items.gameObject.AddComponent<ItemCounterUI>();
+            (string asset, string field)[] itemIcons =
+            {
+                ("itm_lostpage", "pageCount"), ("itm_clockshard", "shardCount"), ("itm_inkamulet", "amuletCount"),
+            };
+            for (int i = 0; i < itemIcons.Length; i++)
+            {
+                float x = i * 46f;
+                // Las celdas de los ítems son de 64 px con el objeto en el centro: se recorta con un marco mayor.
+                Img(Rect($"Icon_{itemIcons[i].asset}", items, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(x - 7f, 0f),
+                         new Vector2(32f, 32f)), SheetFrame(itemIcons[i].asset, "idle"), Color.white);
+                TextMeshProUGUI count = Label($"Count_{itemIcons[i].asset}", items, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
+                                              new Vector2(x + 19f, 0f), new Vector2(26f, 12f), "x0", 10f, Parchment, TextAlignmentOptions.Left);
+                Set(itemCounter, itemIcons[i].field, count);
+            }
 
             // --- Habilidades ---
             RectTransform abilities = Rect("Ability Icons", root, topLeft, topLeft, new Vector2(8f, -62f), new Vector2(140f, 24f));
@@ -225,6 +239,15 @@ namespace KeeperOfMemories.EditorTools
             Set(minimap, "playerMarker", playerMarker);
             Set(minimap, "checkpointMarker", checkpointMarker);
 
+            // --- Puntaje (bajo el minimapa) ---
+            TextMeshProUGUI scoreText = Label("Score", root, topRight, topRight, new Vector2(-8f, -48f), new Vector2(150f, 12f),
+                                              "Puntaje 000000", 10f, Gold, TextAlignmentOptions.Right);
+            TextMeshProUGUI scoreDelta = Label("Score Delta", root, topRight, topRight, new Vector2(-8f, -60f), new Vector2(80f, 12f),
+                                               "", 10f, Gold, TextAlignmentOptions.Right);
+            var scoreUi = scoreText.gameObject.AddComponent<ScoreUI>();
+            Set(scoreUi, "label", scoreText);
+            Set(scoreUi, "deltaText", scoreDelta);
+
             // --- Controles ---
             Label("Controls Hint", root, Vector2.zero, Vector2.zero, new Vector2(8f, 6f), new Vector2(560f, 12f),
                   "A/D mover · Espacio saltar · J atacar · Shift dash · E interactuar · Esc pausa", 10f,
@@ -257,8 +280,11 @@ namespace KeeperOfMemories.EditorTools
             Img(dialogue, UiSprite("ui_panel_frame"), Color.white, sliced: true);
             Group(dialogue.gameObject, 0f);
             TextMeshProUGUI speaker = Label("Speaker", dialogue, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -9f), new Vector2(300f, 12f), "", 10f, Gold, TextAlignmentOptions.Left);
-            TextMeshProUGUI body = Label("Body", dialogue, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -26f), new Vector2(472f, 58f), "", 20f, Parchment, TextAlignmentOptions.TopLeft);
-            body.lineSpacing = 4f;
+            TextMeshProUGUI body = Label("Body", dialogue, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -26f), new Vector2(472f, 58f), "", 16f, Parchment, TextAlignmentOptions.TopLeft);
+            body.lineSpacing = 0f;
+            body.enableAutoSizing = true; // DialogueUI fija los límites (16 → 10 pt) para que nunca se salga del marco
+            body.fontSizeMax = 16f;
+            body.fontSizeMin = 10f;
             TextMeshProUGUI hint = Label("Continue", dialogue, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-12f, 6f), new Vector2(20f, 12f), "▸", 10f, Gold);
             var dialogueUi = dialogue.gameObject.AddComponent<DialogueUI>();
             Set(dialogueUi, "speakerText", speaker);
@@ -310,15 +336,22 @@ namespace KeeperOfMemories.EditorTools
             RectTransform pause = Stretch("Pause Menu", root);
             Img(pause, white, new Color(0.02f, 0.02f, 0.05f, 0.75f), raycast: true);
             Group(pause.gameObject, 0f);
-            RectTransform pauseCard = Rect("Card", pause, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(220f, 130f));
+            RectTransform pauseCard = Rect("Card", pause, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(360f, 236f));
             Img(pauseCard, UiSprite("ui_panel_frame"), Color.white, sliced: true);
             Label("Title", pauseCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -12f), new Vector2(200f, 22f), "PAUSA", 20f, Gold);
-            Button resume = GothicButton("Resume", pauseCard, new Vector2(0.5f, 0.5f), new Vector2(0f, -6f), new Vector2(170f, 30f), "CONTINUAR", 10f);
-            Button menu = GothicButton("Main Menu", pauseCard, new Vector2(0.5f, 0.5f), new Vector2(0f, -42f), new Vector2(170f, 30f), "MENÚ PRINCIPAL", 10f);
+            Label("Inventory Header", pauseCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -38f), new Vector2(320f, 12f),
+                  "INVENTARIO", 10f, Silver);
+            TextMeshProUGUI inventory = Label("Inventory", pauseCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -54f),
+                                              new Vector2(320f, 100f), "", 10f, Parchment, TextAlignmentOptions.TopLeft);
+            inventory.lineSpacing = 6f;
+            inventory.textWrappingMode = TextWrappingModes.NoWrap;
+            Button resume = GothicButton("Resume", pauseCard, new Vector2(0.5f, 0f), new Vector2(0f, 54f), new Vector2(170f, 28f), "CONTINUAR", 10f);
+            Button menu = GothicButton("Main Menu", pauseCard, new Vector2(0.5f, 0f), new Vector2(0f, 22f), new Vector2(170f, 28f), "MENÚ PRINCIPAL", 10f);
             Navigation(resume, menu);
             var pauseUi = pause.gameObject.AddComponent<PauseMenuUI>();
             Set(pauseUi, "resumeButton", resume);
             Set(pauseUi, "menuButton", menu);
+            Set(pauseUi, "inventoryText", inventory);
 
             return canvas;
         }

@@ -84,10 +84,14 @@ namespace KeeperOfMemories.EditorTools
                   "Un metroidvania gótico sobre la memoria y una promesa", 10f, Parchment);
 
             Button play = GothicButton("Btn_Jugar", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -14f), new Vector2(172f, 32f), "JUGAR");
-            Button controls = GothicButton("Btn_Controles", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -50f), new Vector2(172f, 32f), "CONTROLES");
-            Button credits = GothicButton("Btn_Creditos", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -86f), new Vector2(172f, 32f), "CRÉDITOS");
-            Button quit = GothicButton("Btn_Salir", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -122f), new Vector2(172f, 32f), "SALIR");
-            Navigation(play, controls, credits, quit);
+            Button difficulty = GothicButton("Btn_Dificultad", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -46f), new Vector2(172f, 28f), "DIFICULTAD: NORMAL", 10f);
+            Button controls = GothicButton("Btn_Controles", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -78f), new Vector2(172f, 28f), "CONTROLES");
+            Button credits = GothicButton("Btn_Creditos", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -110f), new Vector2(172f, 28f), "CRÉDITOS");
+            Button quit = GothicButton("Btn_Salir", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -142f), new Vector2(172f, 28f), "SALIR");
+            Navigation(play, difficulty, controls, credits, quit);
+            TextMeshProUGUI record = Label("Record", main.transform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-10f, -10f),
+                                           new Vector2(160f, 12f), "Récord 000000", 10f, Gold, TextAlignmentOptions.Right);
+            Set(record.gameObject.AddComponent<ScoreUI>(), "mode", ScoreUI.Mode.Record);
             Label("Footer", main.transform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 6f), new Vector2(400f, 12f),
                   "Graficación · 2026 · v1.0", 10f, new Color(Silver.r, Silver.g, Silver.b, 0.6f));
 
@@ -128,6 +132,8 @@ namespace KeeperOfMemories.EditorTools
 
             var controller = new GameObject("MainMenuController").AddComponent<MainMenuController>();
             Set(controller, "playButton", play);
+            Set(controller, "difficultyButton", difficulty);
+            Set(controller, "difficultyLabel", difficulty.GetComponentInChildren<TextMeshProUGUI>());
             Set(controller, "creditsButton", credits);
             Set(controller, "controlsButton", controls);
             Set(controller, "controlsPanel", controlsGroup);
@@ -354,7 +360,7 @@ namespace KeeperOfMemories.EditorTools
                 (CreditLines[3], 20f, Parchment),
                 ("", 10f, Parchment),
                 ("— Graficación aplicada —", 20f, Silver),
-                ("Transformaciones 2D con matrices homogéneas 3×3:", 10f, Parchment),
+                ("Transformaciones 2D con matrices homogéneas 3x3:", 10f, Parchment),
                 ("traslación, rotación y escala (GeometricTransform2D)", 10f, Parchment),
                 ("Iluminación 2D (URP Light2D + normal maps) · Parallax", 10f, Parchment),
                 ("Animación por sprites renderizados en Blender (toon)", 10f, Parchment),
@@ -373,6 +379,11 @@ namespace KeeperOfMemories.EditorTools
             }
             content.sizeDelta = new Vector2(600f, y);
             Button back = GothicButton("Btn_Menu", root, new Vector2(1f, 0f), new Vector2(-62f, 22f), new Vector2(100f, 26f), "MENÚ ▸", 10f);
+            TextMeshProUGUI finalScore = Label("Final Score", root, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -10f),
+                                               new Vector2(500f, 14f), "", 10f, Gold);
+            var finalUi = finalScore.gameObject.AddComponent<ScoreUI>();
+            Set(finalUi, "mode", ScoreUI.Mode.Final);
+            Set(finalUi, "label", finalScore);
 
             var controller = new GameObject("CreditsController").AddComponent<CreditsController>();
             Set(controller, "scrollContent", content);

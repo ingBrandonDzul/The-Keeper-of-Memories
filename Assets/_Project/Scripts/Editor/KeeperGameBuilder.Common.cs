@@ -68,6 +68,7 @@ namespace KeeperOfMemories.EditorTools
             { "itm_lostpage", "Props/Items" },
             { "itm_etherflask", "Props/Items" },
             { "itm_clockshard", "Props/Items" },
+            { "itm_inkamulet", "Props/Items" },
             { "env_clockwork_gear_large", "Environment/ClockworkScriptorium" },
             { "env_clockwork_gear_small", "Environment/ClockworkScriptorium" },
             { "fx_inkbolt", "FX" },
@@ -556,9 +557,13 @@ namespace KeeperOfMemories.EditorTools
 
         private static void Item(Transform parent, ItemType type, Vector2 position, string id)
         {
-            string asset = type == ItemType.LostPage ? "itm_lostpage" : type == ItemType.EtherFlask ? "itm_etherflask" : "itm_clockshard";
-            string controller = type == ItemType.LostPage ? "LostPage" : type == ItemType.EtherFlask ? "EtherFlask" : "ClockShard";
-            Color glow = type == ItemType.LostPage ? Parchment : type == ItemType.EtherFlask ? new Color(0.45f, 0.95f, 0.85f) : Gold;
+            (string asset, string controller, Color glow) = type switch
+            {
+                ItemType.LostPage => ("itm_lostpage", "LostPage", Parchment),
+                ItemType.EtherFlask => ("itm_etherflask", "EtherFlask", new Color(0.45f, 0.95f, 0.85f)),
+                ItemType.InkAmulet => ("itm_inkamulet", "InkAmulet", new Color(0.62f, 0.42f, 0.95f)),
+                _ => ("itm_clockshard", "ClockShard", Gold),
+            };
 
             var go = new GameObject($"Item_{type}_{id}");
             go.transform.SetParent(parent, false);
@@ -604,9 +609,12 @@ namespace KeeperOfMemories.EditorTools
                 Vector2.zero, "Gameplay", 3, spectral ? Unlit : Lit);
             if (spectral)
             {
-                sprite.GetComponent<SpriteRenderer>().color = new Color(0.85f, 0.92f, 1f, 0.6f);
+                // Casi opaca: el rediseño ya se lee como espectral por el brillo; antes (35–75 %) se perdía.
+                sprite.GetComponent<SpriteRenderer>().color = new Color(1f, 1f, 1f, 0.9f);
                 var fade = go.AddComponent<SpectralFade>();
                 Set(fade, "renderers", new Object[] { sprite.GetComponent<SpriteRenderer>() });
+                Set(fade, "minAlpha", 0.78f);
+                Set(fade, "maxAlpha", 0.97f);
                 var floatT = visual.gameObject.AddComponent<GeometricTransform2D>();
                 floatT.Translation.mode = TranslationMode.Sine;
                 floatT.Translation.amplitude = new Vector2(0f, 0.15f);

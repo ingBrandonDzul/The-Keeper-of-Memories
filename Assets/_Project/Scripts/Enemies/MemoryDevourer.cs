@@ -184,7 +184,7 @@ namespace KeeperOfMemories.Enemies
             if (animator != null) animator.speed = 1f;
             if (!_dead) EnemyUtility.Play(animator, "idle");
             _busy = false;
-            _nextAction = Time.time + idleBetweenAttacks / speed;
+            _nextAction = Time.time + idleBetweenAttacks / (speed * Difficulty.BossAggression);
         }
 
         private void DoSlashHit()
@@ -215,7 +215,7 @@ namespace KeeperOfMemories.Enemies
             yield return new WaitForSeconds(0.3f);
             if (!_dead) EnemyUtility.Play(animator, "idle");
             _busy = false;
-            _nextAction = Time.time + idleBetweenAttacks / SpeedMultiplier;
+            _nextAction = Time.time + idleBetweenAttacks / (SpeedMultiplier * Difficulty.BossAggression);
         }
 
         /// <summary>Anillo de proyectiles: direcciones obtenidas rotando (1, 0) por 360°/n — R(k·360/n).</summary>

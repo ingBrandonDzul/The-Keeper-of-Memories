@@ -1,6 +1,7 @@
 using KeeperOfMemories.Audio;
 using KeeperOfMemories.Core;
 using KeeperOfMemories.Gameplay;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -8,13 +9,16 @@ using UnityEngine.UI;
 namespace KeeperOfMemories.UI
 {
     /// <summary>
-    /// Menú principal: JUGAR (nueva partida → historia de introducción), CONTROLES (teclado y mando),
+    /// Menú principal: JUGAR (nueva partida → historia de introducción), DIFICULTAD (Fácil / Normal /
+    /// Difícil, se cambia con cada pulsación y se recuerda entre sesiones), CONTROLES (teclado y mando),
     /// CRÉDITOS (panel con los datos del proyecto) y SALIR. Música melancólica de órgano y piano.
     /// Los paneles se abren con un fundido; Esc o VOLVER los cierran.
     /// </summary>
     public class MainMenuController : MonoBehaviour
     {
         [SerializeField] private Button playButton;
+        [SerializeField] private Button difficultyButton;
+        [SerializeField] private TMP_Text difficultyLabel;
         [SerializeField] private Button controlsButton;
         [SerializeField] private Button creditsButton;
         [SerializeField] private Button quitButton;
@@ -32,6 +36,7 @@ namespace KeeperOfMemories.UI
         private void Awake()
         {
             if (playButton != null) playButton.onClick.AddListener(Play);
+            if (difficultyButton != null) difficultyButton.onClick.AddListener(CycleDifficulty);
             if (controlsButton != null) controlsButton.onClick.AddListener(OpenControls);
             if (creditsButton != null) creditsButton.onClick.AddListener(OpenCredits);
             if (quitButton != null) quitButton.onClick.AddListener(Quit);
@@ -39,6 +44,18 @@ namespace KeeperOfMemories.UI
             if (controlsBackButton != null) controlsBackButton.onClick.AddListener(ClosePanel);
             SetGroup(creditsPanel, 0f);
             SetGroup(controlsPanel, 0f);
+            RefreshDifficulty();
+        }
+
+        public void CycleDifficulty()
+        {
+            Difficulty.Current = Difficulty.Next(Difficulty.Current);
+            RefreshDifficulty();
+        }
+
+        private void RefreshDifficulty()
+        {
+            if (difficultyLabel != null) difficultyLabel.text = $"DIFICULTAD: {Difficulty.DisplayName(Difficulty.Current)}";
         }
 
         private void Start()

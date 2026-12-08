@@ -357,6 +357,7 @@ namespace KeeperOfMemories.EditorTools
             StateController("itm_lostpage", "LostPage", "idle");
             StateController("itm_etherflask", "EtherFlask", "idle");
             StateController("itm_clockshard", "ClockShard", "idle");
+            StateController("itm_inkamulet", "InkAmulet", "idle");
             StateController("prp_checkpoint", "Checkpoint", "unlit", "lit");
             StateController("fx_inkbolt", "InkBolt", "idle");
             StateController("fx_orbitbook", "OrbitBook", "idle");

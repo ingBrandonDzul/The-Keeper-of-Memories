@@ -35,6 +35,8 @@ Metroidvania 2D gótico de acción y aventura. Proyecto final de **Graficación*
 
 ## Flujo del juego
 
+En el Menú Principal, el botón **DIFICULTAD** cambia entre Fácil, Normal y Difícil (se recuerda la próxima vez).
+
 Menú Principal → Historia de introducción → Nivel 1: Los Archivos Hundidos → Nivel 2: El Scriptorium de Engranajes → Nivel 3: Santuario del Devorador (jefe final) → Epílogo bajo el Árbol de los Susurros → Créditos.
 
 ## Para desarrolladores

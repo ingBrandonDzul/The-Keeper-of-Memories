@@ -8,6 +8,8 @@ namespace KeeperOfMemories.Memories
     /// Libro Maldito en el mundo. Sellado mientras viva su guardián; después solo el ataque del jugador
     /// reduce su corrupción. Al purificarlo: hitstop grande, recuerdo desbloqueado y eventos para FX.
     /// Si el recuerdo ya estaba desbloqueado (partida cargada), aparece ya purificado.
+    /// Mientras está quieto, el libro gira sobre su eje vertical (escala X = cos θ: una rotación 3D
+    /// proyectada en 2D); al recibir un golpe se endereza de frente y retoma el giro poco después.
     /// </summary>
     [DisallowMultipleComponent]
     public class CursedTome : MonoBehaviour, IDamageable
@@ -26,12 +28,24 @@ namespace KeeperOfMemories.Memories
         [Tooltip("Colisionadores que se desactivan al purificar (el libro deja de ser golpeable).")]
         [SerializeField] private Collider2D[] collidersToDisable;
 
+        [Header("Giro en reposo")]
+        [SerializeField] private bool spinWhileIdle = true;
+        [SerializeField, Min(0f)] private float spinDegreesPerSecond = 90f;
+        [Tooltip("Segundos de frente tras un golpe antes de volver a girar.")]
+        [SerializeField, Min(0f)] private float pauseAfterHit = 0.9f;
+        [Tooltip("Ancho mínimo (0–1) al quedar de canto, para que no desaparezca del todo.")]
+        [SerializeField, Range(0.02f, 1f)] private float minEdgeWidth = 0.14f;
+
         [Header("Eventos")]
         [SerializeField] private UnityEvent onHit;
         [SerializeField] private UnityEvent onPurified;
 
         private int _remaining;
         private bool _purified;
+        private float _spinAngle;
+        private float _resumeSpinAt;
+        private float _corruptedScaleX = 1f;
+        private float _purifiedScaleX = 1f;
 
         public MemorySO Memory => memory;
         public Team Team => Team.Neutral;
@@ -43,6 +57,9 @@ namespace KeeperOfMemories.Memories
 
         private void Start()
         {
+            if (corruptedVisual != null) _corruptedScaleX = Mathf.Abs(corruptedVisual.transform.localScale.x);
+            if (purifiedVisual != null) _purifiedScaleX = Mathf.Abs(purifiedVisual.transform.localScale.x);
+            _spinAngle = Random.Range(0f, 360f); // cada libro empieza en un punto distinto del giro
             if (memory != null && MemoryManager.HasInstance && MemoryManager.Instance.IsUnlocked(memory))
                 ApplyPurifiedState();
             else
@@ -54,9 +71,29 @@ namespace KeeperOfMemories.Memories
             if (_purified || IsSealed || info.SourceTeam != Team.Player) return false;
 
             _remaining -= Mathf.Max(1, info.Amount);
+            _resumeSpinAt = Time.time + pauseAfterHit;
             onHit?.Invoke();
             if (_remaining <= 0) Purify(info.HitPoint);
             return true;
+        }
+
+        private void Update()
+        {
+            if (!spinWhileIdle) return;
+            GameObject visual = _purified ? purifiedVisual : corruptedVisual;
+            if (visual == null) return;
+
+            if (Time.time >= _resumeSpinAt)
+                _spinAngle = Mathf.Repeat(_spinAngle + spinDegreesPerSecond * Time.deltaTime, 360f);
+            else
+                _spinAngle = Mathf.MoveTowardsAngle(_spinAngle, 0f, 720f * Time.deltaTime); // de frente al golpe
+
+            float c = Mathf.Cos(_spinAngle * Mathf.Deg2Rad);
+            float width = Mathf.Max(Mathf.Abs(c), minEdgeWidth) * (c < 0f ? -1f : 1f);
+            Transform t = visual.transform;
+            Vector3 s = t.localScale;
+            s.x = width * (_purified ? _purifiedScaleX : _corruptedScaleX);
+            t.localScale = s;
         }
 
         private void Purify(Vector2 hitPoint)

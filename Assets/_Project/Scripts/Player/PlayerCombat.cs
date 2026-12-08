@@ -29,6 +29,9 @@ namespace KeeperOfMemories.Player
         /// <summary>1 = normal. Los Fragmentos de Reloj lo suben: las fases del golpe duran menos.</summary>
         public float AttackSpeedMultiplier { get; set; } = 1f;
 
+        /// <summary>1 = normal. Los Amuletos de Tinta lo suben: cada golpe hace más daño.</summary>
+        public float DamageMultiplier { get; set; } = 1f;
+
         public int ComboLength => comboSteps != null ? comboSteps.Length : 0;
 
         private void Awake()
@@ -61,12 +64,13 @@ namespace KeeperOfMemories.Player
                 _hitThisSwing.Add(target);
 
                 Vector2 point = col.ClosestPoint(center);
-                var info = new DamageInfo(step.damage, new Vector2(step.knockback.x * facing, step.knockback.y),
+                int damage = Mathf.Max(1, Mathf.RoundToInt(step.damage * DamageMultiplier));
+                var info = new DamageInfo(damage, new Vector2(step.knockback.x * facing, step.knockback.y),
                                           point, team, gameObject, step.hitStop);
                 if (!target.TryTakeDamage(info)) continue;
 
                 hits++;
-                CombatEvents.RaiseHitConfirmed(new HitEvent(gameObject, team, point, step.damage, step.hitStop));
+                CombatEvents.RaiseHitConfirmed(new HitEvent(gameObject, team, point, damage, step.hitStop));
             }
 
             return hits;

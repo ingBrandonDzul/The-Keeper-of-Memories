@@ -24,6 +24,9 @@ namespace KeeperOfMemories.Gameplay
         [SerializeField] private float levelEndX = 50f;
         [Tooltip("Segundos entre la muerte y la recarga desde el último punto de control.")]
         [SerializeField, Min(0.2f)] private float respawnDelay = 1.6f;
+        [Tooltip("Si el jugador cae por debajo de esta Y (fuera del mapa), vuelve al último punto seguro con daño.")]
+        [SerializeField] private float fallKillY = -16f;
+        [SerializeField, Min(0)] private int fallDamage = 20;
         [Tooltip("Al entrar al nivel se borra el punto de control de otro nivel.")]
         [SerializeField] private bool clearForeignCheckpoint = true;
 
@@ -36,6 +39,8 @@ namespace KeeperOfMemories.Gameplay
         public Transform Player { get; private set; }
 
         private bool _restarting;
+        private PlayerController _player;
+        private Vector2 _spawnPosition;
 
         private void Awake() => Current = this;
 
@@ -56,7 +61,9 @@ namespace KeeperOfMemories.Gameplay
         {
             string scene = gameObject.scene.name;
             var player = FindAnyObjectByType<PlayerController>();
+            _player = player;
             Player = player != null ? player.transform : null;
+            if (player != null) _spawnPosition = player.transform.position;
 
             if (PlayerProgress.HasCheckpoint && PlayerProgress.CheckpointScene != scene && clearForeignCheckpoint)
                 PlayerProgress.ClearCheckpoint();
@@ -77,6 +84,31 @@ namespace KeeperOfMemories.Gameplay
             if (!SceneFlow.IsTransitioning) SceneFlow.FadeInFromBlack(0.6f);
             GameNotifications.Post(LevelTitle, string.Empty);
             Started?.Invoke(this);
+        }
+
+        private void Update()
+        {
+            if (_restarting || _player == null || !_player.Health.IsAlive) return;
+            if (_player.transform.position.y < fallKillY) RecoverFromFall();
+        }
+
+        /// <summary>
+        /// Red de seguridad: si el jugador sale del mapa por un hueco del escenario, no cae para siempre.
+        /// Vuelve al último punto de control de este nivel (o al inicio) y recibe un poco de daño.
+        /// </summary>
+        private void RecoverFromFall()
+        {
+            string scene = gameObject.scene.name;
+            Vector2 safe = PlayerProgress.HasCheckpoint && PlayerProgress.CheckpointScene == scene
+                ? PlayerProgress.CheckpointPosition
+                : _spawnPosition;
+            _player.Body.linearVelocity = Vector2.zero;
+            _player.Body.position = safe;
+            _player.transform.position = safe;
+            var follow = FindAnyObjectByType<CameraFollow2D>();
+            if (follow != null) follow.SnapToTarget();
+            GameNotifications.Post("Caíste al vacío", $"-{fallDamage} PV");
+            _player.Health.TryTakeDamage(new DamageInfo(fallDamage, Vector2.zero, safe, Team.Enemy, gameObject));
         }
 
         /// <summary>0 = inicio del nivel, 1 = final (para el minimapa).</summary>

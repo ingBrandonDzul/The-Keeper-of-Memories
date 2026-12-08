@@ -693,7 +693,9 @@ namespace KeeperOfMemories.EditorTools
                     if (block.TryGetComponent(out SpriteRenderer greybox)) Object.DestroyImmediate(greybox);
                     Vector2 center = block.position;
                     Vector2 size = block.lossyScale;
-                    DressBlock(block.name, new Rect(center - size / 2f, size), tiles, art, lit);
+                    var rect = new Rect(center - size / 2f, size);
+                    DressBlock(block.name, rect, tiles, art, lit);
+                    MatchColliderToArt(block, rect);
                 }
             }
 
@@ -736,6 +738,22 @@ namespace KeeperOfMemories.EditorTools
                 renderer.color = new Color(0.8f, 0.8f, 0.9f);
                 bg.AddComponent<ParallaxLayer>();
             }
+        }
+
+        /// <summary>
+        /// Los suelos del greybox miden 1 u de alto, pero su relleno de ladrillo se dibuja hasta y = -9.
+        /// Sin esto, las paredes del abismo se ven sólidas y no lo son: el jugador las atravesaba y caía al
+        /// vacío. El colisionador se estira hasta donde llega el arte (mismo criterio que DressBlock).
+        /// </summary>
+        private static void MatchColliderToArt(Transform block, Rect rect)
+        {
+            bool isLedge = rect.height < 0.99f;
+            bool isWall = rect.height > rect.width;
+            const float artBottom = -9f;
+            if (isLedge || isWall || rect.yMin <= artBottom) return;
+            float height = rect.yMax - artBottom;
+            block.position = new Vector3(rect.center.x, artBottom + height / 2f, block.position.z);
+            block.localScale = new Vector3(rect.width, height, 1f);
         }
 
         /// <summary>Viste un bloque del greybox: cornisa si mide menos de 1 u de alto; si no, remate + relleno.</summary>

@@ -1,4 +1,5 @@
 using System;
+using KeeperOfMemories.Core;
 using UnityEngine;
 
 namespace KeeperOfMemories.Combat
@@ -25,7 +26,12 @@ namespace KeeperOfMemories.Combat
         public bool IsAlive => Current > 0;
         public bool IsInvulnerable => Time.time < _invulnerableUntil;
 
-        private void Awake() => Current = maxHealth;
+        private void Awake()
+        {
+            // Dificultad: más (o menos) vida para enemigos y jefe. El jugador y los libros no cambian.
+            if (team == Team.Enemy) maxHealth = Difficulty.ScaleEnemyHealth(maxHealth);
+            Current = maxHealth;
+        }
 
         public void GrantInvulnerability(float seconds)
         {
@@ -37,7 +43,9 @@ namespace KeeperOfMemories.Combat
             if (!IsAlive || IsInvulnerable) return false;
             if (team != Team.Neutral && info.SourceTeam == team) return false;
 
-            Current = Mathf.Max(0, Current - Mathf.Max(0, info.Amount));
+            int amount = Mathf.Max(0, info.Amount);
+            if (team == Team.Player && info.SourceTeam == Team.Enemy) amount = Difficulty.ScaleDamage(amount);
+            Current = Mathf.Max(0, Current - amount);
             if (invulnerabilityOnHit > 0f) GrantInvulnerability(invulnerabilityOnHit);
 
             Damaged?.Invoke(info);

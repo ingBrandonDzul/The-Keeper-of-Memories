@@ -192,7 +192,7 @@ blender --background --factory-startup --python Tools/generate_tileset_blender.p
 | | `enm_spectrallibrarian`: idle 6, attack 5 | 128×128 | `Sprites/Enemies/ClockworkScriptorium/` |
 | | `enm_gargoyleknight`: idle 4, walk 6, windup 2, charge 3, jump 3 | 160×160 | `Sprites/Enemies/ClockworkScriptorium/` |
 | | `npc_blindarchivist`: idle 4, talk 4 · `npc_echoofher`: idle 6 | 128×128 · 96×128 | `Sprites/Characters/NPC/` |
-| | `itm_lostpage`, `itm_etherflask`, `itm_clockshard`: idle 6 c/u | 64×64 | `Sprites/Props/Items/` |
+| | `itm_lostpage`, `itm_etherflask`, `itm_clockshard`: idle 6 c/u · `itm_inkamulet` idle 6 (`--only amulet`) | 64×64 | `Sprites/Props/Items/` |
 | | `prp_checkpoint`: unlit 1, lit 4 | 64×96 | `Sprites/Props/Checkpoint/` |
 | | `env_clockwork_gear_large` / `_small` (1 frame; la rotación es por código) | 256² · 128² | `Sprites/Environment/ClockworkScriptorium/` |
 | | `fx_inkbolt`, `fx_orbitbook`: idle 4 c/u | 48×48 | `Sprites/FX/` |

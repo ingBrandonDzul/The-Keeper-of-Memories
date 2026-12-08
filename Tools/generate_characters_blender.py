@@ -26,7 +26,7 @@ Uso:
   blender --background --factory-startup --python Tools/generate_characters_blender.py -- [opciones]
 
 Opciones:
-  --only keeper,sentinel,tome,seal,specter,gargoyle,archivist,echo,items,props,boss
+  --only keeper,sentinel,tome,seal,specter,gargoyle,archivist,echo,items,amulet,props,boss
                                 qué generar (por defecto, todo)
   --no-render                   solo construye y guarda los .blend
   --anims idle,attack1          limita las animaciones que se renderizan
@@ -53,7 +53,7 @@ OUT_TOME = os.path.join(K.ART_DIR, "Sprites", "Props", "CursedTome")
 
 def parse_args():
     p = argparse.ArgumentParser(description="Generador de personajes (The Keeper of Memories)")
-    p.add_argument("--only", default="keeper,sentinel,tome,seal,specter,gargoyle,archivist,echo,items,props,boss")
+    p.add_argument("--only", default="keeper,sentinel,tome,seal,specter,gargoyle,archivist,echo,items,amulet,props,boss")
     p.add_argument("--no-render", action="store_true")
     p.add_argument("--anims", default=None)
     return p.parse_args(K.script_args())
@@ -1385,46 +1385,64 @@ def generate_archivist(args):
 # ==================================================================================================
 
 def build_echo(scene):
-    body = K.toon_material("EH_body", "#A9C3EE", emission_hex="#CFE6FF", emission=0.55, rim=1.0)
-    body_far = K.toon_material("EH_body_far", "#A9C3EE", emission_hex="#B4CCF2", emission=0.35, shade=0.8, rim=0.6)
-    hair = K.toon_material("EH_hair", "#8FA8D8", emission_hex="#BFD6FF", emission=0.4, rim=0.9)
-    ribbon = K.toon_material("EH_ribbon", "#D04858", emission_hex="#E06070", emission=0.45, rim=0.3)
+    # Rediseño (v2): más contraste para leerla de un vistazo. Cabello índigo oscuro contra el vestido
+    # claro, cara con ojo y flequillo, chal azul, faja, lazo rojo de la promesa en el pelo y en la mano.
+    # El brillo es moderado: el aspecto espectral lo dan el rim y la luz del juego, no un lavado blanco.
+    dress = K.toon_material("EH_dress", "#E4ECFF", emission_hex="#DCE8FF", emission=0.22, rim=1.0)
+    dress_shade = K.toon_material("EH_dress_shade", "#A8B8E8", emission_hex="#B8C8F4", emission=0.18, rim=0.8)
+    dress_far = K.toon_material("EH_dress_far", "#B4C2EC", emission_hex="#B4C4F0", emission=0.12, shade=0.8, rim=0.5)
+    shawl = K.toon_material("EH_shawl", "#4F67B0", emission_hex="#6F88D8", emission=0.15, rim=0.7)
+    skin = K.toon_material("EH_skin", "#F2E2DA", emission_hex="#FFF2EC", emission=0.15, rim=0.6)
+    hair = K.toon_material("EH_hair", "#2C2858", emission_hex="#5A4FA8", emission=0.12, rim=0.9)
+    eye = K.toon_material("EH_eye", "#1A1430", rim=0.0)
+    ribbon = K.toon_material("EH_ribbon", "#D8344C", emission_hex="#F05068", emission=0.4, rim=0.3)
 
     root = K.empty("ECHO_ROOT")
     rig = K.CutoutRig(root)
     core = rig.joint("core", root, (0, 0, 1.12))
     skirt1 = rig.joint("skirt1", core, (0, 0, 0.0))
     skirt2 = rig.joint("skirt2", skirt1, (0, 0, -0.55))
-    K.prism_xz("skirt_top", [(0.16, 0.02), (-0.16, 0.02), (-0.30, -0.56), (0.28, -0.56)], -0.22, 0.22, body, skirt1)
-    K.prism_xz("skirt_hem", [(0.28, 0.02), (-0.30, 0.02), (-0.46, -0.40), (-0.36, -0.52), (-0.22, -0.44),
-                             (-0.08, -0.56), (0.06, -0.46), (0.20, -0.56), (0.34, -0.36)], -0.24, 0.24, body, skirt2)
+    K.prism_xz("skirt_top", [(0.17, 0.02), (-0.17, 0.02), (-0.34, -0.56), (0.32, -0.56)], -0.22, 0.22, dress, skirt1)
+    K.prism_xz("skirt_hem", [(0.32, 0.02), (-0.34, 0.02), (-0.50, -0.40), (-0.38, -0.52), (-0.24, -0.44),
+                             (-0.08, -0.58), (0.06, -0.46), (0.22, -0.58), (0.38, -0.36)], -0.24, 0.24, dress_shade, skirt2)
     chest = rig.joint("chest", core, (0, 0, 0.02))
-    K.box("bodice", (0.26, 0.34, 0.50), (0.0, 0, 0.26), body, chest, taper=(1.2, 1.1))
+    K.box("bodice", (0.26, 0.34, 0.50), (0.0, 0, 0.26), dress, chest, taper=(1.2, 1.1))
+    K.box("sash", (0.30, 0.37, 0.08), (0.0, 0, 0.05), shawl, chest)
+    K.prism_xz("shawl", [(0.16, 0.56), (0.02, 0.62), (-0.16, 0.56), (-0.22, 0.20), (-0.12, 0.14),
+                         (-0.04, 0.34), (0.10, 0.38), (0.18, 0.46)], -0.19, 0.19, shawl, chest)
     head = rig.joint("head", chest, (0.02, 0, 0.62))
-    K.cylinder("neck", 0.05, 0.05, 0.08, -0.08, body, head, segments=6)
-    K.sphere("head", 0.14, (0.02, 0, 0.16), body, head, scale=(0.95, 0.9, 1.08))
-    K.sphere("hair_cap", 0.15, (-0.02, 0, 0.20), hair, head, scale=(1.0, 0.95, 0.95))
+    K.cylinder("neck", 0.05, 0.05, 0.08, -0.08, skin, head, segments=6)
+    K.sphere("head", 0.14, (0.02, 0, 0.16), skin, head, scale=(0.95, 0.9, 1.08))
+    K.sphere("hair_cap", 0.155, (-0.03, 0, 0.21), hair, head, scale=(1.0, 0.95, 0.95))
+    K.prism_xz("fringe", [(-0.02, 0.36), (0.14, 0.30), (0.17, 0.18), (0.10, 0.22), (0.04, 0.17), (-0.04, 0.24)],
+               -0.14, 0.14, hair, head)
+    K.box("eye", (0.035, 0.02, 0.045), (0.11, -0.125, 0.15), eye, head)
+    K.box("blush", (0.04, 0.02, 0.02), (0.09, -0.12, 0.09), ribbon, head)
+    bow = K.empty("bow", head, (-0.14, -0.10, 0.28))
+    K.prism_xz("bow_l", [(0.0, 0.0), (-0.09, 0.07), (-0.09, -0.06)], -0.02, 0.02, ribbon, bow)
+    K.prism_xz("bow_r", [(0.0, 0.0), (0.07, 0.08), (0.08, -0.04)], -0.02, 0.02, ribbon, bow)
+    K.prism_xz("bow_tail", [(-0.01, 0.0), (0.02, 0.0), (-0.02, -0.16), (-0.06, -0.14)], -0.02, 0.02, ribbon, bow)
     hair1 = rig.joint("hair1", head, (-0.10, 0, 0.18))
     hair2 = rig.joint("hair2", hair1, (0, 0, -0.40))
-    K.prism_xz("hair_long", [(0.04, 0.06), (-0.10, 0.04), (-0.16, -0.42), (0.02, -0.42)], -0.13, 0.13, hair, hair1)
-    K.prism_xz("hair_tip", [(0.02, 0.02), (-0.16, 0.02), (-0.24, -0.30), (-0.12, -0.22), (-0.06, -0.34)],
+    K.prism_xz("hair_long", [(0.05, 0.08), (-0.12, 0.05), (-0.18, -0.42), (0.02, -0.42)], -0.13, 0.13, hair, hair1)
+    K.prism_xz("hair_tip", [(0.02, 0.02), (-0.18, 0.02), (-0.27, -0.32), (-0.13, -0.24), (-0.06, -0.36)],
                -0.12, 0.12, hair, hair2)
 
-    def arm(side, y, mat):
+    def arm(side, y, sleeve, hand_mat):
         sh = rig.joint(f"sh_{side}", chest, (0.0, y, 0.48))
         el = rig.joint(f"el_{side}", sh, (0, 0, -0.28))
         hand = rig.joint(f"hand_{side}", el, (0, 0, -0.26))
-        K.cylinder(f"upper_{side}", 0.045, 0.04, 0.0, -0.28, mat, sh, segments=6)
-        K.cylinder(f"fore_{side}", 0.04, 0.035, 0.0, -0.26, mat, el, segments=6)
-        K.sphere(f"hand_{side}", 0.045, (0, 0, -0.03), mat, hand, segments=6, rings=4)
+        K.cylinder(f"upper_{side}", 0.055, 0.045, 0.0, -0.28, sleeve, sh, segments=6)
+        K.cylinder(f"fore_{side}", 0.04, 0.035, 0.0, -0.26, hand_mat, el, segments=6)
+        K.sphere(f"hand_{side}", 0.045, (0, 0, -0.03), hand_mat, hand, segments=6, rings=4)
         return hand
 
-    hand_n = arm("n", -0.17, body)
-    arm("f", 0.17, body_far)
+    hand_n = arm("n", -0.17, shawl, skin)
+    arm("f", 0.17, dress_far, dress_far)
     rib1 = rig.joint("rib1", hand_n, (0.0, -0.04, -0.05))
     rib2 = rig.joint("rib2", rib1, (0, 0, -0.30))
-    K.prism_xz("ribbon_1", [(-0.03, 0.02), (0.03, 0.02), (0.04, -0.30), (-0.02, -0.30)], -0.01, 0.01, ribbon, rib1)
-    K.prism_xz("ribbon_2", [(-0.02, 0.01), (0.04, 0.01), (0.02, -0.28), (-0.04, -0.20)], -0.01, 0.01, ribbon, rib2)
+    K.prism_xz("ribbon_1", [(-0.035, 0.02), (0.035, 0.02), (0.045, -0.30), (-0.025, -0.30)], -0.01, 0.01, ribbon, rib1)
+    K.prism_xz("ribbon_2", [(-0.025, 0.01), (0.045, 0.01), (0.025, -0.28), (-0.045, -0.20)], -0.01, 0.01, ribbon, rib2)
 
     return {"rig": rig, "pose_fn": float_pose_fn(rig, "core")}
 
@@ -1527,6 +1545,46 @@ def build_clockshard(scene):
     return {"pose_fn": prop_pose_fn(state)}
 
 
+def build_inkamulet(scene):
+    """Amuleto de Tinta: gota de tinta violeta engastada en plata gótica, con argolla y una plumilla."""
+    silver = K.toon_material("IT_silver", "#B8B4C8", rim=0.8)
+    iron = K.toon_material("IT_iron", "#4A4458", rim=0.5)
+    gem = K.toon_material("IT_inkgem", "#5A2E9A", emission_hex="#A070FF", emission=0.5, rim=0.6)
+    shine = K.flat_emissive("IT_inkshine", "#E6D8FF")
+    root = K.empty("AMULET_ROOT", location=(0, 0, ITEM_Z))
+    amulet = K.empty("amulet", root)
+    # Gota: punta arriba, panza redonda abajo.
+    drop = [(0.0, 0.30)]
+    for k in range(11):
+        a = math.radians(-30 - k * 12)          # de -30° a -150° pasando por abajo
+        drop.append((math.cos(a) * 0.22, -0.06 + math.sin(a) * 0.22))
+    K.prism_xz("gem", drop, -0.03, 0.03, gem, amulet)
+    # Engaste: anillo de plata alrededor de la gota y puntas góticas a los lados.
+    for k in range(10):
+        a = math.radians(-20 - k * 15.5)
+        radial_box(f"bezel_{k}", (0.09, 0.07, 0.05), 0.26, a, silver, amulet, tangent=True)
+    stroke("bezel_l", (-0.21, 0.02), (0.0, 0.33), 0.05, silver, amulet, y=(-0.035, 0.035))
+    stroke("bezel_r", (0.21, 0.02), (0.0, 0.33), 0.05, silver, amulet, y=(-0.035, 0.035))
+    stroke("spike_l", (-0.24, -0.06), (-0.38, -0.02), 0.05, iron, amulet)
+    stroke("spike_r", (0.24, -0.06), (0.38, -0.02), 0.05, iron, amulet)
+    stroke("spike_b", (0.0, -0.32), (0.0, -0.44), 0.05, iron, amulet)
+    # Argolla de la cadena.
+    loop = K.empty("loop", amulet, (0, 0, 0.40))
+    for k in range(8):
+        radial_box(f"loop_{k}", (0.05, 0.04, 0.04), 0.07, k / 8 * 2 * math.pi, silver, loop, tangent=True)
+    # Plumilla de tinta grabada y brillo.
+    stroke("nib", (0.0, 0.10), (0.0, -0.16), 0.035, shine, amulet, y=(-0.045, -0.035))
+    stroke("nib_l", (0.0, -0.16), (-0.05, -0.08), 0.03, shine, amulet, y=(-0.045, -0.035))
+    stroke("nib_r", (0.0, -0.16), (0.05, -0.08), 0.03, shine, amulet, y=(-0.045, -0.035))
+    K.box("glint", (0.04, 0.02, 0.10), (-0.10, -0.045, -0.02), shine, amulet)
+
+    def state(frame, s):
+        key_obj(root, frame, loc=(0, 0, ITEM_Z + s.get("bob", 0.0)))
+        key_obj(amulet, frame, rot=(0, s.get("swing", 0.0), s.get("turn", 0.0)))
+        K.key_emission(gem, frame, "#A070FF", s.get("glow", 0.5))
+    return {"pose_fn": prop_pose_fn(state)}
+
+
 def item_anims(kind):
     px = 1.0 / 32.0
 
@@ -1538,6 +1596,8 @@ def item_anims(kind):
             if kind == "page":
                 poses.append({"bob": 2 * px * s, "turn": 40 * s, "tilt": 6 * c, "halo": 1.0 + 0.12 * c,
                               "halo_rot": i * 10.0})
+            elif kind == "amulet":
+                poses.append({"bob": 2 * px * s, "swing": 8 * s, "turn": 30 * c, "glow": 0.5 + 0.35 * s})
             elif kind == "flask":
                 poses.append({"bob": 2 * px * s, "tilt": 8 * s, "glow": 0.55 + 0.25 * c, "t": i / 6.0})
             else:
@@ -1553,6 +1613,11 @@ def generate_items(args):
               item_anims("flask"), extra_meta=CENTER_PIVOT)
     run_asset(args, "itm_clockshard", "prp/itm_clockshard.blend", ITEM_CELL, OUT_ITEMS, build_clockshard,
               item_anims("shard"), extra_meta=CENTER_PIVOT)
+
+
+def generate_amulet(args):
+    run_asset(args, "itm_inkamulet", "prp/itm_inkamulet.blend", ITEM_CELL, OUT_ITEMS, build_inkamulet,
+              item_anims("amulet"), extra_meta=CENTER_PIVOT)
 
 
 # ==================================================================================================
@@ -1892,7 +1957,7 @@ GENERATORS = {
     "keeper": generate_keeper, "sentinel": generate_sentinel, "tome": generate_tome,
     "seal": generate_seal, "specter": generate_specter, "gargoyle": generate_gargoyle,
     "archivist": generate_archivist, "echo": generate_echo, "items": generate_items,
-    "props": generate_props, "boss": generate_boss,
+    "props": generate_props, "boss": generate_boss, "amulet": generate_amulet,
 }
 
 

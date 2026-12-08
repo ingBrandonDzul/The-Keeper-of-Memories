@@ -15,6 +15,7 @@ namespace KeeperOfMemories.Gameplay
     {
         public const int HealthPerLostPage = 20;
         public const float AttackSpeedPerClockShard = 0.15f;
+        public const float DamagePerInkAmulet = 0.25f;
 
         private static readonly HashSet<string> CollectedIds = new HashSet<string>();
         private static readonly HashSet<string> LitCheckpoints = new HashSet<string>();
@@ -23,6 +24,8 @@ namespace KeeperOfMemories.Gameplay
         public static int LostPages { get; private set; }
         public static int ClockShards { get; private set; }
         public static float AttackSpeedMultiplier => 1f + ClockShards * AttackSpeedPerClockShard;
+        public static int InkAmulets { get; private set; }
+        public static float DamageMultiplier => 1f + InkAmulets * DamagePerInkAmulet;
 
         public static bool HasCheckpoint { get; private set; }
         public static string CheckpointScene { get; private set; }
@@ -53,6 +56,7 @@ namespace KeeperOfMemories.Gameplay
             LitCheckpoints.Clear();
             LostPages = 0;
             ClockShards = 0;
+            InkAmulets = 0;
             HasCheckpoint = false;
             CheckpointScene = null;
             CheckpointId = null;
@@ -63,6 +67,7 @@ namespace KeeperOfMemories.Gameplay
         public static void NewGame()
         {
             ResetData();
+            ScoreManager.NewGame();
             if (MemoryManager.HasInstance) MemoryManager.Instance.RestoreState(null);
             Changed?.Invoke();
         }
@@ -88,10 +93,18 @@ namespace KeeperOfMemories.Gameplay
             Changed?.Invoke();
         }
 
+        public static void AddInkAmulet()
+        {
+            InkAmulets++;
+            ApplyToCurrentPlayer();
+            Changed?.Invoke();
+        }
+
         public static bool IsCheckpointLit(string id) => LitCheckpoints.Contains(id);
 
         public static void SetCheckpoint(string scene, string id, Vector2 position)
         {
+            if (!string.IsNullOrEmpty(id) && !LitCheckpoints.Contains(id)) ScoreManager.Add(ScoreManager.CheckpointPoints);
             HasCheckpoint = true;
             CheckpointScene = scene;
             CheckpointId = id;
@@ -121,7 +134,10 @@ namespace KeeperOfMemories.Gameplay
             if (component.TryGetComponent(out PlayerAbilities abilities))
                 abilities.SetItemBonusMaxHealth(LostPages * HealthPerLostPage);
             if (component.TryGetComponent(out PlayerCombat combat))
+            {
                 combat.AttackSpeedMultiplier = AttackSpeedMultiplier;
+                combat.DamageMultiplier = DamageMultiplier;
+            }
         }
     }
 }

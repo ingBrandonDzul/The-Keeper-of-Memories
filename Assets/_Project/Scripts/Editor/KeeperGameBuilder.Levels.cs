@@ -81,6 +81,7 @@ namespace KeeperOfMemories.EditorTools
             Item(content, ItemType.LostPage, new Vector2(15.5f, 9.3f), "L1_page_high");
             Item(content, ItemType.ClockShard, new Vector2(40f, 1.4f), "L1_shard");
             Item(content, ItemType.EtherFlask, new Vector2(24f, 1.2f), "L1_flask");
+            Item(content, ItemType.InkAmulet, new Vector2(8f, 4.7f), "L1_amulet");       // sobre Platform_P1
 
             foreach (MemorySeal seal in Object.FindObjectsByType<MemorySeal>(FindObjectsInactive.Include))
             {
@@ -188,6 +189,7 @@ namespace KeeperOfMemories.EditorTools
             Item(content, ItemType.LostPage, new Vector2(37f, 5.4f), "L2_page");
             Item(content, ItemType.ClockShard, new Vector2(74f, 9.3f), "L2_shard");
             Item(content, ItemType.EtherFlask, new Vector2(90f, 9.2f), "L2_flask_upper");
+            Item(content, ItemType.InkAmulet, new Vector2(62f, 6.4f), "L2_amulet");      // premio de Ledge_Climb_2
 
             var enemies = new GameObject("--- Enemies ---").transform;
             CreateSpecter(enemies, new Vector2(14f, 2.5f));

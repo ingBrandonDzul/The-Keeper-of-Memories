@@ -1880,8 +1880,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KeeperOfMemories.Gameplay.SpectralFade
   renderers:
   - {fileID: 1591105005}
-  minAlpha: 0.35
-  maxAlpha: 0.75
+  minAlpha: 0.78
+  maxAlpha: 0.97
   frequency: 0.4
 --- !u!61 &138419777
 BoxCollider2D:
@@ -19699,7 +19699,7 @@ SpriteRenderer:
   m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3790548891688100289, guid: bfbd2411f7093f542816efd2a62c2d7f, type: 3}
-  m_Color: {r: 0.85, g: 0.92, b: 1, a: 0.6}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.9}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

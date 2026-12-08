@@ -138,7 +138,10 @@ Para diseñar niveles: un hueco que se cruza con salto a máxima velocidad mide 
 | Transformaciones geométricas 2D | in progress | MVP | Matrices homogéneas 3×3 (T·R·S): plataformas, libros, proyectiles, engranajes, runas, páginas orbitales, hojas y escalado del jefe | [GeometricTransform2D](Assets/_Project/Scripts/Core/GeometricTransform2D.cs) |
 | Flujo de escenas | in progress | MVP | Menú → Intro → 3 niveles → Epílogo → Créditos, con fundidos automáticos | [SceneFlow](Assets/_Project/Scripts/Core/SceneFlow.cs), [LevelController](Assets/_Project/Scripts/Gameplay/LevelController.cs) |
 | Checkpoints de vela | in progress | MVP | Encender la vela cura, guarda la posición y sube la luz 2D | [Checkpoint](Assets/_Project/Scripts/Gameplay/Checkpoint.cs), [PlayerProgress](Assets/_Project/Scripts/Gameplay/PlayerProgress.cs) |
-| Objetos | in progress | MVP | Página Perdida (+20 vida máx.), Frasco de Éter (cura 50), Fragmento de Reloj (+15 % vel. de ataque) | [CollectibleItem](Assets/_Project/Scripts/Gameplay/CollectibleItem.cs) |
+| Objetos | in progress | MVP | Página Perdida (+20 vida máx.), Frasco de Éter (cura 50), Fragmento de Reloj (+15 % vel. de ataque), Amuleto de Tinta (+25 % daño; uno en el Nivel 1 y otro en el 2) | [CollectibleItem](Assets/_Project/Scripts/Gameplay/CollectibleItem.cs) |
+| Dificultad | done | MVP | Fácil / Normal / Difícil en el Menú Principal, guardada en PlayerPrefs. Difícil: ×1,5 daño recibido, ×1,4 vida de enemigos y jefe, jefe ×1,35 más seguido. Fácil: ×0,7 / ×0,8 / ×0,85. Normal = valores originales | [Difficulty](Assets/_Project/Scripts/Core/Difficulty.cs) |
+| Puntaje | done | MVP | Enemigo 100 (Espectro 150, Gárgola 200, jefe 2500), libro purificado 500, Página/Fragmento 150, Amuleto 200, Frasco 25, vela nueva 50; morir −200. Ganancias ×0,75 / ×1 / ×1,5 según dificultad. HUD arriba a la derecha, récord (PlayerPrefs) en el menú, puntaje final en los créditos | [ScoreManager](Assets/_Project/Scripts/Gameplay/ScoreManager.cs) |
+| Inventario | done | MVP | HUD: iconos de Página, Fragmento y Amuleto con su cantidad. Pausa: inventario con el efecto acumulado, recuerdos, puntaje y dificultad | [ItemCounterUI](Assets/_Project/Scripts/UI/ItemCounterUI.cs), [PauseMenuUI](Assets/_Project/Scripts/UI/PauseMenuUI.cs) |
 | UI y HUD | in progress | MVP | Vida, contadores, iconos de habilidad, minimapa por nivel, diálogos, avisos, pausa, barra del jefe | [UI/](Assets/_Project/Scripts/UI/) |
 | Enemigos | in progress | MVP | Centinela (patrulla), Bibliotecario Espectral (dispara tinta), Caballero Gárgola (carga y salto) | [Enemies/](Assets/_Project/Scripts/Enemies/) |
 | Jefe: Devorador de Memorias | in progress | MVP | Tajo, invocación en anillo y acercamiento; fase 2 al 50 % (escala ×2, tinte carmesí, temblor) | [MemoryDevourer](Assets/_Project/Scripts/Enemies/MemoryDevourer.cs) |
@@ -197,3 +200,7 @@ Transformaciones visibles: **traslación** (plataformas oscuras, libros flotante
 **0.1 (2026-12-07):** primer borrador; arquitectura C# inicial en `Assets/_Project/`.
 
 **0.2 (2026-12-08):** build completa del proyecto final de Graficación: transformaciones geométricas 2D, menú, intro, Niveles 2 y 3, jefe, epílogo, créditos, audio sintetizado, HUD, checkpoints y objetos.
+
+**0.3 (2026-12-08):** selector de dificultad en el menú, Amuleto de Tinta (nuevo ítem modelado en Blender) y el texto del diálogo se ajusta solo a la caja.
+
+**0.4 (2026-12-08):** corregido: en el Nivel 1 las paredes del abismo no tenían colisión bajo y = −1 (el jugador caía al vacío); ahora el colisionador llega hasta donde se dibuja el ladrillo y hay red de seguridad si se sale del mapa. Nuevo: puntaje, inventario con iconos y en la pausa, Libros Malditos que giran en reposo y rediseño del Eco de Ella (más legible y casi opaca).

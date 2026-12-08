@@ -13,6 +13,8 @@ namespace KeeperOfMemories.Gameplay
         EtherFlask = 1,
         /// <summary>Fragmento de Reloj: ataques más rápidos.</summary>
         ClockShard = 2,
+        /// <summary>Amuleto de Tinta: más daño en los ataques (permanente).</summary>
+        InkAmulet = 3,
     }
 
     /// <summary>
@@ -62,15 +64,23 @@ namespace KeeperOfMemories.Gameplay
                     // Espiral de partículas curativas alrededor del jugador.
                     SpriteFx.Burst((Vector2)player.transform.position + Vector2.up * 1.2f, color, 22, 2f, 1.1f, -2.5f);
                     break;
+                case ItemType.InkAmulet:
+                    PlayerProgress.AddInkAmulet();
+                    color = new Color(0.62f, 0.42f, 0.95f);
+                    AudioManager.PlaySfx(Sfx.ItemPickup, 1f, 0.85f);
+                    GameNotifications.Post("Amuleto de Tinta",
+                        $"Daño de ataque x{PlayerProgress.DamageMultiplier:0.00}");
+                    break;
                 default:
                     PlayerProgress.AddClockShard();
                     color = new Color(0.91f, 0.77f, 0.41f);
                     AudioManager.PlaySfx(Sfx.ItemPickup, 1f, 1.15f);
                     GameNotifications.Post("Fragmento de Reloj",
-                        $"Velocidad de ataque ×{PlayerProgress.AttackSpeedMultiplier:0.00}");
+                        $"Velocidad de ataque x{PlayerProgress.AttackSpeedMultiplier:0.00}");
                     break;
             }
 
+            ScoreManager.ItemCollected(type);
             if (Persistent) PlayerProgress.MarkCollected(Id);
             SpriteFx.Burst(transform.position, color, 18, 3.2f, 0.7f, 0f);
             Destroy(gameObject);

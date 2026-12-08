@@ -19,6 +19,9 @@ namespace KeeperOfMemories.UI
         [SerializeField] private GameObject continueHint;
         [SerializeField, Min(1f)] private float charactersPerSecond = 40f;
         [SerializeField, Min(0f)] private float fadeDuration = 0.2f;
+        [Tooltip("Tamaño máximo del texto. Si la línea no cabe en la caja, se reduce hasta el mínimo.")]
+        [SerializeField, Min(6f)] private float maxBodyFontSize = 16f;
+        [SerializeField, Min(6f)] private float minBodyFontSize = 10f;
 
         private CanvasGroup _group;
         private Coroutine _routine;
@@ -34,6 +37,21 @@ namespace KeeperOfMemories.UI
             _group = GetComponent<CanvasGroup>();
             _group.alpha = 0f;
             _group.blocksRaycasts = false;
+            FitBodyToBox();
+        }
+
+        /// <summary>
+        /// El texto se ajusta solo al tamaño de la caja: las líneas largas (3 renglones) ya no se salen
+        /// del marco en ninguna resolución. Se aplica aquí para que valga también en escenas ya generadas.
+        /// </summary>
+        private void FitBodyToBox()
+        {
+            if (bodyText == null) return;
+            bodyText.textWrappingMode = TextWrappingModes.Normal;
+            bodyText.enableAutoSizing = true;
+            bodyText.fontSizeMax = maxBodyFontSize;
+            bodyText.fontSizeMin = Mathf.Min(minBodyFontSize, maxBodyFontSize);
+            bodyText.lineSpacing = 0f;
         }
 
         private void OnDisable()
