@@ -1,0 +1,22 @@
+{
+  "asset": "chr_keeper",
+  "animation": "airdash",
+  "cell_w": 192,
+  "cell_h": 128,
+  "frames": 3,
+  "columns": 3,
+  "rows": 1,
+  "fps": 16,
+  "ppu": 32,
+  "pivot": [
+    0.5,
+    0.0625
+  ],
+  "normals": true,
+  "loop": false,
+  "durations": [
+    0.04,
+    0.08,
+    0.06
+  ]
+}

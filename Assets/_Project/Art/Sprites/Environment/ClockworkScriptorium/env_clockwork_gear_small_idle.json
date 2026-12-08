@@ -1,0 +1,17 @@
+{
+  "asset": "env_clockwork_gear_small",
+  "animation": "idle",
+  "cell_w": 128,
+  "cell_h": 128,
+  "frames": 1,
+  "columns": 1,
+  "rows": 1,
+  "fps": 1,
+  "ppu": 32,
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "normals": true,
+  "loop": true
+}

@@ -1,0 +1,17 @@
+{
+  "asset": "prp_checkpoint",
+  "animation": "unlit",
+  "cell_w": 64,
+  "cell_h": 96,
+  "frames": 1,
+  "columns": 1,
+  "rows": 1,
+  "fps": 1,
+  "ppu": 32,
+  "pivot": [
+    0.5,
+    0.083333
+  ],
+  "normals": true,
+  "loop": true
+}

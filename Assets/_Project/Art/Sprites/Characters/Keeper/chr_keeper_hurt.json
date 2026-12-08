@@ -1,0 +1,21 @@
+{
+  "asset": "chr_keeper",
+  "animation": "hurt",
+  "cell_w": 192,
+  "cell_h": 128,
+  "frames": 2,
+  "columns": 2,
+  "rows": 1,
+  "fps": 8,
+  "ppu": 32,
+  "pivot": [
+    0.5,
+    0.0625
+  ],
+  "normals": true,
+  "loop": false,
+  "durations": [
+    0.12,
+    0.23
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "asset": "chr_keeper",
+  "animation": "attack2",
+  "cell_w": 192,
+  "cell_h": 128,
+  "frames": 4,
+  "columns": 4,
+  "rows": 1,
+  "fps": 12,
+  "ppu": 32,
+  "pivot": [
+    0.5,
+    0.0625
+  ],
+  "normals": true,
+  "loop": false,
+  "durations": [
+    0.06,
+    0.08,
+    0.1,
+    0.1
+  ]
+}

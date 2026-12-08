@@ -1,0 +1,938 @@
+fileFormatVersion: 2
+guid: dc9d1b3a824015748a2ee053ce1af247
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5290197287188426848
+    second: bos_memorydevourer_idle_n_0
+  - first:
+      213: -8021909685060223145
+    second: bos_memorydevourer_idle_n_1
+  - first:
+      213: -8632466286449982850
+    second: bos_memorydevourer_idle_n_2
+  - first:
+      213: 7933280528533139119
+    second: bos_memorydevourer_idle_n_3
+  - first:
+      213: 1107593725941013039
+    second: bos_memorydevourer_idle_n_4
+  - first:
+      213: 8640655136304968645
+    second: bos_memorydevourer_idle_n_5
+  - first:
+      213: 5045908691767905537
+    second: bos_memorydevourer_idle_n_6
+  - first:
+      213: -2646571809365200604
+    second: bos_memorydevourer_idle_n_7
+  - first:
+      213: 1850696812432091839
+    second: bos_memorydevourer_idle_n_8
+  - first:
+      213: 7112931790208009998
+    second: bos_memorydevourer_idle_n_9
+  - first:
+      213: 5851969482497407747
+    second: bos_memorydevourer_idle_n_10
+  - first:
+      213: -2620186717329880535
+    second: bos_memorydevourer_idle_n_11
+  - first:
+      213: 7806887703926068043
+    second: bos_memorydevourer_idle_n_12
+  - first:
+      213: -7580212172219008160
+    second: bos_memorydevourer_idle_n_13
+  - first:
+      213: -5947215063622505069
+    second: bos_memorydevourer_idle_n_14
+  - first:
+      213: 6474808989669219778
+    second: bos_memorydevourer_idle_n_15
+  - first:
+      213: 4761870507315650717
+    second: bos_memorydevourer_idle_n_16
+  - first:
+      213: -1624088939835407854
+    second: bos_memorydevourer_idle_n_17
+  - first:
+      213: -6452494123956170965
+    second: bos_memorydevourer_idle_n_18
+  - first:
+      213: -8324831029630316613
+    second: bos_memorydevourer_idle_n_19
+  - first:
+      213: 5532703549749830408
+    second: bos_memorydevourer_idle_n_20
+  - first:
+      213: 5649885400676077182
+    second: bos_memorydevourer_idle_n_21
+  - first:
+      213: 7375903089096094584
+    second: bos_memorydevourer_idle_n_22
+  - first:
+      213: -8759658814385051730
+    second: bos_memorydevourer_idle_n_23
+  - first:
+      213: 8510625096765352759
+    second: bos_memorydevourer_idle_n_24
+  - first:
+      213: -1669622022009246510
+    second: bos_memorydevourer_idle_n_25
+  - first:
+      213: 569359611775816791
+    second: bos_memorydevourer_idle_n_26
+  - first:
+      213: 5024840315765608092
+    second: bos_memorydevourer_idle_n_27
+  - first:
+      213: 4475930220674555430
+    second: bos_memorydevourer_idle_n_28
+  - first:
+      213: -1430818073036654586
+    second: bos_memorydevourer_idle_n_29
+  - first:
+      213: 710529202924096357
+    second: bos_memorydevourer_idle_n_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_0
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 131
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060f99e676e8a6940800000000000000
+      internalID: 5290197287188426848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 0
+        width: 80
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75f38b1b4a37ca090800000000000000
+      internalID: -8021909685060223145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_2
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 131
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e720d9436a1533880800000000000000
+      internalID: -8632466286449982850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_3
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 0
+        width: 90
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faeadbebb9ca81e60800000000000000
+      internalID: 7933280528533139119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_4
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 130
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2a5a2e10a6fe5f00800000000000000
+      internalID: 1107593725941013039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_5
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 0
+        width: 92
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c3bc1af016c9e770800000000000000
+      internalID: 8640655136304968645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_6
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 129
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10dc1e5883ba60640800000000000000
+      internalID: 5045908691767905537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_7
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 0
+        width: 90
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 421793626fc754bd0800000000000000
+      internalID: -2646571809365200604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_8
+      rect:
+        serializedVersion: 2
+        x: 1281
+        y: 122
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba66fb02fefea910800000000000000
+      internalID: 1850696812432091839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_9
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 128
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e078eeaf6c536b260800000000000000
+      internalID: 7112931790208009998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_10
+      rect:
+        serializedVersion: 2
+        x: 1546
+        y: 0
+        width: 90
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30b3fa04d3f563150800000000000000
+      internalID: 5851969482497407747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_11
+      rect:
+        serializedVersion: 2
+        x: 1635
+        y: 124
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92a0b5c101a33abd0800000000000000
+      internalID: -2620186717329880535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_12
+      rect:
+        serializedVersion: 2
+        x: 1866
+        y: 126
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b43d0e90103a75c60800000000000000
+      internalID: 7806887703926068043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_13
+      rect:
+        serializedVersion: 2
+        x: 1914
+        y: 0
+        width: 74
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b3bc8e03dadc690800000000000000
+      internalID: -7580212172219008160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_14
+      rect:
+        serializedVersion: 2
+        x: 1989
+        y: 126
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39dade9c86f377da0800000000000000
+      internalID: -5947215063622505069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_15
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 83
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd5db998742bd950800000000000000
+      internalID: 6474808989669219778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_16
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 85
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9065f63fff851240800000000000000
+      internalID: 4761870507315650717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_17
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 87
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2124879c6b31679e0800000000000000
+      internalID: -1624088939835407854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_18
+      rect:
+        serializedVersion: 2
+        x: 1891
+        y: 107
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f0c42f7c22476a0800000000000000
+      internalID: -6452494123956170965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_19
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 61
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf4cbf0942487c80800000000000000
+      internalID: -8324831029630316613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_20
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 70
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803a162a09c18cc40800000000000000
+      internalID: 5532703549749830408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_21
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 60
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e86f866dc686e40800000000000000
+      internalID: 5649885400676077182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_22
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 72
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8737743c7c87c5660800000000000000
+      internalID: 7375903089096094584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_23
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 59
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7a5fe08b07f6680800000000000000
+      internalID: -8759658814385051730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_24
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 74
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b293d2f60db1670800000000000000
+      internalID: 8510625096765352759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_25
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 58
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dc28f4fd9f44d8e0800000000000000
+      internalID: -1669622022009246510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_26
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 75
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7541a51ec85c6e700800000000000000
+      internalID: 569359611775816791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_27
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 58
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9e454af4a1dbb540800000000000000
+      internalID: 5024840315765608092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_28
+      rect:
+        serializedVersion: 2
+        x: 1635
+        y: 76
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e1eba32d2bd1e30800000000000000
+      internalID: 4475930220674555430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_29
+      rect:
+        serializedVersion: 2
+        x: 1879
+        y: 59
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 608f07a1b86b42ce0800000000000000
+      internalID: -1430818073036654586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_idle_n_30
+      rect:
+        serializedVersion: 2
+        x: 1982
+        y: 77
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b05d6ab8e4cd900800000000000000
+      internalID: 710529202924096357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bos_memorydevourer_idle_n_0: 5290197287188426848
+      bos_memorydevourer_idle_n_1: -8021909685060223145
+      bos_memorydevourer_idle_n_10: 5851969482497407747
+      bos_memorydevourer_idle_n_11: -2620186717329880535
+      bos_memorydevourer_idle_n_12: 7806887703926068043
+      bos_memorydevourer_idle_n_13: -7580212172219008160
+      bos_memorydevourer_idle_n_14: -5947215063622505069
+      bos_memorydevourer_idle_n_15: 6474808989669219778
+      bos_memorydevourer_idle_n_16: 4761870507315650717
+      bos_memorydevourer_idle_n_17: -1624088939835407854
+      bos_memorydevourer_idle_n_18: -6452494123956170965
+      bos_memorydevourer_idle_n_19: -8324831029630316613
+      bos_memorydevourer_idle_n_2: -8632466286449982850
+      bos_memorydevourer_idle_n_20: 5532703549749830408
+      bos_memorydevourer_idle_n_21: 5649885400676077182
+      bos_memorydevourer_idle_n_22: 7375903089096094584
+      bos_memorydevourer_idle_n_23: -8759658814385051730
+      bos_memorydevourer_idle_n_24: 8510625096765352759
+      bos_memorydevourer_idle_n_25: -1669622022009246510
+      bos_memorydevourer_idle_n_26: 569359611775816791
+      bos_memorydevourer_idle_n_27: 5024840315765608092
+      bos_memorydevourer_idle_n_28: 4475930220674555430
+      bos_memorydevourer_idle_n_29: -1430818073036654586
+      bos_memorydevourer_idle_n_3: 7933280528533139119
+      bos_memorydevourer_idle_n_30: 710529202924096357
+      bos_memorydevourer_idle_n_4: 1107593725941013039
+      bos_memorydevourer_idle_n_5: 8640655136304968645
+      bos_memorydevourer_idle_n_6: 5045908691767905537
+      bos_memorydevourer_idle_n_7: -2646571809365200604
+      bos_memorydevourer_idle_n_8: 1850696812432091839
+      bos_memorydevourer_idle_n_9: 7112931790208009998
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

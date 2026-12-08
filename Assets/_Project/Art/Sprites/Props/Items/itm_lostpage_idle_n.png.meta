@@ -1,0 +1,938 @@
+fileFormatVersion: 2
+guid: 1c7d28c40bb74164b983540a099b2306
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -429394728751176251
+    second: itm_lostpage_idle_n_0
+  - first:
+      213: -3946039383505654335
+    second: itm_lostpage_idle_n_1
+  - first:
+      213: -5065603452190268832
+    second: itm_lostpage_idle_n_2
+  - first:
+      213: -9026199681554257166
+    second: itm_lostpage_idle_n_3
+  - first:
+      213: -9102962411527725140
+    second: itm_lostpage_idle_n_4
+  - first:
+      213: 8761136980767416958
+    second: itm_lostpage_idle_n_5
+  - first:
+      213: -2419638293543054776
+    second: itm_lostpage_idle_n_6
+  - first:
+      213: -8858372189944775868
+    second: itm_lostpage_idle_n_7
+  - first:
+      213: -6773765260902715797
+    second: itm_lostpage_idle_n_8
+  - first:
+      213: -5115148121935879466
+    second: itm_lostpage_idle_n_9
+  - first:
+      213: 2571420801656428631
+    second: itm_lostpage_idle_n_10
+  - first:
+      213: -3387997791299368666
+    second: itm_lostpage_idle_n_11
+  - first:
+      213: -6785818515750512163
+    second: itm_lostpage_idle_n_12
+  - first:
+      213: 1603090249329036059
+    second: itm_lostpage_idle_n_13
+  - first:
+      213: -5778852401970447993
+    second: itm_lostpage_idle_n_14
+  - first:
+      213: -6355520135490436562
+    second: itm_lostpage_idle_n_15
+  - first:
+      213: -511748510619858430
+    second: itm_lostpage_idle_n_16
+  - first:
+      213: -7276532355486590603
+    second: itm_lostpage_idle_n_17
+  - first:
+      213: -2758073540248062290
+    second: itm_lostpage_idle_n_18
+  - first:
+      213: 6427080870808841818
+    second: itm_lostpage_idle_n_19
+  - first:
+      213: 8136126849831780400
+    second: itm_lostpage_idle_n_20
+  - first:
+      213: -731967780776095650
+    second: itm_lostpage_idle_n_21
+  - first:
+      213: -4734416269377477941
+    second: itm_lostpage_idle_n_22
+  - first:
+      213: -322077265271584685
+    second: itm_lostpage_idle_n_23
+  - first:
+      213: 8506120369066848246
+    second: itm_lostpage_idle_n_24
+  - first:
+      213: -5513227304628784604
+    second: itm_lostpage_idle_n_25
+  - first:
+      213: -3096085537697004925
+    second: itm_lostpage_idle_n_26
+  - first:
+      213: -7426338190229987697
+    second: itm_lostpage_idle_n_27
+  - first:
+      213: -7237227636398725500
+    second: itm_lostpage_idle_n_28
+  - first:
+      213: 6345800082835128898
+    second: itm_lostpage_idle_n_29
+  - first:
+      213: 1204266096144149683
+    second: itm_lostpage_idle_n_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_0
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 14
+        width: 24
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c56c5ce4cb7a0af0800000000000000
+      internalID: -429394728751176251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_1
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 45
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cda174761adc39c0800000000000000
+      internalID: -3946039383505654335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_2
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 15
+        width: 34
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 062e43bbf7c53b9b0800000000000000
+      internalID: -5065603452190268832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_3
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 41
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fae635663f7cb280800000000000000
+      internalID: -9026199681554257166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_4
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 16
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caf18219ae7cba180800000000000000
+      internalID: -9102962411527725140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_5
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 40
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e722e2f5aafc59970800000000000000
+      internalID: 8761136980767416958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_6
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 17
+        width: 30
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8421f64bac7bb6ed0800000000000000
+      internalID: -2419638293543054776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_7
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 13
+        width: 35
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b742a4d6db01580800000000000000
+      internalID: -8858372189944775868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_8
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 11
+        width: 30
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6e23085260cef1a0800000000000000
+      internalID: -6773765260902715797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_9
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 43
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d2618262e75309b0800000000000000
+      internalID: -5115148121935879466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_10
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 37
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75818ca58958fa320800000000000000
+      internalID: 2571420801656428631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_11
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 37
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6290bcd85f96bf0d0800000000000000
+      internalID: -3387997791299368666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_12
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 36
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd91c62430ee3d1a0800000000000000
+      internalID: -6785818515750512163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_13
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 32
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1b462696125f3610800000000000000
+      internalID: 1603090249329036059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_14
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 33
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789732bab546dcfa0800000000000000
+      internalID: -5778852401970447993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_15
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 37
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2200491c18acc7a0800000000000000
+      internalID: -6355520135490436562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_16
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 29
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20a0b22e077e5e8f0800000000000000
+      internalID: -511748510619858430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_17
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 29
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 579d59a1060940b90800000000000000
+      internalID: -7276532355486590603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_18
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 25
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea63c116aba59b9d0800000000000000
+      internalID: -2758073540248062290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_19
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 28
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5ee447fff3913950800000000000000
+      internalID: 6427080870808841818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_20
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 26
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 030cdbb434459e070800000000000000
+      internalID: 8136126849831780400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_21
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 30
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e505fc77e2787d5f0800000000000000
+      internalID: -731967780776095650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_22
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 20
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc2ececac79fb4eb0800000000000000
+      internalID: -4734416269377477941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_23
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 20
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35802450f60c78bf0800000000000000
+      internalID: -322077265271584685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_24
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 20
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ffa1f6886fcb0670800000000000000
+      internalID: 8506120369066848246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_25
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 21
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 422fd9d0af41d73b0800000000000000
+      internalID: -5513227304628784604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_26
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 16
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38288537b9e7805d0800000000000000
+      internalID: -3096085537697004925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_27
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 22
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e9c6d23c850f890800000000000000
+      internalID: -7426338190229987697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_28
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 11
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48660d52fc3309b90800000000000000
+      internalID: -7237227636398725500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_29
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 14
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2424809cd8fc01850800000000000000
+      internalID: 6345800082835128898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: itm_lostpage_idle_n_30
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 14
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bce7bb42a966b010800000000000000
+      internalID: 1204266096144149683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      itm_lostpage_idle_n_0: -429394728751176251
+      itm_lostpage_idle_n_1: -3946039383505654335
+      itm_lostpage_idle_n_10: 2571420801656428631
+      itm_lostpage_idle_n_11: -3387997791299368666
+      itm_lostpage_idle_n_12: -6785818515750512163
+      itm_lostpage_idle_n_13: 1603090249329036059
+      itm_lostpage_idle_n_14: -5778852401970447993
+      itm_lostpage_idle_n_15: -6355520135490436562
+      itm_lostpage_idle_n_16: -511748510619858430
+      itm_lostpage_idle_n_17: -7276532355486590603
+      itm_lostpage_idle_n_18: -2758073540248062290
+      itm_lostpage_idle_n_19: 6427080870808841818
+      itm_lostpage_idle_n_2: -5065603452190268832
+      itm_lostpage_idle_n_20: 8136126849831780400
+      itm_lostpage_idle_n_21: -731967780776095650
+      itm_lostpage_idle_n_22: -4734416269377477941
+      itm_lostpage_idle_n_23: -322077265271584685
+      itm_lostpage_idle_n_24: 8506120369066848246
+      itm_lostpage_idle_n_25: -5513227304628784604
+      itm_lostpage_idle_n_26: -3096085537697004925
+      itm_lostpage_idle_n_27: -7426338190229987697
+      itm_lostpage_idle_n_28: -7237227636398725500
+      itm_lostpage_idle_n_29: 6345800082835128898
+      itm_lostpage_idle_n_3: -9026199681554257166
+      itm_lostpage_idle_n_30: 1204266096144149683
+      itm_lostpage_idle_n_4: -9102962411527725140
+      itm_lostpage_idle_n_5: 8761136980767416958
+      itm_lostpage_idle_n_6: -2419638293543054776
+      itm_lostpage_idle_n_7: -8858372189944775868
+      itm_lostpage_idle_n_8: -6773765260902715797
+      itm_lostpage_idle_n_9: -5115148121935879466
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

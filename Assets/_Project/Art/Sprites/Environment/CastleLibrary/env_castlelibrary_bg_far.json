@@ -1,0 +1,12 @@
+{
+  "asset": "env_castlelibrary_bg_far",
+  "type": "background",
+  "ppu": 32,
+  "parallax": 0.9,
+  "tileable_x": true,
+  "normals": false,
+  "pivot": [
+    0.5,
+    0.0
+  ]
+}

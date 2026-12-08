@@ -34,6 +34,8 @@ logs/
 tmp/
 
 # --- Unity (si el proyecto usa Unity) ---
+# Proyecto plantilla vacío que Unity Hub creó por error dentro del repo: el juego está en la raíz.
+/The Keeper of Memories/
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
@@ -48,6 +50,7 @@ tmp/
 /[Aa]ssets/StreamingAssets/aa/*
 *.csproj
 *.sln
+*.slnx
 *.unityproj
 *.pidb
 *.booproj

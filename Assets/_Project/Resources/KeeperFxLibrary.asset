@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1714dcfc1a5ed44e930f58b53e3eaa4, type: 3}
+  m_Name: KeeperFxLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::KeeperOfMemories.Core.FxLibrary
+  mote: {fileID: 21300000, guid: f648f3552a37d294191591c8bdf9c52a, type: 3}
+  leaves:
+  - {fileID: 21300000, guid: 5959307587663cc48bc5c33d3779bbf4, type: 3}
+  - {fileID: 21300000, guid: 362b066fbd401cd439ab537644aeb868, type: 3}
+  inkBolt: {fileID: 4074414631327281994, guid: 52432ab4f00ec2b46b1bce06de5257f7, type: 3}
+  unlitMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}

@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f6a94313569ceb4c81d009578a758b8, type: 3}
+  m_Name: KeeperAudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::KeeperOfMemories.Audio.AudioLibrary
+  music:
+  - track: 1
+    clip: {fileID: 8300000, guid: e19703955d9551f4f85c36aaabd208ce, type: 3}
+    volume: 0.75
+  - track: 2
+    clip: {fileID: 8300000, guid: 1a96f3f3e87e1be4aa8d3157eb65256a, type: 3}
+    volume: 0.75
+  - track: 3
+    clip: {fileID: 8300000, guid: 1cf8505f78812914382f819a9943370b, type: 3}
+    volume: 0.6
+  - track: 4
+    clip: {fileID: 8300000, guid: 9f092b6db5178e6469db74d9a6ac7dc7, type: 3}
+    volume: 0.7
+  - track: 5
+    clip: {fileID: 8300000, guid: a03395c9113970244a9e1003601f8458, type: 3}
+    volume: 0.75
+  sfx:
+  - sfx: 0
+    clip: {fileID: 8300000, guid: a2ab7d91417df5642bc541efe4c11dab, type: 3}
+    volume: 0.7
+    pitchVariance: 0.08
+    minInterval: 0.03
+  - sfx: 1
+    clip: {fileID: 8300000, guid: 000bb47579fafe04198601338a64f638, type: 3}
+    volume: 0.8
+    pitchVariance: 0.08
+    minInterval: 0.03
+  - sfx: 2
+    clip: {fileID: 8300000, guid: 6cff05f3c80c952459ec20d95f91a631, type: 3}
+    volume: 0.5
+    pitchVariance: 0.05
+    minInterval: 0.03
+  - sfx: 3
+    clip: {fileID: 8300000, guid: a0023101a2844b645a4e02af36309c5c, type: 3}
+    volume: 0.45
+    pitchVariance: 0.05
+    minInterval: 0.08
+  - sfx: 4
+    clip: {fileID: 8300000, guid: 8ccd870879d889d4e8555c82df38b9f5, type: 3}
+    volume: 0.6
+    pitchVariance: 0.05
+    minInterval: 0.03
+  - sfx: 5
+    clip: {fileID: 8300000, guid: a51d7ec3a36a2bc4f998f994ff658106, type: 3}
+    volume: 0.9
+    pitchVariance: 0
+    minInterval: 0.5
+  - sfx: 6
+    clip: {fileID: 8300000, guid: 4812f9a0ca3356e4a995cee983df0b23, type: 3}
+    volume: 0.75
+    pitchVariance: 0.02
+    minInterval: 0.03
+  - sfx: 7
+    clip: {fileID: 8300000, guid: 8159d93a53d6da447995401a54b22f18, type: 3}
+    volume: 0.75
+    pitchVariance: 0.02
+    minInterval: 0.03
+  - sfx: 8
+    clip: {fileID: 8300000, guid: 751ada80dc9cc404f8f80f8a7b7a3743, type: 3}
+    volume: 1
+    pitchVariance: 0.03
+    minInterval: 0.4
+  - sfx: 9
+    clip: {fileID: 8300000, guid: 8271ec5c1eff7aa4da6d706367d19614, type: 3}
+    volume: 0.85
+    pitchVariance: 0.06
+    minInterval: 0.03
+  - sfx: 10
+    clip: {fileID: 8300000, guid: 5d98839af1c5ff64a9c444a814ba4cbb, type: 3}
+    volume: 0.75
+    pitchVariance: 0.08
+    minInterval: 0.03
+  - sfx: 11
+    clip: {fileID: 8300000, guid: aadfee6a9fd9fc549a63e8a9bd242d85, type: 3}
+    volume: 0.55
+    pitchVariance: 0.1
+    minInterval: 0.06
+  - sfx: 12
+    clip: {fileID: 8300000, guid: fd277ba16bd1765489822814f3b45567, type: 3}
+    volume: 0.8
+    pitchVariance: 0
+    minInterval: 0.3
+  - sfx: 13
+    clip: {fileID: 8300000, guid: 6372fa22e4f114b43a756ab06b61c5bc, type: 3}
+    volume: 0.9
+    pitchVariance: 0
+    minInterval: 0.5
+  - sfx: 14
+    clip: {fileID: 8300000, guid: 731fa8c1a85a38b4797eba81342cf48e, type: 3}
+    volume: 0.8
+    pitchVariance: 0.02
+    minInterval: 0.3
+  - sfx: 15
+    clip: {fileID: 8300000, guid: 386cee47ae41aff48817f3ea60e1bf49, type: 3}
+    volume: 0.6
+    pitchVariance: 0.03
+    minInterval: 0.03
+  - sfx: 16
+    clip: {fileID: 8300000, guid: cdb976bf12f6f994e85bee725f3ba3fe, type: 3}
+    volume: 0.35
+    pitchVariance: 0.05
+    minInterval: 0.05
+  - sfx: 17
+    clip: {fileID: 8300000, guid: a6cd21575fc3e1547a1bfba8b90b6938, type: 3}
+    volume: 0.35
+    pitchVariance: 0.15
+    minInterval: 0.03

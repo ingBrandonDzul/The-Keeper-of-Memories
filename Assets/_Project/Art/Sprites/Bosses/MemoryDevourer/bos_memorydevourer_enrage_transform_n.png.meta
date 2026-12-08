@@ -1,0 +1,678 @@
+fileFormatVersion: 2
+guid: ebad39db33a9d254baad8c1e8a11765e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8181219462281044649
+    second: bos_memorydevourer_enrage_transform_n_0
+  - first:
+      213: -5125486462990750476
+    second: bos_memorydevourer_enrage_transform_n_1
+  - first:
+      213: -2541217046881717607
+    second: bos_memorydevourer_enrage_transform_n_2
+  - first:
+      213: -7441853432027803373
+    second: bos_memorydevourer_enrage_transform_n_3
+  - first:
+      213: -6119273891336315398
+    second: bos_memorydevourer_enrage_transform_n_4
+  - first:
+      213: -6074058825343551600
+    second: bos_memorydevourer_enrage_transform_n_5
+  - first:
+      213: -2571766693294771359
+    second: bos_memorydevourer_enrage_transform_n_6
+  - first:
+      213: 3472011585127489774
+    second: bos_memorydevourer_enrage_transform_n_7
+  - first:
+      213: 7714201319892759346
+    second: bos_memorydevourer_enrage_transform_n_8
+  - first:
+      213: -2419255690337969906
+    second: bos_memorydevourer_enrage_transform_n_9
+  - first:
+      213: -1656504670567273249
+    second: bos_memorydevourer_enrage_transform_n_10
+  - first:
+      213: 4455322057808132736
+    second: bos_memorydevourer_enrage_transform_n_11
+  - first:
+      213: 6675664122652351574
+    second: bos_memorydevourer_enrage_transform_n_12
+  - first:
+      213: -7202610493826808145
+    second: bos_memorydevourer_enrage_transform_n_13
+  - first:
+      213: -2512042371676035159
+    second: bos_memorydevourer_enrage_transform_n_14
+  - first:
+      213: 484524051271542230
+    second: bos_memorydevourer_enrage_transform_n_15
+  - first:
+      213: -1429682975885346230
+    second: bos_memorydevourer_enrage_transform_n_16
+  - first:
+      213: -8223999728252976623
+    second: bos_memorydevourer_enrage_transform_n_17
+  - first:
+      213: 8406934977739596213
+    second: bos_memorydevourer_enrage_transform_n_18
+  - first:
+      213: 7062001065620233767
+    second: bos_memorydevourer_enrage_transform_n_19
+  - first:
+      213: 1273058288825916912
+    second: bos_memorydevourer_enrage_transform_n_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_0
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 131
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a226c641c7898170800000000000000
+      internalID: 8181219462281044649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_1
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 0
+        width: 92
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fcec58c73d9ed8b0800000000000000
+      internalID: -5125486462990750476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_2
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 128
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 992b27f4f88cbbcd0800000000000000
+      internalID: -2541217046881717607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_3
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 0
+        width: 189
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31116717bb939b890800000000000000
+      internalID: -7441853432027803373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_4
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 112
+        width: 38
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afd939f21d8f31ba0800000000000000
+      internalID: -6119273891336315398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_5
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 0
+        width: 182
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 097329a1eab94bba0800000000000000
+      internalID: -6074058825343551600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_6
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 130
+        width: 24
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 163fbf871df3f4cd0800000000000000
+      internalID: -2571766693294771359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_7
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 0
+        width: 198
+        height: 180
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee0a09324201f2030800000000000000
+      internalID: 3472011585127489774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_8
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 0
+        width: 183
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233be069a395e0b60800000000000000
+      internalID: 7714201319892759346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_9
+      rect:
+        serializedVersion: 2
+        x: 1885
+        y: 0
+        width: 146
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e09109474c31d6ed0800000000000000
+      internalID: -2419255690337969906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_10
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 93
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdcef0657c9e209e0800000000000000
+      internalID: -1656504670567273249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_11
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 114
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08abd976ecb74dd30800000000000000
+      internalID: 4455322057808132736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_12
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 99
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c538e7629b4ac50800000000000000
+      internalID: 6675664122652351574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_13
+      rect:
+        serializedVersion: 2
+        x: 1884
+        y: 100
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa6c3fbbaef2b0c90800000000000000
+      internalID: -7202610493826808145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_14
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 83
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a72587b5ce632dd0800000000000000
+      internalID: -2512042371676035159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_15
+      rect:
+        serializedVersion: 2
+        x: 1506
+        y: 90
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d56c29be0069b600800000000000000
+      internalID: 484524051271542230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_16
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 96
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4a3ee088eeb82ce0800000000000000
+      internalID: -1429682975885346230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_17
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 61
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 112829cd1db7edd80800000000000000
+      internalID: -8223999728252976623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_18
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 70
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1a9f502de6ba470800000000000000
+      internalID: 8406934977739596213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_19
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 58
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e59b79d84410260800000000000000
+      internalID: 7062001065620233767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_enrage_transform_n_20
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 61
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fdd5dbc4cfcaa110800000000000000
+      internalID: 1273058288825916912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bos_memorydevourer_enrage_transform_n_0: 8181219462281044649
+      bos_memorydevourer_enrage_transform_n_1: -5125486462990750476
+      bos_memorydevourer_enrage_transform_n_10: -1656504670567273249
+      bos_memorydevourer_enrage_transform_n_11: 4455322057808132736
+      bos_memorydevourer_enrage_transform_n_12: 6675664122652351574
+      bos_memorydevourer_enrage_transform_n_13: -7202610493826808145
+      bos_memorydevourer_enrage_transform_n_14: -2512042371676035159
+      bos_memorydevourer_enrage_transform_n_15: 484524051271542230
+      bos_memorydevourer_enrage_transform_n_16: -1429682975885346230
+      bos_memorydevourer_enrage_transform_n_17: -8223999728252976623
+      bos_memorydevourer_enrage_transform_n_18: 8406934977739596213
+      bos_memorydevourer_enrage_transform_n_19: 7062001065620233767
+      bos_memorydevourer_enrage_transform_n_2: -2541217046881717607
+      bos_memorydevourer_enrage_transform_n_20: 1273058288825916912
+      bos_memorydevourer_enrage_transform_n_3: -7441853432027803373
+      bos_memorydevourer_enrage_transform_n_4: -6119273891336315398
+      bos_memorydevourer_enrage_transform_n_5: -6074058825343551600
+      bos_memorydevourer_enrage_transform_n_6: -2571766693294771359
+      bos_memorydevourer_enrage_transform_n_7: 3472011585127489774
+      bos_memorydevourer_enrage_transform_n_8: 7714201319892759346
+      bos_memorydevourer_enrage_transform_n_9: -2419255690337969906
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

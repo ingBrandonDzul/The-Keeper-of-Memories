@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17e175438c8f10946b1c7cd72085486b, type: 3}
+  m_Name: MEM_02_ThePromise
+  m_EditorClassIdentifier: Assembly-CSharp::KeeperOfMemories.Memories.MemorySO
+  memoryId: mem_the_promise
+  title: La promesa
+  kind: 0
+  zone: 1
+  chronologicalOrder: 2
+  tomeName: Tome of Unsent Letters
+  lines:
+  - "Part\xEDa al amanecer. Ella at\xF3 una cinta roja en la rama m\xE1s alta, m\xE1s alta de lo que yo pod\xEDa saltar."
+  - "\xABCuando vuelvas, s\xFAbela t\xFA. Prom\xE9teme que volveremos a vernos aqu\xED, bajo este \xE1rbol.\xBB"
+  - "Lo jur\xE9. Las palabras pesaban menos que el aire\u2026 y aun as\xED me sostuvieron."
+  illustration: {fileID: 0}
+  stinger: {fileID: 0}
+  grantedAbilities: 0200000003000000i
+  bonusMaxHealth: 0
+  requiredForTruth: 1

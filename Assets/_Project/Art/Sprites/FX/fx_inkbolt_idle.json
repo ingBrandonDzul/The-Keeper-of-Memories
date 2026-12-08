@@ -1,0 +1,17 @@
+{
+  "asset": "fx_inkbolt",
+  "animation": "idle",
+  "cell_w": 48,
+  "cell_h": 48,
+  "frames": 4,
+  "columns": 4,
+  "rows": 1,
+  "fps": 12,
+  "ppu": 32,
+  "pivot": [
+    0.5,
+    0.5
+  ],
+  "normals": true,
+  "loop": true
+}

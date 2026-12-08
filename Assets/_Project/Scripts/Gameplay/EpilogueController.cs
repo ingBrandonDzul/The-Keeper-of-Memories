@@ -1,0 +1,176 @@
+using System;
+using System.Collections;
+using KeeperOfMemories.Audio;
+using KeeperOfMemories.Core;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace KeeperOfMemories.Gameplay
+{
+    /// <summary>
+    /// Epílogo en el Árbol de los Susurros: el Guardián camina hasta el árbol al amanecer, el Eco de Ella
+    /// aparece, él comprende que ella murió hace años, lo acepta y cumple la promesa bajo el árbol.
+    /// El eco se disuelve en motas doradas, caen las hojas y siguen los créditos.
+    /// </summary>
+    public class EpilogueController : MonoBehaviour
+    {
+        [Serializable]
+        public class Beat
+        {
+            public string speaker;
+            [TextArea(2, 4)] public string text;
+            [Tooltip("Acción al empezar esta línea.")]
+            public BeatAction action;
+        }
+
+        public enum BeatAction { None, EchoAppears, KneelAtTree, EchoFades }
+
+        [SerializeField] private Transform keeper;
+        [SerializeField] private Animator keeperAnimator;
+        [SerializeField] private float walkFromX = -7f;
+        [SerializeField] private float walkToX = -1.2f;
+        [SerializeField, Min(0.1f)] private float walkSpeed = 2.2f;
+        [SerializeField] private SpriteRenderer[] echoRenderers;
+        [SerializeField] private Transform echo;
+        [SerializeField] private Transform tree;
+        [SerializeField] private CanvasGroup textGroup;
+        [SerializeField] private TMP_Text speakerText;
+        [SerializeField] private TMP_Text bodyText;
+        [SerializeField] private Button skipButton;
+        [SerializeField] private Beat[] beats = Array.Empty<Beat>();
+        [SerializeField, Min(1f)] private float charactersPerSecond = 28f;
+        [SerializeField, Min(0.2f)] private float holdPerLine = 2.4f;
+
+        private static readonly int StateHash = Animator.StringToHash("State");
+        private static readonly int GroundedHash = Animator.StringToHash("Grounded");
+        private bool _leaving;
+
+        private void Awake()
+        {
+            if (skipButton != null) skipButton.onClick.AddListener(Leave);
+            SetEchoAlpha(0f);
+            if (textGroup != null) textGroup.alpha = 0f;
+        }
+
+        private void Start()
+        {
+            AudioManager.PlayMusic(MusicTrack.Epilogue, 2.5f);
+            SceneFlow.FadeInFromBlack(1.5f);
+            StartCoroutine(Play());
+        }
+
+        private IEnumerator Play()
+        {
+            if (keeper != null) keeper.position = new Vector3(walkFromX, keeper.position.y, keeper.position.z);
+            SetKeeperState(0);
+            yield return new WaitForSeconds(1.2f);
+
+            // Camina hasta el árbol: traslación lineal x(t) = x0 + v·t.
+            SetKeeperState(1);
+            while (keeper != null && keeper.position.x < walkToX)
+            {
+                keeper.position += Vector3.right * (walkSpeed * Time.deltaTime);
+                yield return null;
+            }
+            SetKeeperState(0);
+            yield return new WaitForSeconds(0.8f);
+
+            if (textGroup != null) yield return FadeGroup(textGroup, 0f, 1f, 0.6f);
+            foreach (Beat beat in beats)
+            {
+                if (_leaving) yield break;
+                yield return DoAction(beat.action);
+                yield return ShowLine(beat.speaker, beat.text);
+            }
+            if (textGroup != null) yield return FadeGroup(textGroup, 1f, 0f, 1f);
+            yield return new WaitForSeconds(2.5f);
+            Leave();
+        }
+
+        private IEnumerator DoAction(BeatAction action)
+        {
+            switch (action)
+            {
+                case BeatAction.EchoAppears:
+                    for (float t = 0f; t < 2f; t += Time.deltaTime)
+                    {
+                        SetEchoAlpha(Mathf.Lerp(0f, 0.7f, t / 2f));
+                        yield return null;
+                    }
+                    break;
+                case BeatAction.KneelAtTree:
+                    AudioManager.PlaySfx(Sfx.Purify, 0.8f, 0.9f);
+                    if (tree != null) SpriteFx.Burst((Vector2)tree.position + Vector2.up * 4f, new Color(0.91f, 0.77f, 0.41f), 30, 2.5f, 2f, -0.4f);
+                    break;
+                case BeatAction.EchoFades:
+                    AudioManager.PlaySfx(Sfx.SealOpen, 0.7f, 1.2f);
+                    for (float t = 0f; t < 3f; t += Time.deltaTime)
+                    {
+                        SetEchoAlpha(Mathf.Lerp(0.7f, 0f, t / 3f));
+                        // El eco sube mientras se disuelve (traslación) y suelta motas doradas.
+                        if (echo != null) echo.position += Vector3.up * (0.25f * Time.deltaTime);
+                        if (echo != null && UnityEngine.Random.value < 0.4f)
+                            SpriteFx.Burst((Vector2)echo.position + Vector2.up * 2f + UnityEngine.Random.insideUnitCircle,
+                                           new Color(0.95f, 0.85f, 0.6f), 2, 1f, 1.5f, -0.6f);
+                        yield return null;
+                    }
+                    break;
+            }
+        }
+
+        private IEnumerator ShowLine(string speaker, string text)
+        {
+            if (speakerText != null) speakerText.text = speaker;
+            if (bodyText == null) yield break;
+            bodyText.text = text;
+            bodyText.maxVisibleCharacters = 0;
+            bodyText.ForceMeshUpdate();
+            int total = bodyText.textInfo.characterCount;
+            yield return null;
+            float shown = 0f;
+            while (shown < total)
+            {
+                if (UIInput.ConfirmPressedThisFrame()) break;
+                shown += charactersPerSecond * Time.deltaTime;
+                bodyText.maxVisibleCharacters = Mathf.Min(total, Mathf.FloorToInt(shown));
+                yield return null;
+            }
+            bodyText.maxVisibleCharacters = int.MaxValue;
+            float until = Time.time + holdPerLine;
+            yield return null;
+            while (Time.time < until && !UIInput.ConfirmPressedThisFrame()) yield return null;
+        }
+
+        private void SetKeeperState(int state)
+        {
+            if (keeperAnimator == null || keeperAnimator.runtimeAnimatorController == null) return;
+            keeperAnimator.SetBool(GroundedHash, true);
+            keeperAnimator.SetInteger(StateHash, state);
+        }
+
+        private void SetEchoAlpha(float alpha)
+        {
+            if (echoRenderers == null) return;
+            foreach (SpriteRenderer r in echoRenderers)
+                if (r != null) r.color = new Color(r.color.r, r.color.g, r.color.b, alpha);
+        }
+
+        private static IEnumerator FadeGroup(CanvasGroup group, float from, float to, float seconds)
+        {
+            for (float t = 0f; t < seconds; t += Time.deltaTime)
+            {
+                group.alpha = Mathf.Lerp(from, to, t / seconds);
+                yield return null;
+            }
+            group.alpha = to;
+        }
+
+        public void Leave()
+        {
+            if (_leaving) return;
+            _leaving = true;
+            SceneFlow.Load(SceneNames.Credits, 2f, 1.2f);
+        }
+    }
+}

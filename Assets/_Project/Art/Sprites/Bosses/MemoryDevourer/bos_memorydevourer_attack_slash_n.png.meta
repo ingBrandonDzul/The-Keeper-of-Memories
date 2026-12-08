@@ -1,0 +1,548 @@
+fileFormatVersion: 2
+guid: 4ceac013874820a42a9cab544e19ef78
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3290143591462255229
+    second: bos_memorydevourer_attack_slash_n_0
+  - first:
+      213: -3244046521367874902
+    second: bos_memorydevourer_attack_slash_n_1
+  - first:
+      213: 88574286651088614
+    second: bos_memorydevourer_attack_slash_n_2
+  - first:
+      213: 4803498019427865972
+    second: bos_memorydevourer_attack_slash_n_3
+  - first:
+      213: -5137249168420836378
+    second: bos_memorydevourer_attack_slash_n_4
+  - first:
+      213: -855263185199954831
+    second: bos_memorydevourer_attack_slash_n_5
+  - first:
+      213: -7334653820676000584
+    second: bos_memorydevourer_attack_slash_n_6
+  - first:
+      213: -4450931451996641586
+    second: bos_memorydevourer_attack_slash_n_7
+  - first:
+      213: 3222292249302763360
+    second: bos_memorydevourer_attack_slash_n_8
+  - first:
+      213: 8016215851199439545
+    second: bos_memorydevourer_attack_slash_n_9
+  - first:
+      213: 824156163618233447
+    second: bos_memorydevourer_attack_slash_n_10
+  - first:
+      213: -8525530403784969560
+    second: bos_memorydevourer_attack_slash_n_11
+  - first:
+      213: 2491737648143999794
+    second: bos_memorydevourer_attack_slash_n_12
+  - first:
+      213: -3197367625286984845
+    second: bos_memorydevourer_attack_slash_n_13
+  - first:
+      213: 7741217915198661010
+    second: bos_memorydevourer_attack_slash_n_14
+  - first:
+      213: 4972791090354763432
+    second: bos_memorydevourer_attack_slash_n_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_0
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 0
+        width: 167
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ab22d1a20f8ad20800000000000000
+      internalID: 3290143591462255229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_1
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 0
+        width: 163
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa2b60360e4daf2d0800000000000000
+      internalID: -3244046521367874902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_2
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 0
+        width: 165
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ee521c28ddaa3100800000000000000
+      internalID: 88574286651088614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_3
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 127
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4755a47aff379a240800000000000000
+      internalID: 4803498019427865972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_4
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 0
+        width: 134
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ebea918913d4b8b0800000000000000
+      internalID: -5137249168420836378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_5
+      rect:
+        serializedVersion: 2
+        x: 1533
+        y: 131
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17400b81aae7124f0800000000000000
+      internalID: -855263185199954831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_6
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 0
+        width: 113
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b43524f533163a90800000000000000
+      internalID: -7334653820676000584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_7
+      rect:
+        serializedVersion: 2
+        x: 1885
+        y: 131
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec6602c2d6d1b32c0800000000000000
+      internalID: -4450931451996641586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_8
+      rect:
+        serializedVersion: 2
+        x: 1915
+        y: 0
+        width: 90
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0678f227ab1e7bc20800000000000000
+      internalID: 3222292249302763360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_9
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 79
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b2299d48d15f3f60800000000000000
+      internalID: 8016215851199439545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_10
+      rect:
+        serializedVersion: 2
+        x: 1534
+        y: 83
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76cd9eb0aadff6b00800000000000000
+      internalID: 824156163618233447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_11
+      rect:
+        serializedVersion: 2
+        x: 1886
+        y: 83
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a2ba98944b3fa980800000000000000
+      internalID: -8525530403784969560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_12
+      rect:
+        serializedVersion: 2
+        x: 1996
+        y: 70
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 233271f603e649220800000000000000
+      internalID: 2491737648143999794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_13
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 55
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b5f6ec51ba0a3d0800000000000000
+      internalID: -3197367625286984845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_14
+      rect:
+        serializedVersion: 2
+        x: 1513
+        y: 61
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2916e4cdda45e6b60800000000000000
+      internalID: 7741217915198661010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_n_15
+      rect:
+        serializedVersion: 2
+        x: 1865
+        y: 61
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a6b2d25627e20540800000000000000
+      internalID: 4972791090354763432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bos_memorydevourer_attack_slash_n_0: 3290143591462255229
+      bos_memorydevourer_attack_slash_n_1: -3244046521367874902
+      bos_memorydevourer_attack_slash_n_10: 824156163618233447
+      bos_memorydevourer_attack_slash_n_11: -8525530403784969560
+      bos_memorydevourer_attack_slash_n_12: 2491737648143999794
+      bos_memorydevourer_attack_slash_n_13: -3197367625286984845
+      bos_memorydevourer_attack_slash_n_14: 7741217915198661010
+      bos_memorydevourer_attack_slash_n_15: 4972791090354763432
+      bos_memorydevourer_attack_slash_n_2: 88574286651088614
+      bos_memorydevourer_attack_slash_n_3: 4803498019427865972
+      bos_memorydevourer_attack_slash_n_4: -5137249168420836378
+      bos_memorydevourer_attack_slash_n_5: -855263185199954831
+      bos_memorydevourer_attack_slash_n_6: -7334653820676000584
+      bos_memorydevourer_attack_slash_n_7: -4450931451996641586
+      bos_memorydevourer_attack_slash_n_8: 3222292249302763360
+      bos_memorydevourer_attack_slash_n_9: 8016215851199439545
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

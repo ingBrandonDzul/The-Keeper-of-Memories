@@ -1,0 +1,190 @@
+{
+  "asset": "env_castlelibrary_tileset",
+  "type": "atlas",
+  "ppu": 32,
+  "width": 256,
+  "height": 208,
+  "normals": true,
+  "sprites": [
+    {
+      "name": "env_castlelibrary_floor_top_a",
+      "kind": "tile",
+      "x": 192,
+      "y": 0,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_castlelibrary_floor_top_b",
+      "kind": "tile",
+      "x": 224,
+      "y": 0,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_castlelibrary_floor_fill_a",
+      "kind": "tile",
+      "x": 0,
+      "y": 160,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_castlelibrary_floor_fill_b",
+      "kind": "tile",
+      "x": 32,
+      "y": 160,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_castlelibrary_wall_a",
+      "kind": "tile",
+      "x": 64,
+      "y": 160,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_castlelibrary_wall_b",
+      "kind": "tile",
+      "x": 96,
+      "y": 160,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_castlelibrary_ledge_l",
+      "kind": "tile",
+      "x": 224,
+      "y": 160,
+      "w": 32,
+      "h": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_castlelibrary_ledge_m",
+      "kind": "tile",
+      "x": 0,
+      "y": 192,
+      "w": 32,
+      "h": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_castlelibrary_ledge_r",
+      "kind": "tile",
+      "x": 32,
+      "y": 192,
+      "w": 32,
+      "h": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_castlelibrary_column_capital",
+      "kind": "tile",
+      "x": 128,
+      "y": 160,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_castlelibrary_column_shaft",
+      "kind": "tile",
+      "x": 160,
+      "y": 160,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_castlelibrary_column_base",
+      "kind": "tile",
+      "x": 192,
+      "y": 160,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_castlelibrary_candelabra",
+      "kind": "prop",
+      "x": 160,
+      "y": 0,
+      "w": 32,
+      "h": 64,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "env_castlelibrary_window_broken",
+      "kind": "prop",
+      "x": 96,
+      "y": 0,
+      "w": 64,
+      "h": 128,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "env_castlelibrary_bookshelf",
+      "kind": "prop",
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 160,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    }
+  ]
+}

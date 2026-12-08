@@ -1,0 +1,320 @@
+fileFormatVersion: 2
+guid: 641a520cc821c9e43a3cb0c07d542fbe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4422210263722652782
+    second: bos_memorydevourer_attack_slash_0
+  - first:
+      213: 5131519860591973770
+    second: bos_memorydevourer_attack_slash_1
+  - first:
+      213: 5316452992504008617
+    second: bos_memorydevourer_attack_slash_2
+  - first:
+      213: -9102381473596460459
+    second: bos_memorydevourer_attack_slash_3
+  - first:
+      213: -7828793024493113988
+    second: bos_memorydevourer_attack_slash_4
+  - first:
+      213: 103416374682160802
+    second: bos_memorydevourer_attack_slash_5
+  - first:
+      213: 7420468064278992976
+    second: bos_memorydevourer_attack_slash_6
+  - first:
+      213: -8185536845292160636
+    second: bos_memorydevourer_attack_slash_7
+  - first:
+      213: -1000520164100399476
+    second: bos_memorydevourer_attack_slash_8
+  - first:
+      213: 8979370800902652856
+    second: bos_memorydevourer_attack_slash_9
+  - first:
+      213: -446416736483846333
+    second: bos_memorydevourer_attack_slash_10
+  - first:
+      213: -2260127191954793843
+    second: bos_memorydevourer_attack_slash_11
+  - first:
+      213: 705413573807803339
+    second: bos_memorydevourer_attack_slash_12
+  - first:
+      213: -5702023815793409530
+    second: bos_memorydevourer_attack_slash_13
+  - first:
+      213: -7157365254988040478
+    second: bos_memorydevourer_attack_slash_14
+  - first:
+      213: 7555881899335580
+    second: bos_memorydevourer_attack_slash_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 352
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6476431ec8de5d30800000000000000
+      internalID: 4422210263722652782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_1
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 0
+        width: 352
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8552701022d63740800000000000000
+      internalID: 5131519860591973770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_2
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 352
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9af834334d5d7c940800000000000000
+      internalID: 5316452992504008617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_3
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 0
+        width: 352
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 552bf28b648dda180800000000000000
+      internalID: -9102381473596460459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_4
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 0
+        width: 352
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d2803193a8a5390800000000000000
+      internalID: -7828793024493113988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bos_memorydevourer_attack_slash_5
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 0
+        width: 352
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae83e415a86f6100800000000000000
+      internalID: 103416374682160802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3439a05f0a923424f9e456c8af22fa7d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 4ceac013874820a42a9cab544e19ef78, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bos_memorydevourer_attack_slash_0: 4422210263722652782
+      bos_memorydevourer_attack_slash_1: 5131519860591973770
+      bos_memorydevourer_attack_slash_2: 5316452992504008617
+      bos_memorydevourer_attack_slash_3: -9102381473596460459
+      bos_memorydevourer_attack_slash_4: -7828793024493113988
+      bos_memorydevourer_attack_slash_5: 103416374682160802
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

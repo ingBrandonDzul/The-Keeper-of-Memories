@@ -1,0 +1,353 @@
+fileFormatVersion: 2
+guid: 8a5806cc7d4e024448722dacd3cadbb9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5333030142412288053
+    second: prp_memoryseal_dissolve_0
+  - first:
+      213: -5314746252164280881
+    second: prp_memoryseal_dissolve_1
+  - first:
+      213: -5215996241687836636
+    second: prp_memoryseal_dissolve_2
+  - first:
+      213: 3691757369865304651
+    second: prp_memoryseal_dissolve_3
+  - first:
+      213: 3129304578071217957
+    second: prp_memoryseal_dissolve_4
+  - first:
+      213: -6135844880538453909
+    second: prp_memoryseal_dissolve_5
+  - first:
+      213: 4195785380112229075
+    second: prp_memoryseal_dissolve_6
+  - first:
+      213: 4002363306078430567
+    second: prp_memoryseal_dissolve_7
+  - first:
+      213: 1838830527112000823
+    second: prp_memoryseal_dissolve_8
+  - first:
+      213: 7435332322323981641
+    second: prp_memoryseal_dissolve_9
+  - first:
+      213: 3390073062702514639
+    second: prp_memoryseal_dissolve_10
+  - first:
+      213: 368507562457192046
+    second: prp_memoryseal_dissolve_11
+  - first:
+      213: -9076260022322964903
+    second: prp_memoryseal_dissolve_12
+  - first:
+      213: 1666055595792231348
+    second: prp_memoryseal_dissolve_13
+  - first:
+      213: -9145939607532826305
+    second: prp_memoryseal_dissolve_14
+  - first:
+      213: -4536498586990387981
+    second: prp_memoryseal_dissolve_15
+  - first:
+      213: 6771741743742812243
+    second: prp_memoryseal_dissolve_16
+  - first:
+      213: 5441898179962642502
+    second: prp_memoryseal_dissolve_17
+  - first:
+      213: 22639300227646422
+    second: prp_memoryseal_dissolve_18
+  - first:
+      213: -6926435814674490838
+    second: prp_memoryseal_dissolve_19
+  - first:
+      213: -1420575128403977592
+    second: prp_memoryseal_dissolve_20
+  - first:
+      213: 6162309969563744799
+    second: prp_memoryseal_dissolve_21
+  - first:
+      213: 2766843110671527972
+    second: prp_memoryseal_dissolve_22
+  - first:
+      213: 2705726409563807037
+    second: prp_memoryseal_dissolve_23
+  - first:
+      213: 2084402077896783666
+    second: prp_memoryseal_dissolve_24
+  - first:
+      213: 6666729515982826346
+    second: prp_memoryseal_dissolve_25
+  - first:
+      213: -3158268317656153516
+    second: prp_memoryseal_dissolve_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: prp_memoryseal_dissolve_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5307feea8aab20a40800000000000000
+      internalID: 5333030142412288053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prp_memoryseal_dissolve_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcdc860417a3e36b0800000000000000
+      internalID: -5314746252164280881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prp_memoryseal_dissolve_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4288c60cd0f0d97b0800000000000000
+      internalID: -5215996241687836636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prp_memoryseal_dissolve_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4a70c3a4c1cb3330800000000000000
+      internalID: 3691757369865304651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prp_memoryseal_dissolve_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52740f91fe58d6b20800000000000000
+      internalID: 3129304578071217957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: prp_memoryseal_dissolve_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 224
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b683b9a179919daa0800000000000000
+      internalID: -6135844880538453909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2779fec2f6c1d3a44b55fd25a99142d1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 0db9b74bb1cc87d47a64b503d305311d, type: 3}
+      name: _NormalMap
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      prp_memoryseal_dissolve_0: 5333030142412288053
+      prp_memoryseal_dissolve_1: -5314746252164280881
+      prp_memoryseal_dissolve_2: -5215996241687836636
+      prp_memoryseal_dissolve_3: 3691757369865304651
+      prp_memoryseal_dissolve_4: 3129304578071217957
+      prp_memoryseal_dissolve_5: -6135844880538453909
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

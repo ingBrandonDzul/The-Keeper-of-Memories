@@ -1,0 +1,17 @@
+{
+  "asset": "enm_archivesentinel",
+  "animation": "idle",
+  "cell_w": 128,
+  "cell_h": 128,
+  "frames": 4,
+  "columns": 4,
+  "rows": 1,
+  "fps": 6,
+  "ppu": 32,
+  "pivot": [
+    0.5,
+    0.0625
+  ],
+  "normals": true,
+  "loop": true
+}

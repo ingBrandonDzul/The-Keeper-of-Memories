@@ -1,0 +1,24 @@
+{
+  "asset": "enm_spectrallibrarian",
+  "animation": "attack",
+  "cell_w": 128,
+  "cell_h": 128,
+  "frames": 5,
+  "columns": 5,
+  "rows": 1,
+  "fps": 10,
+  "ppu": 32,
+  "pivot": [
+    0.5,
+    0.0625
+  ],
+  "normals": true,
+  "loop": false,
+  "durations": [
+    0.14,
+    0.14,
+    0.08,
+    0.1,
+    0.14
+  ]
+}
