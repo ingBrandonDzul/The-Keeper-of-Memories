@@ -1,3 +1,4 @@
+using KeeperOfMemories.Audio;
 using KeeperOfMemories.Combat;
 using KeeperOfMemories.Core;
 using UnityEngine;
@@ -34,6 +35,11 @@ namespace KeeperOfMemories.Enemies
         [SerializeField, Min(0f)] private float attackCooldown = 1.0f;
         [SerializeField, Range(0f, 1f)] private float knockbackResistance = 0.75f;
 
+        [Header("Sonido")]
+        [Tooltip("Segundos entre pisadas al patrullar y al embestir.")]
+        [SerializeField, Min(0.05f)] private float walkStepSeconds = 0.55f;
+        [SerializeField, Min(0.05f)] private float chargeStepSeconds = 0.18f;
+
         private readonly RaycastHit2D[] _hits = new RaycastHit2D[4];
         private Rigidbody2D _body;
         private Collider2D _collider;
@@ -45,6 +51,7 @@ namespace KeeperOfMemories.Enemies
         private int _direction = 1;
         private float _homeX;
         private bool _leftGround;
+        private float _stepTimer;
 
         private void Awake()
         {
@@ -106,6 +113,7 @@ namespace KeeperOfMemories.Enemies
                         Turn();
                     else if (HitsWall() || !HasGroundAhead()) Turn();
                     _body.linearVelocity = new Vector2(_direction * walkSpeed, vy);
+                    Step(walkStepSeconds, 0.55f, 1f);
                     if (Time.time >= _nextAttack && SeesPlayer(out float dx))
                     {
                         _direction = dx >= 0f ? 1 : -1;
@@ -121,6 +129,7 @@ namespace KeeperOfMemories.Enemies
 
                 case State.Charge:
                     _body.linearVelocity = new Vector2(_direction * chargeSpeed, vy);
+                    Step(chargeStepSeconds, 0.8f, 1.12f);
                     if (HitsWall())
                     {
                         CameraShake.AddTrauma(0.25f);
@@ -134,6 +143,8 @@ namespace KeeperOfMemories.Enemies
                     else if (_leftGround && _stateTime > 0.15f)
                     {
                         CameraShake.AddTrauma(0.3f);
+                        AudioManager.PlaySfxAt(Sfx.HeavyStep, transform.position, 1f, 0.8f);
+                        AudioManager.PlaySfxAt(Sfx.Land, transform.position, 1f, 0.7f);
                         SpriteFx.Burst(transform.position, new Color(0.55f, 0.53f, 0.6f), 12, 3f, 0.5f, 6f);
                         Enter(State.Recover);
                     }
@@ -148,6 +159,15 @@ namespace KeeperOfMemories.Enemies
                     }
                     break;
             }
+        }
+
+        /// <summary>Pisada de armadura cada <paramref name="interval"/> segundos mientras camina o embiste.</summary>
+        private void Step(float interval, float volume, float pitch)
+        {
+            _stepTimer -= Time.fixedDeltaTime;
+            if (_stepTimer > 0f) return;
+            _stepTimer = interval;
+            AudioManager.PlaySfxAt(Sfx.HeavyStep, transform.position, volume, pitch);
         }
 
         private State ChooseAttack()

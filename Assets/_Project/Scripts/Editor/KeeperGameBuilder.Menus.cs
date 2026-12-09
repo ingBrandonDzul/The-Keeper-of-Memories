@@ -21,7 +21,6 @@ namespace KeeperOfMemories.EditorTools
         {
             "Materia: Graficación",
             "Alumno / Desarrollador: Brandon Isai Dzul Cupul",
-            "Voz del Guardián hecha por: Mtro. Leonel Pech May",
             "Docente de la materia: Genny Yesenia Cetina Marrufo",
             "Proyecto: The Keeper of Memories (2026)",
         };
@@ -383,7 +382,6 @@ namespace KeeperOfMemories.EditorTools
                 (CreditLines[1], 20f, Gold),
                 (CreditLines[2], 20f, Parchment),
                 (CreditLines[3], 20f, Parchment),
-                (CreditLines[4], 20f, Parchment),
                 ("", 10f, Parchment),
                 ("— Graficación aplicada —", 20f, Silver),
                 ("Transformaciones 2D con matrices homogéneas 3x3:", 10f, Parchment),

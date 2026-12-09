@@ -338,8 +338,8 @@ namespace KeeperOfMemories.EditorTools
                 Sfx(Audio.Sfx.UiClick, "sfx_ui_click", 0.6f, 0.03f),
                 Sfx(Audio.Sfx.UiHover, "sfx_ui_hover", 0.35f, 0.05f, 0.05f),
                 Sfx(Audio.Sfx.Typewriter, "sfx_typewriter", 0.35f, 0.15f, 0.03f),
-                Sfx(Audio.Sfx.Footstep1, "sfx_footstep_1", 0.28f, 0.08f, 0.05f),
-                Sfx(Audio.Sfx.Footstep2, "sfx_footstep_2", 0.28f, 0.08f, 0.05f),
+                Sfx(Audio.Sfx.Footstep1, "sfx_footstep_1", 0.42f, 0.08f, 0.05f),
+                Sfx(Audio.Sfx.Footstep2, "sfx_footstep_2", 0.42f, 0.08f, 0.05f),
                 Sfx(Audio.Sfx.SlashHeavy, "sfx_slash_heavy", 0.75f, 0.05f, 0.05f),
                 Sfx(Audio.Sfx.RisingSlash, "sfx_rising_slash", 0.7f, 0.05f, 0.05f),
                 Sfx(Audio.Sfx.Plunge, "sfx_plunge", 0.65f, 0.03f, 0.1f),
@@ -360,6 +360,14 @@ namespace KeeperOfMemories.EditorTools
                 Sfx(Audio.Sfx.TransformBurst, "sfx_transform", 1.0f, 0.0f, 0.5f),
                 Sfx(Audio.Sfx.TransformEnd, "sfx_transform_end", 0.7f, 0.0f, 0.5f),
                 Sfx(Audio.Sfx.VoxTransform, "vox_transform", 0.85f, 0.0f, 0.5f),
+                Sfx(Audio.Sfx.Footstep3, "sfx_footstep_3", 0.42f, 0.08f, 0.05f),
+                Sfx(Audio.Sfx.Footstep4, "sfx_footstep_4", 0.42f, 0.08f, 0.05f),
+                Sfx(Audio.Sfx.HeavyStep, "sfx_heavy_step", 0.8f, 0.06f, 0.08f),
+                Sfx(Audio.Sfx.SwordClang1, "sfx_sword_clang_1", 0.6f, 0.05f, 0.04f),
+                Sfx(Audio.Sfx.SwordClang2, "sfx_sword_clang_2", 0.6f, 0.05f, 0.04f),
+                Sfx(Audio.Sfx.SwordClang3, "sfx_sword_clang_3", 0.6f, 0.05f, 0.04f),
+                Sfx(Audio.Sfx.SwordSlash2, "sfx_sword_slash_2", 0.7f, 0.08f),
+                Sfx(Audio.Sfx.SwordSlash3, "sfx_sword_slash_3", 0.7f, 0.08f),
             };
             int missing = library.music.Count(m => m.clip == null) + library.sfx.Count(s => s.clip == null);
             if (missing > 0) Debug.LogWarning($"[KeeperGameBuilder] {missing} clips de audio sin encontrar: ejecuta Tools/generate_audio_assets.py.");

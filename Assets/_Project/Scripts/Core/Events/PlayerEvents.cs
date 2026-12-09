@@ -28,6 +28,8 @@ namespace KeeperOfMemories.Core
         /// <summary>Empieza la Ascensión del Guardián (transformación).</summary>
         TransformStart = 16,
         TransformEnd = 17,
+        /// <summary>La espada del Guardián acertó a un enemigo (choque metálico).</summary>
+        SwordHit = 18,
     }
 
     /// <summary>

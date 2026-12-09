@@ -1850,7 +1850,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Proyecto: The Keeper of Memories (2026)'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7c0d4615758185345aeea1ba424642fd, type: 2}
   m_sharedMaterial: {fileID: -7790122811065854229, guid: 7c0d4615758185345aeea1ba424642fd, type: 2}
@@ -6142,7 +6142,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Docente de la materia: Genny Yesenia Cetina Marrufo'
+  m_text: 'Proyecto: The Keeper of Memories (2026)'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7c0d4615758185345aeea1ba424642fd, type: 2}
   m_sharedMaterial: {fileID: -7790122811065854229, guid: 7c0d4615758185345aeea1ba424642fd, type: 2}
@@ -9200,7 +9200,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Voz del Guardi\xE1n hecha por: Mtro. Leonel Pech May"
+  m_text: 'Docente de la materia: Genny Yesenia Cetina Marrufo'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7c0d4615758185345aeea1ba424642fd, type: 2}
   m_sharedMaterial: {fileID: -7790122811065854229, guid: 7c0d4615758185345aeea1ba424642fd, type: 2}

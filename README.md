@@ -4,7 +4,6 @@ Metroidvania 2D gótico de acción y aventura. Proyecto final de **Graficación*
 
 - **Alumno / Desarrollador:** Brandon Isai Dzul Cupul
 - **Docente de la materia:** Genny Yesenia Cetina Marrufo
-- **Voz del Guardián hecha por:** Mtro. Leonel Pech May
 
 ## Cómo abrirlo y jugar
 

@@ -153,6 +153,7 @@ namespace KeeperOfMemories.Enemies
             _busy = true;
             EnemyUtility.Play(animator, "idle");
             float until = Time.time + 1.4f;
+            float nextStep = 0f;
             while (Time.time < until && Player != null && !_transforming && !_dead)
             {
                 float dx = Player.position.x - transform.position.x;
@@ -160,6 +161,13 @@ namespace KeeperOfMemories.Enemies
                 _facing = dx >= 0f ? 1 : -1;
                 EnemyUtility.Face(visualRoot, _facing);
                 _body.linearVelocity = new Vector2(_facing * walkSpeed * SpeedMultiplier * Mathf.Sqrt(ScaleFactor), _body.linearVelocity.y);
+                if (Time.time >= nextStep)
+                {
+                    // Pisadas del Devorador: más graves y lentas cuanto más grande es (fase 2).
+                    nextStep = Time.time + 0.5f * Mathf.Sqrt(ScaleFactor) / SpeedMultiplier;
+                    AudioManager.PlaySfxAt(Sfx.HeavyStep, transform.position, 1f, 0.75f / Mathf.Sqrt(ScaleFactor), 10f, 22f);
+                    CameraShake.AddTrauma(0.05f * ScaleFactor);
+                }
                 yield return new WaitForFixedUpdate();
             }
             _body.linearVelocity = new Vector2(0f, _body.linearVelocity.y);

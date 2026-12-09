@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using KeeperOfMemories.Combat;
+using KeeperOfMemories.Core;
 using UnityEngine;
 
 namespace KeeperOfMemories.Player
@@ -105,6 +106,8 @@ namespace KeeperOfMemories.Player
 
                 hits++;
                 CombatEvents.RaiseHitConfirmed(new HitEvent(gameObject, team, point, damage, step.hitStop));
+                // Un choque de espada por golpe, aunque el tajo alcance a varios enemigos.
+                if (hits == 1) PlayerEvents.RaiseAction(PlayerAction.SwordHit, point);
             }
 
             return hits;

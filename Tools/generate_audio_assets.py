@@ -23,7 +23,8 @@ Música:
 SFX:
   corte de espada, impacto, salto, dash, aterrizaje, purificación (acorde dorado), ítem, curación,
   rugido/transformación del jefe, daño recibido, muerte de enemigo, disparo de tinta, checkpoint,
-  apertura de sello, portal, clic y hover de UI, tecla de máquina de escribir, pasos, tajo pesado,
+  apertura de sello, portal, clic y hover de UI, tecla de máquina de escribir, pasos de bota (4),
+  pisada pesada de armadura, choques de espada (3), cortes alternos (2), tajo pesado,
   corte ascendente, picada, onda de choque, planeo, zarpazo del jefe, Pluma de Luz y Ascensión.
 Voz (síntesis de formantes, ver voice()):
   vox_attack_1..3, vox_attack_heavy, vox_jump, vox_dash, vox_hurt_1..2, vox_death,
@@ -858,13 +859,57 @@ def vox_boss_growl():
 # Efectos de movimiento.
 
 def sfx_footstep(variant):
-    """Paso sobre piedra: golpe grave del talón + roce agudo de la suela."""
-    buf = buffer(0.14)
-    base = (95.0, 82.0)[variant]
-    sweep_tone(buf, 0.0, 0.08, base * 1.6, base, TABLES["sine"], amp=0.8, attack=0.001, decay=0.03)
-    noise_burst(buf, 0.0, 0.05, amp=0.35, decay=0.01, lowpass=0.25)
-    noise_burst(buf, 0.025 + 0.01 * variant, 0.04, amp=0.08, decay=0.012, lowpass=0.5, highpass=0.5)
-    return finalize(buf, 0.6)
+    """Bota sobre piedra (4 variantes): golpe grave del talón, «tac» de la punta y arenilla que cruje."""
+    buf = buffer(0.24)
+    base = (92.0, 84.0, 100.0, 78.0)[variant]
+    toe = 0.042 + 0.009 * variant
+    sweep_tone(buf, 0.0, 0.09, base * 1.8, base, TABLES["sine"], amp=0.95, attack=0.001, decay=0.028)
+    noise_burst(buf, 0.0, 0.06, amp=0.6, decay=0.012, lowpass=0.35)
+    noise_burst(buf, toe, 0.05, amp=0.4, decay=0.008, lowpass=0.7, highpass=0.35)
+    sweep_tone(buf, toe, 0.05, base * 2.6, base * 1.6, TABLES["sine"], amp=0.35, attack=0.001, decay=0.014)
+    for k in range(3):
+        noise_burst(buf, toe + 0.012 + k * 0.014 + rng.random() * 0.01, 0.02, amp=0.07, decay=0.004,
+                    lowpass=0.9, highpass=0.6)
+    buf = reverb(buf, mix=0.12, room=0.7)
+    return finalize(buf, 0.78)
+
+
+def sfx_heavy_step():
+    """Pisada de armadura de piedra (Caballero Gárgola y el Devorador): retumbe grave + traqueteo metálico."""
+    buf = buffer(0.55)
+    sweep_tone(buf, 0.0, 0.32, 115.0, 36.0, TABLES["sine"], amp=1.0, attack=0.001, curve=0.4, decay=0.09)
+    noise_burst(buf, 0.0, 0.14, amp=0.7, decay=0.025, lowpass=0.22)
+    noise_burst(buf, 0.004, 0.06, amp=0.3, decay=0.01, lowpass=0.75, highpass=0.4)
+    for k, f in enumerate((640.0, 910.0, 1270.0)):
+        osc_note(buf, 0.02 + 0.025 * k, 0.04, f, TABLES["bell"], amp=0.07, attack=0.001, decay=0.05, release=0.06)
+    for i in range(len(buf)):
+        buf[i] = math.tanh(buf[i] * 1.5)
+    buf = reverb(buf, mix=0.2, room=0.78)
+    return finalize(buf, 0.9)
+
+
+def sfx_sword_clang(variant):
+    """Golpe de espada (3 variantes): chasquido del filo y parciales metálicos inarmónicos que vibran."""
+    buf = buffer(0.75)
+    f0 = (1180.0, 1330.0, 1040.0)[variant]
+    noise_burst(buf, 0.0, 0.03, amp=0.9, decay=0.004, lowpass=1.0, highpass=0.6)
+    noise_burst(buf, 0.0, 0.08, amp=0.35, decay=0.02, lowpass=0.5)
+    partials = ((0.61, 0.12, 0.14), (1.0, 0.32, 0.24), (2.32, 0.2, 0.16), (3.87, 0.14, 0.1), (5.41, 0.09, 0.07))
+    for ratio, amp, decay in partials:
+        osc_note(buf, 0.0, 0.5, f0 * ratio * (1.0 + 0.004 * variant), TABLES["sine"], amp=amp, attack=0.0008,
+                 decay=decay, release=0.12, vibrato=0.002, vib_rate=31.0 + 7.0 * variant)
+    sweep_tone(buf, 0.0, 0.12, 280.0, 90.0, TABLES["sine"], amp=0.55, attack=0.001, decay=0.04)
+    buf = reverb(buf, mix=0.22, room=0.8)
+    return finalize(buf, 0.86)
+
+
+def sfx_sword_slash_variant(variant):
+    """Más cortes de espada para alternar en el combo: cambia el barrido y el destello del filo."""
+    buf = buffer(0.36)
+    f_hi, f_lo, glint = ((6200.0, 800.0, 2700.0), (4800.0, 600.0, 2150.0))[variant]
+    svf_noise_sweep(buf, 0.0, 0.25, f_hi, f_lo, q=0.32, amp=0.9, attack=0.012, shape=1.5)
+    osc_note(buf, 0.025, 0.05, glint, TABLES["bell"], amp=0.08, attack=0.001, decay=0.06, release=0.05)
+    return finalize(buf, 0.85)
 
 
 def sfx_slash_heavy():
@@ -1232,6 +1277,11 @@ SFX = {
     "sfx_seal_open": sfx_seal_open, "sfx_portal": sfx_portal, "sfx_ui_click": sfx_ui_click,
     "sfx_ui_hover": sfx_ui_hover, "sfx_typewriter": sfx_typewriter,
     "sfx_footstep_1": lambda: sfx_footstep(0), "sfx_footstep_2": lambda: sfx_footstep(1),
+    "sfx_footstep_3": lambda: sfx_footstep(2), "sfx_footstep_4": lambda: sfx_footstep(3),
+    "sfx_heavy_step": sfx_heavy_step,
+    "sfx_sword_clang_1": lambda: sfx_sword_clang(0), "sfx_sword_clang_2": lambda: sfx_sword_clang(1),
+    "sfx_sword_clang_3": lambda: sfx_sword_clang(2),
+    "sfx_sword_slash_2": lambda: sfx_sword_slash_variant(0), "sfx_sword_slash_3": lambda: sfx_sword_slash_variant(1),
     "sfx_slash_heavy": sfx_slash_heavy, "sfx_rising_slash": sfx_rising_slash, "sfx_plunge": sfx_plunge,
     "sfx_shockwave": sfx_shockwave, "sfx_glide": sfx_glide, "sfx_boss_slash": sfx_boss_slash,
     "sfx_light_shot": sfx_light_shot, "sfx_transform": sfx_transform_burst, "sfx_transform_end": sfx_transform_end,

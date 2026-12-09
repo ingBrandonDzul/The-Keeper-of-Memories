@@ -159,7 +159,7 @@ Versión jugable de principio a fin, más corta que el castillo completo descrit
 
 | Escena | Contenido |
 |---|---|
-| `MainMenu` | Fondo gótico 640×360, título flotante, JUGAR / CRÉDITOS / SALIR. Panel de créditos: Materia Graficación; Alumno / Desarrollador Brandon Isai Dzul Cupul; Voz del Guardián hecha por el Mtro. Leonel Pech May; Docente de la materia Genny Yesenia Cetina Marrufo; Proyecto The Keeper of Memories (2026) |
+| `MainMenu` | Fondo gótico 640×360, título flotante, JUGAR / CRÉDITOS / SALIR. Panel de créditos: Materia Graficación; Alumno / Desarrollador Brandon Isai Dzul Cupul; Docente de la materia Genny Yesenia Cetina Marrufo; Proyecto The Keeper of Memories (2026) |
 | `IntroStory` | 4 ilustraciones con paneo y zoom, texto a máquina, música melancólica, botón Saltar |
 | `Castle_Demo` (Nivel 1) | Archivos. Libros I y II, Sello que pide *La promesa* (MEM_02), Archivista Ciego, 3 velas, plataforma móvil sobre el pozo, portal |
 | `Level2_ClockworkScriptorium` | Engranajes, 3 plataformas móviles, 3 Espectros, 2 Gárgolas que guardan los Libros III y IV, Eco de Ella, Sello de Resonancia, portal |
@@ -209,4 +209,6 @@ Transformaciones visibles: **traslación** (plataformas oscuras, libros flotante
 
 **0.5 (2026-12-08):** sonido de movimiento: pasos al correr, tajo pesado en el tercer golpe, corte ascendente, picada y onda de choque, planeo. Gritos del Guardián (ataque, salto, dash, daño, muerte) sintetizados por formantes, sin grabaciones. Nueva música del jefe: Re menor épico a 160 BPM con coro, guitarra saturada y galope; en la fase 2 cambia a una versión más rápida y un semitono más alta con doble bombo.
 
-**0.6 (2026-12-08):** Ascensión del Guardián (transformación con barra de Resonancia) y Pluma de Luz (arma a distancia), con sonidos y grito propios. Créditos: Voz del Guardián hecha por el Mtro. Leonel Pech May y Docente de la materia Genny Yesenia Cetina Marrufo.
+**0.6 (2026-12-08):** Ascensión del Guardián (transformación con barra de Resonancia) y Pluma de Luz (arma a distancia), con sonidos y grito propios. Créditos: Docente de la materia Genny Yesenia Cetina Marrufo.
+
+**0.7 (2026-12-09):** las frases del Guardián en el epílogo ahora usan la voz del canal Compilando Vida (perfil Voicebox «compilando-vida»); el narrador y el Eco de Ella conservan la voz femenina clonada («Keeper Narrador»). Más sonido: pasos de bota en cuatro variantes y más audibles, tres cortes de espada que se alternan en el combo, choque metálico cada vez que la espada acierta, y pisadas de armadura del Caballero Gárgola (al patrullar, embestir y caer) y del Devorador (más graves en la fase 2), que se apagan con la distancia. Créditos: se quitó la línea de la voz del Guardián.

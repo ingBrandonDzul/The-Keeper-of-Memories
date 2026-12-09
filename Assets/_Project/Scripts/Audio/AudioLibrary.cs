@@ -63,6 +63,16 @@ namespace KeeperOfMemories.Audio
         TransformBurst = 37,
         TransformEnd = 38,
         VoxTransform = 39,
+
+        // Pasos de bota, pisadas de armadura y golpes de espada
+        Footstep3 = 40,
+        Footstep4 = 41,
+        HeavyStep = 42,
+        SwordClang1 = 43,
+        SwordClang2 = 44,
+        SwordClang3 = 45,
+        SwordSlash2 = 46,
+        SwordSlash3 = 47,
     }
 
     /// <summary>

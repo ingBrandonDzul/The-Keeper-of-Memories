@@ -35,7 +35,9 @@ namespace KeeperOfMemories.Audio
         private float _duck = 1f;
         private AudioSource _voiceSource;
         private AudioSource _gruntSource;
-        private int _footstep;
+        private Sfx _lastFootstep = Sfx.Footstep4;
+        private Sfx _lastSlash = Sfx.SwordSlash3;
+        private Sfx _lastClang = Sfx.SwordClang3;
         private Sfx _lastAttackGrunt = Sfx.VoxAttack3;
         private Sfx _lastHurtGrunt = Sfx.VoxHurt2;
 
@@ -126,6 +128,23 @@ namespace KeeperOfMemories.Audio
             if (manager != null) manager.Play(id, volumeScale, pitch);
         }
 
+        /// <summary>
+        /// Efecto con distancia: suena completo cerca de la cámara y se apaga a lo lejos (pasos de los
+        /// enemigos, que no deben oírse al otro lado del nivel).
+        /// </summary>
+        public static void PlaySfxAt(Sfx id, Vector2 position, float volumeScale = 1f, float pitch = 1f,
+                                     float fullRange = 7f, float silentRange = 15f)
+        {
+            Camera cam = Camera.main;
+            if (cam != null)
+            {
+                float distance = Vector2.Distance(cam.transform.position, position);
+                volumeScale *= 1f - Mathf.InverseLerp(fullRange, silentRange, distance);
+            }
+            if (volumeScale <= 0.01f) return;
+            PlaySfx(id, volumeScale, pitch);
+        }
+
         public static void PlayMusic(MusicTrack track, float fadeSeconds = 1.5f)
         {
             AudioManager manager = Ensure();
@@ -214,11 +233,16 @@ namespace KeeperOfMemories.Audio
                     break;
                 case PlayerAction.Land: Play(Sfx.Land, 0.6f, 1f); break;
                 case PlayerAction.Footstep:
-                    _footstep = 1 - _footstep;
-                    Play(_footstep == 0 ? Sfx.Footstep1 : Sfx.Footstep2, 1f, 1f);
+                    _lastFootstep = NextVariant(_lastFootstep, Sfx.Footstep1, Sfx.Footstep2, Sfx.Footstep3, Sfx.Footstep4);
+                    Play(_lastFootstep, 1f, 1f);
+                    break;
+                case PlayerAction.SwordHit:
+                    _lastClang = NextVariant(_lastClang, Sfx.SwordClang1, Sfx.SwordClang2, Sfx.SwordClang3);
+                    Play(_lastClang, 1f, 1f);
                     break;
                 case PlayerAction.Attack:
-                    Play(Sfx.SwordSlash, 1f, 1f);
+                    _lastSlash = NextVariant(_lastSlash, Sfx.SwordSlash, Sfx.SwordSlash2, Sfx.SwordSlash3);
+                    Play(_lastSlash, 1f, 1f);
                     Grunt(NextAttackGrunt(), 0.7f, 1f, 1f);
                     break;
                 case PlayerAction.AttackFinisher:
@@ -263,6 +287,15 @@ namespace KeeperOfMemories.Audio
                     break;
                 case PlayerAction.TransformEnd: Play(Sfx.TransformEnd, 1f, 1f); break;
             }
+        }
+
+        /// <summary>Una variante al azar distinta de la anterior (pasos, cortes y choques no se repiten seguidos).</summary>
+        private static Sfx NextVariant(Sfx last, params Sfx[] options)
+        {
+            Sfx next;
+            do next = options[Random.Range(0, options.Length)];
+            while (next == last && options.Length > 1);
+            return next;
         }
 
         /// <summary>Uno de los tres gritos de ataque, nunca el mismo dos veces seguidas.</summary>
