@@ -12,6 +12,10 @@ namespace KeeperOfMemories.Player
         Attack = 5,
         Hurt = 6,
         Dead = 7,
+        /// <summary>Disparo con el arco (Flecha de Luz).</summary>
+        Shoot = 8,
+        /// <summary>Bebiendo una Poción de Éter.</summary>
+        Drink = 9,
     }
 
     /// <summary>

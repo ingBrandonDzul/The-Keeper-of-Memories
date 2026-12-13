@@ -37,9 +37,11 @@ namespace KeeperOfMemories.EditorTools
             ("Corte ascendente", "Arriba + J en el aire"),
             ("Picada (rebota)", "Abajo + J en el aire"),
             ("Backdash / Air Dash *", "Shift izquierdo / L"),
-            ("Pluma de Luz (a distancia)", "I / Clic derecho  ·  Arriba/Abajo apunta"),
+            ("Arco: Flecha de Luz", "I / Clic derecho  ·  Arriba/Abajo apunta"),
+            ("Beber poción", "R"),
             ("Ascensión (Resonancia llena)", "Q / O"),
-            ("Interactuar (velas, NPC)", "E"),
+            ("Interactuar · comprar en velas", "E"),
+            ("Inventario", "Tab"),
             ("Pausa", "Esc"),
         };
 
@@ -120,21 +122,25 @@ namespace KeeperOfMemories.EditorTools
             RectTransform controlsPanel = Stretch("Controls Panel", root);
             Img(controlsPanel, UiSprite("ui_white"), new Color(0.02f, 0.02f, 0.05f, 0.7f), raycast: true);
             CanvasGroup controlsGroup = Group(controlsPanel.gameObject, 0f);
-            RectTransform controlsCard = Rect("Card", controlsPanel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(480f, 344f));
+            RectTransform controlsCard = Rect("Card", controlsPanel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(480f, 350f));
             Img(controlsCard, UiSprite("ui_panel_frame"), Color.white, sliced: true);
             Label("Header", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -14f), new Vector2(440f, 22f), "CONTROLES", 20f, Gold);
             Img(Rect("Ornament", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -46f), new Vector2(320f, 24f)), UiSprite("ui_title_ornament"), Color.white);
             for (int i = 0; i < ControlRows.Length; i++)
             {
-                float y = -64f - i * 16f;
+                float y = -62f - i * 14f;
                 Label($"Action {i + 1}", controlsCard, new Vector2(0.5f, 1f), new Vector2(1f, 1f), new Vector2(-10f, y), new Vector2(210f, 14f),
                       ControlRows[i].action, 10f, Gold, TextAlignmentOptions.Right);
                 Label($"Keys {i + 1}", controlsCard, new Vector2(0.5f, 1f), new Vector2(0f, 1f), new Vector2(10f, y), new Vector2(210f, 14f),
                       ControlRows[i].keys, 10f, Parchment, TextAlignmentOptions.Left);
             }
-            Label("Gamepad", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -276f), new Vector2(460f, 14f),
-                  "Mando: A saltar · X atacar · B Pluma de Luz · RB dash · LB Ascensión · Y interactuar", 10f, Silver);
-            Label("Note", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -291f), new Vector2(460f, 14f),
+            TextMeshProUGUI pad = Label("Gamepad", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -278f), new Vector2(460f, 14f),
+                  "Mando: A salto · X ataque · B arco · LT poción · RB dash · LB Ascensión · Y interactuar · Select inventario", 10f, Silver);
+            pad.textWrappingMode = TextWrappingModes.NoWrap;
+            pad.enableAutoSizing = true; // la fuente pixel se reduce si la línea no cabe
+            pad.fontSizeMin = 6f;
+            pad.fontSizeMax = 10f;
+            Label("Note", controlsCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -293f), new Vector2(460f, 14f),
                   "* Se desbloquea al recuperar recuerdos de los Libros Malditos", 10f, new Color(Silver.r, Silver.g, Silver.b, 0.7f));
             Button controlsBack = GothicButton("Btn_Volver", controlsCard, new Vector2(0.5f, 0f), new Vector2(0f, 24f), new Vector2(120f, 30f), "VOLVER", 10f);
 
@@ -390,6 +396,7 @@ namespace KeeperOfMemories.EditorTools
                 ("Animación por sprites renderizados en Blender (toon)", 10f, Parchment),
                 ("Interfaz, fuente pixel gótica y audio generados por código", 10f, Parchment),
                 ("Ascensión del Guardián: escalado, órbitas y estelas", 10f, Parchment),
+                ("Personajes a 3x de detalle (96 px por unidad) · arco y pociones", 10f, Parchment),
                 ("", 10f, Parchment),
                 ("Gracias por jugar.", 20f, Gold),
                 ("«Recuérdame con luz, no con miedo.»", 10f, Silver),

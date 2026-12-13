@@ -24,6 +24,8 @@ namespace KeeperOfMemories.Gameplay
         public const int InkAmuletPoints = 200;
         public const int EtherFlaskPoints = 25;
         public const int CheckpointPoints = 50;
+        /// <summary>Puntos por cada Moneda de Memoria recogida.</summary>
+        public const int CoinPoints = 5;
         public const int DeathPenalty = 200;
 
         private const string RecordKey = "kom_highscore";

@@ -1,13 +1,14 @@
 {
   "asset": "enm_gargoyleknight",
   "animation": "windup",
-  "cell_w": 160,
-  "cell_h": 160,
+  "cell_w": 480,
+  "cell_h": 480,
   "frames": 2,
   "columns": 2,
   "rows": 1,
   "fps": 6,
-  "ppu": 32,
+  "ppu": 96,
+  "pixel_scale": 3,
   "pivot": [
     0.5,
     0.05

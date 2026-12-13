@@ -23,13 +23,19 @@ namespace KeeperOfMemories.Core
         Footstep = 12,
         Glide = 13,
         Death = 14,
-        /// <summary>Disparo de la Pluma de Luz (arma a distancia).</summary>
+        /// <summary>Suelta la cuerda: sale la Flecha de Luz (arma a distancia).</summary>
         Shoot = 15,
         /// <summary>Empieza la Ascensión del Guardián (transformación).</summary>
         TransformStart = 16,
         TransformEnd = 17,
         /// <summary>La espada del Guardián acertó a un enemigo (choque metálico).</summary>
         SwordHit = 18,
+        /// <summary>Tensa el arco (empieza la animación de disparo).</summary>
+        BowDraw = 19,
+        /// <summary>Saca una poción y empieza a beber.</summary>
+        DrinkStart = 20,
+        /// <summary>Traga la poción: en este instante cura.</summary>
+        Drink = 21,
     }
 
     /// <summary>

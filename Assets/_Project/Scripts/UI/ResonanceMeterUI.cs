@@ -15,6 +15,8 @@ namespace KeeperOfMemories.UI
     {
         private static readonly Color Gold = new Color(0.95f, 0.78f, 0.36f);
         private static readonly Color Dim = new Color(0.55f, 0.45f, 0.25f);
+        /// <summary>Altura de la fila en el canvas de 640×360: entre los objetos y los iconos de habilidad.</summary>
+        public const float RowY = -84f;
         private static ResonanceMeterUI _instance;
         private static Sprite _white;
 
@@ -72,14 +74,14 @@ namespace KeeperOfMemories.UI
         private void Build(Transform root)
         {
             // Gema: un cuadrado rotado 45° (rotación de la UI).
-            _gemRect = Rect("Gem", root, new Vector2(13f, -68f), new Vector2(9f, 9f));
+            _gemRect = Rect("Gem", root, new Vector2(13f, RowY), new Vector2(9f, 9f));
             _gemRect.pivot = new Vector2(0.5f, 0.5f);
             _gemRect.localRotation = Quaternion.Euler(0f, 0f, 45f);
             _gem = Img(_gemRect, Gold);
 
             // Borde dorado de 1 px: un rectángulo mayor detrás del fondo oscuro.
-            Img(Rect("Border", root, new Vector2(26f, -68f), new Vector2(128f, 11f)), new Color(Gold.r, Gold.g, Gold.b, 0.55f));
-            RectTransform frame = Rect("Frame", root, new Vector2(27f, -68f), new Vector2(126f, 9f));
+            Img(Rect("Border", root, new Vector2(26f, RowY), new Vector2(128f, 11f)), new Color(Gold.r, Gold.g, Gold.b, 0.55f));
+            RectTransform frame = Rect("Frame", root, new Vector2(27f, RowY), new Vector2(126f, 9f));
             Img(frame, new Color(0.08f, 0.06f, 0.1f, 0.92f));
 
             RectTransform fillRect = Rect("Fill", frame, new Vector2(1.5f, 0f), new Vector2(123f, 6f));
@@ -89,7 +91,7 @@ namespace KeeperOfMemories.UI
             _fill.fillMethod = Image.FillMethod.Horizontal;
             _fill.fillAmount = 0f;
 
-            RectTransform labelRect = Rect("Label", root, new Vector2(158f, -68f), new Vector2(150f, 12f));
+            RectTransform labelRect = Rect("Label", root, new Vector2(158f, RowY), new Vector2(150f, 12f));
             _label = labelRect.gameObject.AddComponent<TextMeshProUGUI>();
             _label.fontSize = 10f;
             _label.alignment = TextAlignmentOptions.Left;

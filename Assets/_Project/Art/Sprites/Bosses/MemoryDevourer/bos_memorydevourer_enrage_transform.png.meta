@@ -111,7 +111,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 96
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -179,9 +179,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 352
-        height: 224
+        y: 672
+        width: 1056
+        height: 672
       alignment: 9
       pivot: {x: 0.5, y: 0.035714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -200,10 +200,10 @@ TextureImporter:
       name: bos_memorydevourer_enrage_transform_1
       rect:
         serializedVersion: 2
-        x: 352
-        y: 0
-        width: 352
-        height: 224
+        x: 1056
+        y: 672
+        width: 1056
+        height: 672
       alignment: 9
       pivot: {x: 0.5, y: 0.035714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -222,10 +222,10 @@ TextureImporter:
       name: bos_memorydevourer_enrage_transform_2
       rect:
         serializedVersion: 2
-        x: 704
-        y: 0
-        width: 352
-        height: 224
+        x: 2112
+        y: 672
+        width: 1056
+        height: 672
       alignment: 9
       pivot: {x: 0.5, y: 0.035714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -244,10 +244,10 @@ TextureImporter:
       name: bos_memorydevourer_enrage_transform_3
       rect:
         serializedVersion: 2
-        x: 1056
+        x: 0
         y: 0
-        width: 352
-        height: 224
+        width: 1056
+        height: 672
       alignment: 9
       pivot: {x: 0.5, y: 0.035714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -266,10 +266,10 @@ TextureImporter:
       name: bos_memorydevourer_enrage_transform_4
       rect:
         serializedVersion: 2
-        x: 1408
+        x: 1056
         y: 0
-        width: 352
-        height: 224
+        width: 1056
+        height: 672
       alignment: 9
       pivot: {x: 0.5, y: 0.035714}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -288,10 +288,10 @@ TextureImporter:
       name: bos_memorydevourer_enrage_transform_5
       rect:
         serializedVersion: 2
-        x: 1760
+        x: 2112
         y: 0
-        width: 352
-        height: 224
+        width: 1056
+        height: 672
       alignment: 9
       pivot: {x: 0.5, y: 0.035714}
       border: {x: 0, y: 0, z: 0, w: 0}

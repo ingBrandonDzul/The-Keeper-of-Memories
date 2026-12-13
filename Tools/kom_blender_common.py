@@ -400,6 +400,49 @@ def prism_xz(name, outline_xz, y_min, y_max, mat=None, parent=None, smooth=False
     return _finish(name, bm, mat, parent, smooth=smooth)
 
 
+def lathe(name, profile, mat=None, parent=None, segments=14, center_xy=(0.0, 0.0), scale_xy=(1.0, 1.0),
+          offset_x=None, smooth=True):
+    """Volumen anatómico: anillos a lo largo de Z. profile = [(z, radio)]; offset_x = desplazamiento en X de
+    cada anillo (saca la pantorrilla hacia atrás, el pecho hacia delante). Con scale_xy el corte es elíptico.
+    Sustituye a los cilindros rectos: muslos, brazos y torsos que se afinan como un cuerpo real."""
+    bm = bmesh.new()
+    rings = []
+    for k, (z, r) in enumerate(profile):
+        dx = offset_x[k] if offset_x else 0.0
+        r = max(r, 0.002)
+        rings.append([bm.verts.new((center_xy[0] + dx + math.cos(i / segments * 2 * math.pi) * r * scale_xy[0],
+                                    center_xy[1] + math.sin(i / segments * 2 * math.pi) * r * scale_xy[1], z))
+                      for i in range(segments)])
+    for k in range(len(rings) - 1):
+        for i in range(segments):
+            j = (i + 1) % segments
+            bm.faces.new((rings[k][i], rings[k][j], rings[k + 1][j], rings[k + 1][i]))
+    bm.faces.new(rings[0])
+    bm.faces.new(list(reversed(rings[-1])))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _finish(name, bm, mat, parent, smooth=smooth)
+
+
+def soft_outline(points, iterations=2, sharp=()):
+    """Contorno cerrado redondeado (Chaikin): las telas, el pelo y los penachos dejan de verse como polígonos
+    de pocos lados. `sharp` = índices que conservan la punta (jirones de una capa, puntas del pelo)."""
+    pts = [(p[0], p[1], i in sharp) for i, p in enumerate(points)]
+    for _ in range(iterations):
+        out = []
+        n = len(pts)
+        for i in range(n):
+            x0, z0, s0 = pts[i]
+            x1, z1, s1 = pts[(i + 1) % n]
+            if s0:
+                out.append((x0, z0, True))
+            else:
+                out.append((0.75 * x0 + 0.25 * x1, 0.75 * z0 + 0.25 * z1, False))
+            if not s1:
+                out.append((0.25 * x0 + 0.75 * x1, 0.25 * z0 + 0.75 * z1, False))
+        pts = out
+    return [(x, z) for x, z, _ in pts]
+
+
 def empty(name, parent=None, location=(0, 0, 0), collection=None):
     obj = bpy.data.objects.new(name, None)
     obj.empty_display_size = 0.1

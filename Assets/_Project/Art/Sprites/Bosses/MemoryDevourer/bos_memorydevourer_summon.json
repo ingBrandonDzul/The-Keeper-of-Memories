@@ -1,13 +1,14 @@
 {
   "asset": "bos_memorydevourer",
   "animation": "summon",
-  "cell_w": 352,
-  "cell_h": 224,
+  "cell_w": 1056,
+  "cell_h": 672,
   "frames": 6,
-  "columns": 6,
-  "rows": 1,
+  "columns": 3,
+  "rows": 2,
   "fps": 8,
-  "ppu": 32,
+  "ppu": 96,
+  "pixel_scale": 3,
   "pivot": [
     0.5,
     0.035714

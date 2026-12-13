@@ -22,6 +22,8 @@ Estas cifras no se cambian sin registrar una decisión en el GDD: todo el códig
 
 **Regla de oro:** 1 unidad de Blender = 1 unidad de Unity = 32 px. Modela a esa escala: el protagonista mide 2,4 m en Blender, una proporción heroica estilizada que encaja con su colisionador.
 
+**Detalle 3× (2026-12-12):** personajes, enemigos, objetos y FX se renderizan a `--scale 3` (por defecto): la cámara y el encuadre siguen en unidades lógicas de 32 px, pero la imagen sale al triple (celda de 192×128 → 576×384, 96 px por unidad) con contorno de 1–3 px según la escala. El `.json` guarda el tamaño real de la celda, `"ppu": 96` y `"pixel_scale": 3`, y Unity importa cada hoja con su PPU, así que en el mundo miden lo mismo. Los tiles y fondos siguen a 32 PPU. `--scale 1` reproduce el look anterior.
+
 ## 2. Cámara de render en Blender
 
 | Ajuste | Valor |
@@ -178,13 +180,13 @@ Otros scripts lo usan como módulo con `render_sheet()` (una hoja) y `render_pas
 Modelan, sombrean y animan los assets desde cero, guardan el `.blend` en `ArtSource/Blender/` para retocarlo y renderizan con `render_sheet()`:
 
 ```bash
-blender --background --factory-startup --python Tools/generate_characters_blender.py -- [--only keeper,sentinel,tome,seal,specter,gargoyle,archivist,echo,items,props,boss] [--anims idle,run]
+blender --background --factory-startup --python Tools/generate_characters_blender.py -- [--only keeper,sentinel,tome,seal,specter,gargoyle,archivist,echo,items,props,boss,loot] [--anims idle,run,portrait] [--scale 3]
 blender --background --factory-startup --python Tools/generate_tileset_blender.py
 ```
 
 | Script | Assets | Celda | Salida |
 |---|---|---|---|
-| `generate_characters_blender.py` | `chr_keeper`: idle 4, run 6, jump 3, fall 2, backdash 3, attack1/2/3 4 c/u, hurt 2 | 192×128 | `Sprites/Characters/Keeper/` |
+| `generate_characters_blender.py` | `chr_keeper`: idle 4, run 6, jump 3, fall 2, backdash 3, attack1/2/3 4 c/u, hurt 2, shoot 4, shoot_air 4 (arco, suelta en el 3.º), drink 6 (frasco, cura en el 3.º) · `chr_keeper_portrait` 28×28 para el HUD | 192×128 | `Sprites/Characters/Keeper/` |
 | | `enm_archivesentinel`: idle 4, walk 6, attack 6 | 128×128 | `Sprites/Enemies/SunkenArchives/` |
 | | `prp_cursedtome`: idle_float 6, purified 6 | 96×96 | `Sprites/Props/CursedTome/` |
 | | `chr_keeper_airdash` 3 (`--only keeper --anims airdash`) | 192×128 | `Sprites/Characters/Keeper/` |
@@ -196,6 +198,7 @@ blender --background --factory-startup --python Tools/generate_tileset_blender.p
 | | `prp_checkpoint`: unlit 1, lit 4 | 64×96 | `Sprites/Props/Checkpoint/` |
 | | `env_clockwork_gear_large` / `_small` (1 frame; la rotación es por código) | 256² · 128² | `Sprites/Environment/ClockworkScriptorium/` |
 | | `fx_inkbolt`, `fx_orbitbook`: idle 4 c/u | 48×48 | `Sprites/FX/` |
+| | `itm_coin` idle 6 (giro) · `fx_lightarrow` 2 (`--only loot`) | 32×32 · 48×16 | `Sprites/Props/Items/` · `Sprites/FX/` |
 | | `bos_memorydevourer`: idle 6, attack_slash 6, summon 6, enrage_transform 6 | 352×224 | `Sprites/Bosses/MemoryDevourer/` |
 | `generate_tileset_blender.py` | atlas de 15 sprites (suelo, cornisas, columna, candelabro, vitral, estantería) + `bg_far` 640×384 | 32 px/tile | `Sprites/Environment/CastleLibrary/` |
 
@@ -222,7 +225,7 @@ En Unity, **Tools › Keeper of Memories › Apply PixelArt Visuals** importa to
 |---|---|---|
 | Texture Type | Sprite (2D and UI) | Default (se asigna como textura secundaria) |
 | Sprite Mode | Multiple, cortado con *Grid By Cell Size* | — |
-| Pixels Per Unit | **32** | — |
+| Pixels Per Unit | **32** (tiles y fondos) · el `"ppu"` del `.json` (96 en hojas a 3×) | — |
 | Mesh Type | Full Rect | — |
 | Pivot | Custom (0,5, 8 / alto de la celda) | — |
 | sRGB | ON | **OFF** |
@@ -233,7 +236,7 @@ En Unity, **Tools › Keeper of Memories › Apply PixelArt Visuals** importa to
 
 **Escena:**
 
-- Componente **Pixel Perfect Camera** con *Assets PPU* 32, *Reference Resolution* 640×360 y *Grid Snapping* = Upscale Render Texture.
+- Componente **Pixel Perfect Camera** con *Assets PPU* 32, *Reference Resolution* 640×360 y *Grid Snapping* = None (con Upscale Render Texture el detalle 3× se reduciría a 640×360).
 - **Sorting Layers**, de atrás adelante: `Background`, `Midground`, `Gameplay`, `FX`, `Foreground`, `UI`.
 - **Material:** `Sprite-Lit-Default`. Sombras con `ShadowCaster2D` en pilares y estanterías.
 

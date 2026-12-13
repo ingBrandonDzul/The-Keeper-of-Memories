@@ -310,6 +310,12 @@ def buttons():
     save(panel, UI, "ui_panel_frame")
     hud = frame_9slice((48, 16), (12, 10, 18), P["silver"], (70, 64, 96))
     save(hud, UI, "ui_hud_frame")
+    # Marco del retrato del Guardián (HUD de vida): oro con gemas, 9-slice de 10 px.
+    portrait = frame_9slice((40, 40), (20, 16, 32), P["gold"], P["gold_dark"], gem=P["teal"], corner=P["gold"])
+    save(portrait, UI, "ui_portrait_frame")
+    # Casilla del inventario (normal y seleccionada), 9-slice de 8 px.
+    save(frame_9slice((32, 32), (18, 15, 28), (120, 110, 150), (60, 54, 82)), UI, "ui_slot")
+    save(frame_9slice((32, 32), (40, 31, 58), P["gold"], P["gold_dark"], corner=P["gold"]), UI, "ui_slot_selected")
     white = Image.new("RGBA", (4, 4), (255, 255, 255, 255))
     save(white, UI, "ui_white")
 
@@ -411,6 +417,15 @@ def icons():
                                       d.line((10, 13, 15, 13), fill=(90, 70, 50))), P["parch"])
     icon("icon_level", lambda d, c: (d.rectangle((9, 8, 15, 19), fill=c), d.polygon([(8, 8), (16, 8), (12, 3)], fill=c),
                                      d.rectangle((11, 11, 13, 14), fill=P["candle"])), P["stone3"])
+    # Armas del inventario: espada espectral y arco con su Flecha de Luz.
+    icon("icon_sword", lambda d, c: (d.line((6, 18, 17, 7), fill=c, width=2), d.line((7, 18, 18, 7), fill=(230, 236, 245)),
+                                     d.line((5, 13, 11, 19), fill=P["gold"], width=2),
+                                     d.line((4, 20, 6, 18), fill=(90, 70, 50), width=2)), (201, 216, 234))
+    icon("icon_bow", lambda d, c: (d.arc((3, 3, 21, 21), 225, 45, fill=(150, 104, 66), width=2),
+                                   d.line((6, 6, 18, 18), fill=(237, 230, 210)),
+                                   d.line((6, 18, 17, 7), fill=c), d.polygon([(19, 5), (14, 6), (18, 10)], fill=c),
+                                   d.line((6, 18, 8, 15), fill=(242, 235, 216)), d.line((6, 18, 9, 17), fill=(242, 235, 216))),
+         P["gold"])
     heart = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     d = ImageDraw.Draw(heart)
     d.polygon([(8, 14), (1, 7), (1, 4), (4, 1), (8, 4), (12, 1), (15, 4), (15, 7)], fill=P["danger"],

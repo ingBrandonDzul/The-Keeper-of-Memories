@@ -12,8 +12,8 @@ namespace KeeperOfMemories.Player
     ///
     /// Sin asset asignado crea acciones propias con bindings por defecto (teclado + gamepad), así que
     /// funciona sin configurar nada. Con un .inputactions, usa el mapa "Player" con las acciones
-    /// Move, Jump, Attack, Dash (o Sprint) e Interact. Disparo (I / clic derecho) y Transformación (Q / O)
-    /// siempre usan acciones propias.
+    /// Move, Jump, Attack, Dash (o Sprint) e Interact. Disparo (I / clic derecho), Transformación (Q / O)
+    /// y Usar poción (R / LT) siempre usan acciones propias.
     /// </summary>
     [DisallowMultipleComponent]
     public class PlayerInputReader : MonoBehaviour
@@ -33,6 +33,7 @@ namespace KeeperOfMemories.Player
         private bool _interactPressed;
         private bool _shootPressed;
         private bool _transformPressed;
+        private bool _potionPressed;
 
         /// <summary>-1, 0 o 1.</summary>
         public float MoveX { get; private set; }
@@ -48,6 +49,7 @@ namespace KeeperOfMemories.Player
         private InputAction _interact;
         private InputAction _shoot;
         private InputAction _transform;
+        private InputAction _potion;
         private bool _ownsActions;
 
         private void Awake()
@@ -68,7 +70,7 @@ namespace KeeperOfMemories.Player
             CreateExtraActions();
         }
 
-        /// <summary>Disparo y transformación: siempre propias (también con un .inputactions asignado).</summary>
+        /// <summary>Disparo, transformación y poción: siempre propias (también con un .inputactions asignado).</summary>
         private void CreateExtraActions()
         {
             _shoot = new InputAction("Shoot", InputActionType.Button);
@@ -80,7 +82,10 @@ namespace KeeperOfMemories.Player
             _transform.AddBinding("<Keyboard>/q");
             _transform.AddBinding("<Keyboard>/o");
             _transform.AddBinding("<Gamepad>/leftShoulder");
-            _transform.AddBinding("<Gamepad>/leftTrigger");
+
+            _potion = new InputAction("Potion", InputActionType.Button);
+            _potion.AddBinding("<Keyboard>/r");
+            _potion.AddBinding("<Gamepad>/leftTrigger");
         }
 
         private void CreateDefaultActions()
@@ -127,6 +132,7 @@ namespace KeeperOfMemories.Player
             _interact.Enable();
             _shoot.Enable();
             _transform.Enable();
+            _potion.Enable();
         }
 
         private void OnDisable()
@@ -142,6 +148,7 @@ namespace KeeperOfMemories.Player
             }
             _shoot.Disable();
             _transform.Disable();
+            _potion.Disable();
             ClearLatches();
         }
 
@@ -149,6 +156,7 @@ namespace KeeperOfMemories.Player
         {
             _shoot?.Dispose();
             _transform?.Dispose();
+            _potion?.Dispose();
             if (!_ownsActions) return;
             _move.Dispose();
             _jump.Dispose();
@@ -177,6 +185,7 @@ namespace KeeperOfMemories.Player
             if (_interact.WasPressedThisFrame()) _interactPressed = true;
             if (_shoot.WasPressedThisFrame()) _shootPressed = true;
             if (_transform.WasPressedThisFrame()) _transformPressed = true;
+            if (_potion.WasPressedThisFrame()) _potionPressed = true;
         }
 #elif ENABLE_LEGACY_INPUT_MANAGER
         private void OnDisable() => ClearLatches();
@@ -200,6 +209,7 @@ namespace KeeperOfMemories.Player
             if (Input.GetKeyDown(KeyCode.E)) _interactPressed = true;
             if (Input.GetKeyDown(KeyCode.I) || Input.GetMouseButtonDown(1)) _shootPressed = true;
             if (Input.GetKeyDown(KeyCode.Q) || Input.GetKeyDown(KeyCode.O)) _transformPressed = true;
+            if (Input.GetKeyDown(KeyCode.R)) _potionPressed = true;
         }
 #endif
 
@@ -212,11 +222,12 @@ namespace KeeperOfMemories.Player
         public bool ConsumeInteractPressed() => Consume(ref _interactPressed);
         public bool ConsumeShootPressed() => Consume(ref _shootPressed);
         public bool ConsumeTransformPressed() => Consume(ref _transformPressed);
+        public bool ConsumePotionPressed() => Consume(ref _potionPressed);
 
         public void ClearLatches()
         {
             _jumpPressed = _jumpReleased = _attackPressed = _dashPressed = _interactPressed = false;
-            _shootPressed = _transformPressed = false;
+            _shootPressed = _transformPressed = _potionPressed = false;
             MoveX = MoveY = 0f;
             JumpHeld = false;
         }

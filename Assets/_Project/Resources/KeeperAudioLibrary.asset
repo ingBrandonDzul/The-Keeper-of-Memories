@@ -272,3 +272,23 @@ MonoBehaviour:
     volume: 0.7
     pitchVariance: 0.08
     minInterval: 0.03
+  - sfx: 48
+    clip: {fileID: 8300000, guid: 6b5c7e024c3d675438890742f81c0a9d, type: 3}
+    volume: 0.5
+    pitchVariance: 0.06
+    minInterval: 0.05
+  - sfx: 49
+    clip: {fileID: 8300000, guid: 05c48afd4c432054381d2979f42c8e50, type: 3}
+    volume: 0.75
+    pitchVariance: 0.06
+    minInterval: 0.05
+  - sfx: 50
+    clip: {fileID: 8300000, guid: 9eb676a4c5e14144d9e19fd81de92691, type: 3}
+    volume: 0.55
+    pitchVariance: 0.08
+    minInterval: 0.04
+  - sfx: 51
+    clip: {fileID: 8300000, guid: 9c71662dccdcfb34aac7cc54651a3e1b, type: 3}
+    volume: 0.8
+    pitchVariance: 0.03
+    minInterval: 0.3

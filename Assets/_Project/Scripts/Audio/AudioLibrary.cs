@@ -58,7 +58,7 @@ namespace KeeperOfMemories.Audio
         VoxDeath = 34,
         VoxBossGrowl = 35,
 
-        // Pluma de Luz y Ascensión del Guardián
+        // Flecha de Luz (antes Pluma de Luz) y Ascensión del Guardián
         LightShot = 36,
         TransformBurst = 37,
         TransformEnd = 38,
@@ -73,6 +73,12 @@ namespace KeeperOfMemories.Audio
         SwordClang3 = 45,
         SwordSlash2 = 46,
         SwordSlash3 = 47,
+
+        // Arco, dinero y pociones
+        BowDraw = 48,
+        BowShot = 49,
+        Coin = 50,
+        PotionDrink = 51,
     }
 
     /// <summary>

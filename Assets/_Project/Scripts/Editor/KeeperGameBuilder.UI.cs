@@ -91,6 +91,14 @@ namespace KeeperOfMemories.EditorTools
             return Text(Rect(name, parent, anchor, pivot, position, size), text, fontSize, color, alignment);
         }
 
+        private static void FitText(TextMeshProUGUI tmp, float min, float max)
+        {
+            tmp.enableAutoSizing = true;
+            tmp.fontSizeMin = min;
+            tmp.fontSizeMax = max;
+            tmp.overflowMode = TextOverflowModes.Truncate;
+        }
+
         /// <summary>Texto con sombra de 1 px (dos capas): legible sobre fondos claros sin shaders de contorno.</summary>
         private static TextMeshProUGUI ShadowLabel(string name, Transform parent, Vector2 anchor, Vector2 pivot, Vector2 position, Vector2 size,
                                                    string text, float fontSize, Color color, int shadowOffset = 2)
@@ -141,6 +149,8 @@ namespace KeeperOfMemories.EditorTools
             }
         }
 
+        private static readonly Color Teal = PixelArtVisuals.Hex("#8FE3D0");
+
         #region HUD
 
         /// <summary>
@@ -156,51 +166,80 @@ namespace KeeperOfMemories.EditorTools
             Sprite white = UiSprite("ui_white");
             Sprite frame = UiSprite("ui_hud_frame");
 
-            // --- Vida ---
-            Img(Rect("Heart", root, topLeft, topLeft, new Vector2(8f, -8f), new Vector2(16f, 16f)), UiSprite("icon_heart"), Color.white);
-            RectTransform barFrame = Rect("HP Frame", root, topLeft, topLeft, new Vector2(28f, -9f), new Vector2(124f, 14f));
+            // --- Viñeta de poca vida (detrás de todo el HUD; PlayerHealthBarUI la hace latir en rojo) ---
+            Image vignette = Img(Stretch("Low Health Vignette", root), UiSprite("ui_vignette"), new Color(0.75f, 0.06f, 0.12f, 0f));
+            vignette.type = Image.Type.Simple;
+
+            // --- Vida personalizada: retrato del Guardián en marco dorado, nombre, barra con marcas y PV ---
+            RectTransform portraitRoot = Rect("Portrait", root, topLeft, new Vector2(0.5f, 0.5f), new Vector2(28f, -28f), new Vector2(44f, 44f));
+            Img(Stretch("Backdrop", portraitRoot, 4f), white, new Color(0.09f, 0.07f, 0.14f));
+            Image portrait = Img(Stretch("Face", portraitRoot, 4f), SheetFrame("chr_keeper", "portrait"), Color.white);
+            portrait.preserveAspect = true;
+            // El marco tiene el centro opaco: solo se dibuja el borde para no tapar la cara.
+            Img(Stretch("Frame", portraitRoot), UiSprite("ui_portrait_frame"), Color.white, sliced: true).fillCenter = false;
+            Label("Keeper Name", root, topLeft, topLeft, new Vector2(56f, -6f), new Vector2(120f, 12f), "GUARDIÁN", 10f, Gold,
+                  TextAlignmentOptions.Left);
+            RectTransform barFrame = Rect("HP Frame", root, topLeft, topLeft, new Vector2(54f, -19f), new Vector2(140f, 14f));
             Img(barFrame, frame, Color.white, sliced: true);
             RectTransform trailRect = Stretch("HP Trailing", barFrame, 4f);
             Image trailing = Img(trailRect, white, new Color(0.55f, 0.12f, 0.18f));
             trailing.type = Image.Type.Filled;
             trailing.fillMethod = Image.FillMethod.Horizontal;
             RectTransform fillRect = Stretch("HP Fill", barFrame, 4f);
-            Image fill = Img(fillRect, white, new Color(0.86f, 0.3f, 0.3f));
+            Image fill = Img(fillRect, white, new Color(0.38f, 0.83f, 0.63f));
             fill.type = Image.Type.Filled;
             fill.fillMethod = Image.FillMethod.Horizontal;
-            TextMeshProUGUI hpText = Label("HP Value", root, topLeft, topLeft, new Vector2(158f, -10f), new Vector2(70f, 12f), "100/100", 10f, Silver,
+            RectTransform ticks = Stretch("HP Ticks", barFrame, 4f);
+            Img(Rect("HP Shine", fillRect, new Vector2(0f, 1f), new Vector2(0f, 1f), Vector2.zero, new Vector2(132f, 1f)), white,
+                new Color(1f, 1f, 1f, 0.25f));
+            TextMeshProUGUI hpText = Label("HP Value", root, topLeft, topLeft, new Vector2(198f, -20f), new Vector2(90f, 12f), "PV 100/100", 10f, Silver,
                                            TextAlignmentOptions.Left);
+            hpText.richText = true;
             var healthBar = barFrame.gameObject.AddComponent<PlayerHealthBarUI>();
             Set(healthBar, "fill", fill);
             Set(healthBar, "trailingFill", trailing);
             Set(healthBar, "valueText", hpText);
+            Set(healthBar, "portrait", portrait);
+            Set(healthBar, "portraitRoot", portraitRoot);
+            Set(healthBar, "segmentParent", ticks);
+            Set(healthBar, "lowHealthVignette", vignette);
 
-            // --- Recuerdos y objetos ---
-            Img(Rect("Memory Icon", root, topLeft, topLeft, new Vector2(4f, -26f), new Vector2(24f, 24f)), UiSprite("icon_memory"), Color.white);
-            TextMeshProUGUI memoryText = Label("Memory Counter", root, topLeft, topLeft, new Vector2(30f, -32f), new Vector2(140f, 12f),
-                                               "Recuerdos 0/4", 10f, Gold, TextAlignmentOptions.Left);
-            var counter = memoryText.gameObject.AddComponent<MemoryCounterUI>();
-            Set(counter, "label", memoryText);
-            // Inventario: icono de cada objeto + cantidad (el detalle está en la pausa).
-            RectTransform items = Rect("Item Counter", root, topLeft, topLeft, new Vector2(30f, -42f), new Vector2(150f, 18f));
+            // --- Bolsa (pociones con su tecla) y Monedas, bajo la barra ---
+            RectTransform items = Rect("Item Counter", root, topLeft, topLeft, new Vector2(0f, 0f), new Vector2(1f, 1f));
             var itemCounter = items.gameObject.AddComponent<ItemCounterUI>();
+            Image potionIcon = Img(Rect("Icon_potion", root, topLeft, new Vector2(0.5f, 0.5f), new Vector2(64f, -43f), new Vector2(22f, 22f)),
+                                   SheetFrame("itm_etherflask", "idle"), Color.white);
+            TextMeshProUGUI potionCount = Label("Count_potion", root, topLeft, new Vector2(0f, 0.5f), new Vector2(74f, -43f), new Vector2(40f, 12f),
+                                                "x1", 10f, Teal, TextAlignmentOptions.Left);
+            potionCount.richText = true;
+            Label("Key_potion", root, topLeft, new Vector2(0f, 0.5f), new Vector2(104f, -43f), new Vector2(24f, 12f), "[R]", 10f,
+                  new Color(Silver.r, Silver.g, Silver.b, 0.6f), TextAlignmentOptions.Left);
+            Img(Rect("Icon_coin", root, topLeft, new Vector2(0.5f, 0.5f), new Vector2(136f, -43f), new Vector2(18f, 18f)),
+                SheetFrame("itm_coin", "idle"), Color.white);
+            TextMeshProUGUI coinCount = Label("Count_coin", root, topLeft, new Vector2(0f, 0.5f), new Vector2(146f, -43f), new Vector2(50f, 12f),
+                                              "0", 10f, Gold, TextAlignmentOptions.Left);
+            Set(itemCounter, "potionCount", potionCount);
+            Set(itemCounter, "potionIcon", potionIcon);
+            Set(itemCounter, "coinCount", coinCount);
+
+            // Objetos permanentes: icono + cantidad (el detalle está en el inventario, Tab).
             (string asset, string field)[] itemIcons =
             {
                 ("itm_lostpage", "pageCount"), ("itm_clockshard", "shardCount"), ("itm_inkamulet", "amuletCount"),
             };
             for (int i = 0; i < itemIcons.Length; i++)
             {
-                float x = i * 46f;
-                // Las celdas de los ítems son de 64 px con el objeto en el centro: se recorta con un marco mayor.
-                Img(Rect($"Icon_{itemIcons[i].asset}", items, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(x - 7f, 0f),
-                         new Vector2(32f, 32f)), SheetFrame(itemIcons[i].asset, "idle"), Color.white);
-                TextMeshProUGUI count = Label($"Count_{itemIcons[i].asset}", items, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
-                                              new Vector2(x + 19f, 0f), new Vector2(26f, 12f), "x0", 10f, Parchment, TextAlignmentOptions.Left);
+                float x = 14f + i * 46f;
+                // Las celdas de los ítems tienen el objeto en el centro: se recorta con un marco mayor.
+                Img(Rect($"Icon_{itemIcons[i].asset}", root, topLeft, new Vector2(0.5f, 0.5f), new Vector2(x, -63f),
+                         new Vector2(30f, 30f)), SheetFrame(itemIcons[i].asset, "idle"), Color.white);
+                TextMeshProUGUI count = Label($"Count_{itemIcons[i].asset}", root, topLeft, new Vector2(0f, 0.5f),
+                                              new Vector2(x + 11f, -63f), new Vector2(26f, 12f), "x0", 10f, Parchment, TextAlignmentOptions.Left);
                 Set(itemCounter, itemIcons[i].field, count);
             }
 
-            // --- Habilidades ---
-            RectTransform abilities = Rect("Ability Icons", root, topLeft, topLeft, new Vector2(8f, -62f), new Vector2(140f, 24f));
+            // --- Habilidades (la barra de Resonancia va justo encima, ver ResonanceMeterUI.RowY) ---
+            RectTransform abilities = Rect("Ability Icons", root, topLeft, topLeft, new Vector2(8f, -92f), new Vector2(140f, 24f));
             var slots = new[]
             {
                 (AbilityType.Backdash, "icon_backdash"), (AbilityType.DoubleJump, "icon_doublejump"), (AbilityType.PageGlide, "icon_glide"),
@@ -248,9 +287,16 @@ namespace KeeperOfMemories.EditorTools
             Set(scoreUi, "label", scoreText);
             Set(scoreUi, "deltaText", scoreDelta);
 
+            // --- Recuerdos (columna derecha, bajo el puntaje) ---
+            Img(Rect("Memory Icon", root, topRight, topRight, new Vector2(-8f, -76f), new Vector2(20f, 20f)), UiSprite("icon_memory"), Color.white);
+            TextMeshProUGUI memoryText = Label("Memory Counter", root, topRight, topRight, new Vector2(-30f, -81f), new Vector2(140f, 12f),
+                                               "Recuerdos 0/4", 10f, Gold, TextAlignmentOptions.Right);
+            var counter = memoryText.gameObject.AddComponent<MemoryCounterUI>();
+            Set(counter, "label", memoryText);
+
             // --- Controles ---
             Label("Controls Hint", root, Vector2.zero, Vector2.zero, new Vector2(8f, 6f), new Vector2(560f, 12f),
-                  "A/D mover · Espacio saltar · J atacar · Shift dash · E interactuar · Esc pausa", 10f,
+                  "A/D mover · Espacio saltar · J atacar · I arco · R poción · Tab inventario · E interactuar · Esc pausa", 10f,
                   new Color(Silver.r, Silver.g, Silver.b, 0.55f), TextAlignmentOptions.Left);
 
             // --- Avisos ---
@@ -336,14 +382,14 @@ namespace KeeperOfMemories.EditorTools
             RectTransform pause = Stretch("Pause Menu", root);
             Img(pause, white, new Color(0.02f, 0.02f, 0.05f, 0.75f), raycast: true);
             Group(pause.gameObject, 0f);
-            RectTransform pauseCard = Rect("Card", pause, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(360f, 236f));
+            RectTransform pauseCard = Rect("Card", pause, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(360f, 290f));
             Img(pauseCard, UiSprite("ui_panel_frame"), Color.white, sliced: true);
             Label("Title", pauseCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -12f), new Vector2(200f, 22f), "PAUSA", 20f, Gold);
             Label("Inventory Header", pauseCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -38f), new Vector2(320f, 12f),
                   "INVENTARIO", 10f, Silver);
             TextMeshProUGUI inventory = Label("Inventory", pauseCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -54f),
-                                              new Vector2(320f, 100f), "", 10f, Parchment, TextAlignmentOptions.TopLeft);
-            inventory.lineSpacing = 6f;
+                                              new Vector2(320f, 150f), "", 10f, Parchment, TextAlignmentOptions.TopLeft);
+            inventory.lineSpacing = 4f;
             inventory.textWrappingMode = TextWrappingModes.NoWrap;
             Button resume = GothicButton("Resume", pauseCard, new Vector2(0.5f, 0f), new Vector2(0f, 54f), new Vector2(170f, 28f), "CONTINUAR", 10f);
             Button menu = GothicButton("Main Menu", pauseCard, new Vector2(0.5f, 0f), new Vector2(0f, 22f), new Vector2(170f, 28f), "MENÚ PRINCIPAL", 10f);
@@ -353,7 +399,96 @@ namespace KeeperOfMemories.EditorTools
             Set(pauseUi, "menuButton", menu);
             Set(pauseUi, "inventoryText", inventory);
 
+            BuildInventoryScreen(root);
             return canvas;
+        }
+
+        /// <summary>
+        /// Inventario (Tab / Select): cuadrícula de 4×2 casillas con icono y cantidad a la izquierda y el detalle
+        /// de la casilla elegida a la derecha (icono grande, nombre, descripción, efecto y acción).
+        /// </summary>
+        private static void BuildInventoryScreen(Transform root)
+        {
+            Sprite white = UiSprite("ui_white");
+            RectTransform screen = Stretch("Inventory Screen", root);
+            Img(screen, white, new Color(0.02f, 0.02f, 0.05f, 0.82f), raycast: true);
+            Group(screen.gameObject, 0f);
+            RectTransform card = Rect("Card", screen, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(520f, 270f));
+            Img(card, UiSprite("ui_panel_frame"), Color.white, sliced: true);
+            Label("Title", card, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -10f), new Vector2(300f, 22f), "INVENTARIO", 20f, Gold);
+            Img(Rect("Ornament", card, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -40f), new Vector2(320f, 24f)),
+                UiSprite("ui_title_ornament"), Color.white);
+
+            (InventoryEntry entry, Sprite icon)[] entries =
+            {
+                (InventoryEntry.Potion, SheetFrame("itm_etherflask", "idle")),
+                (InventoryEntry.Coins, SheetFrame("itm_coin", "idle")),
+                (InventoryEntry.Sword, UiSprite("icon_sword")),
+                (InventoryEntry.Bow, UiSprite("icon_bow")),
+                (InventoryEntry.LostPage, SheetFrame("itm_lostpage", "idle")),
+                (InventoryEntry.ClockShard, SheetFrame("itm_clockshard", "idle")),
+                (InventoryEntry.InkAmulet, SheetFrame("itm_inkamulet", "idle")),
+                (InventoryEntry.Memories, UiSprite("icon_memory")),
+            };
+            const int columns = 4;
+            const float cell = 50f;
+            var ui = screen.gameObject.AddComponent<InventoryScreenUI>();
+            var so = new SerializedObject(ui);
+            SerializedProperty slotArray = so.FindProperty("slots");
+            slotArray.arraySize = entries.Length;
+            for (int i = 0; i < entries.Length; i++)
+            {
+                int col = i % columns;
+                int row = i / columns;
+                RectTransform slot = Rect($"Slot_{entries[i].entry}", card, new Vector2(0f, 1f), new Vector2(0f, 1f),
+                                          new Vector2(22f + col * (cell + 6f), -62f - row * (cell + 8f)), new Vector2(cell, cell));
+                Image slotFrame = Img(slot, UiSprite("ui_slot"), Color.white, sliced: true);
+                bool smallIcon = entries[i].entry == InventoryEntry.Sword || entries[i].entry == InventoryEntry.Bow ||
+                                 entries[i].entry == InventoryEntry.Memories;
+                Image icon = Img(Rect("Icon", slot, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 3f),
+                                      smallIcon ? new Vector2(30f, 30f) : new Vector2(46f, 46f)), entries[i].icon, Color.white);
+                icon.preserveAspect = true;
+                TextMeshProUGUI count = Label("Count", slot, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-5f, 3f), new Vector2(44f, 12f),
+                                              "", 10f, Parchment, TextAlignmentOptions.Right);
+                SerializedProperty element = slotArray.GetArrayElementAtIndex(i);
+                element.FindPropertyRelative("entry").intValue = (int)entries[i].entry;
+                element.FindPropertyRelative("frame").objectReferenceValue = slotFrame;
+                element.FindPropertyRelative("icon").objectReferenceValue = icon;
+                element.FindPropertyRelative("count").objectReferenceValue = count;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            // Detalle de la casilla elegida.
+            RectTransform detail = Rect("Detail", card, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-18f, -58f), new Vector2(250f, 170f));
+            Img(detail, UiSprite("ui_hud_frame"), new Color(1f, 1f, 1f, 0.9f), sliced: true);
+            Image detailIcon = Img(Rect("Icon", detail, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(6f, -4f), new Vector2(44f, 44f)), null, Color.white);
+            detailIcon.preserveAspect = true;
+            TextMeshProUGUI name = Label("Name", detail, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(54f, -12f), new Vector2(190f, 22f), "", 20f, Gold,
+                                         TextAlignmentOptions.Left);
+            TextMeshProUGUI description = Label("Description", detail, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(10f, -52f), new Vector2(230f, 80f),
+                                                "", 10f, Parchment, TextAlignmentOptions.TopLeft);
+            description.lineSpacing = 2f;
+            TextMeshProUGUI effect = Label("Effect", detail, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(10f, 22f), new Vector2(230f, 24f),
+                                           "", 10f, Teal, TextAlignmentOptions.BottomLeft);
+            effect.lineSpacing = 2f;
+            // Los textos largos se encogen para no salirse del panel de detalle.
+            FitText(name, 12f, 20f);
+            FitText(description, 7f, 10f);
+            FitText(effect, 7f, 10f);
+            TextMeshProUGUI action = Label("Action", detail, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-8f, 6f), new Vector2(160f, 12f),
+                                           "", 10f, Gold, TextAlignmentOptions.Right);
+            TextMeshProUGUI footer = Label("Footer", card, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 12f), new Vector2(480f, 12f),
+                                           "", 10f, Silver);
+
+            Set(ui, "columns", columns);
+            Set(ui, "slotSprite", UiSprite("ui_slot"));
+            Set(ui, "slotSelectedSprite", UiSprite("ui_slot_selected"));
+            Set(ui, "nameText", name);
+            Set(ui, "descriptionText", description);
+            Set(ui, "effectText", effect);
+            Set(ui, "actionText", action);
+            Set(ui, "footerText", footer);
+            Set(ui, "detailIcon", detailIcon);
         }
 
         #endregion

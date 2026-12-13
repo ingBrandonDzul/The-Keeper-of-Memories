@@ -9,7 +9,7 @@ namespace KeeperOfMemories.Gameplay
     {
         /// <summary>Página Perdida: +PV máximos permanentes.</summary>
         LostPage = 0,
-        /// <summary>Frasco de Éter: cura al instante.</summary>
+        /// <summary>Frasco de Éter: se guarda en la bolsa como poción (se bebe con R / LT).</summary>
         EtherFlask = 1,
         /// <summary>Fragmento de Reloj: ataques más rápidos.</summary>
         ClockShard = 2,
@@ -19,25 +19,25 @@ namespace KeeperOfMemories.Gameplay
 
     /// <summary>
     /// Objeto recogible. Flota con su GeometricTransform2D (traslación senoidal + pulso de escala) y
-    /// emite motas; al tocarlo aplica su efecto, suena y estalla en partículas. Las Páginas y Fragmentos
-    /// se recuerdan entre escenas; los Frascos reaparecen al recargar el nivel.
+    /// emite motas; al tocarlo aplica su efecto, suena y estalla en partículas. Todos se recuerdan entre
+    /// escenas. Los Frascos de Éter van a la bolsa de pociones; con la bolsa llena se quedan en el suelo.
     /// </summary>
     [RequireComponent(typeof(Collider2D))]
     public class CollectibleItem : MonoBehaviour
     {
         [SerializeField] private ItemType type = ItemType.EtherFlask;
         [SerializeField] private string itemId;
-        [SerializeField, Min(1)] private int healAmount = 50;
+
+        private float _fullNoticeUntil;
 
         public ItemType Type => type;
-        private bool Persistent => type != ItemType.EtherFlask;
         private string Id => string.IsNullOrEmpty(itemId) ? $"{gameObject.scene.name}_{name}" : itemId;
 
         private void Reset() => GetComponent<Collider2D>().isTrigger = true;
 
         private void Start()
         {
-            if (Persistent && PlayerProgress.IsCollected(Id)) Destroy(gameObject);
+            if (PlayerProgress.IsCollected(Id)) Destroy(gameObject);
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -56,13 +56,20 @@ namespace KeeperOfMemories.Gameplay
                     GameNotifications.Post("Página Perdida", $"+{PlayerProgress.HealthPerLostPage} PV máximos");
                     break;
                 case ItemType.EtherFlask:
-                    if (player.Health.Current >= player.Health.Max) return; // con la vida llena se deja
-                    player.Health.Heal(healAmount);
+                    if (!PlayerProgress.AddPotion())
+                    {
+                        // Bolsa llena: el frasco se queda (avisa una vez cada pocos segundos).
+                        if (Time.time >= _fullNoticeUntil)
+                        {
+                            _fullNoticeUntil = Time.time + 4f;
+                            GameNotifications.Post("Bolsa de pociones llena", $"Máximo {PlayerProgress.MaxPotions} · bebe una con R");
+                        }
+                        return;
+                    }
                     color = new Color(0.45f, 0.95f, 0.85f);
-                    AudioManager.PlaySfx(Sfx.Heal);
-                    GameNotifications.Post("Frasco de Éter", $"+{healAmount} PV");
-                    // Espiral de partículas curativas alrededor del jugador.
-                    SpriteFx.Burst((Vector2)player.transform.position + Vector2.up * 1.2f, color, 22, 2f, 1.1f, -2.5f);
+                    AudioManager.PlaySfx(Sfx.ItemPickup, 1f, 1.1f);
+                    GameNotifications.Post("Poción de Éter guardada",
+                        $"{PlayerProgress.Potions}/{PlayerProgress.MaxPotions} en la bolsa · R para beber (+{PlayerProgress.PotionHeal} PV)");
                     break;
                 case ItemType.InkAmulet:
                     PlayerProgress.AddInkAmulet();
@@ -81,7 +88,7 @@ namespace KeeperOfMemories.Gameplay
             }
 
             ScoreManager.ItemCollected(type);
-            if (Persistent) PlayerProgress.MarkCollected(Id);
+            PlayerProgress.MarkCollected(Id);
             SpriteFx.Burst(transform.position, color, 18, 3.2f, 0.7f, 0f);
             Destroy(gameObject);
         }

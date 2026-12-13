@@ -277,10 +277,13 @@ namespace KeeperOfMemories.Audio
                     Grunt(Sfx.VoxDeath, 1f, 1f, 1f);
                     break;
                 case PlayerAction.Respawn: Play(Sfx.Checkpoint, 0.7f, 1f); break;
+                case PlayerAction.BowDraw: Play(Sfx.BowDraw, 1f, 1f); break;
                 case PlayerAction.Shoot:
-                    Play(Sfx.LightShot, 1f, 1f);
+                    Play(Sfx.BowShot, 1f, 1f);
+                    Play(Sfx.LightShot, 0.45f, 1.1f);
                     Grunt(Sfx.VoxDash, 0.3f, 1.15f, 0.7f);
                     break;
+                case PlayerAction.Drink: Play(Sfx.PotionDrink, 1f, 1f); break;
                 case PlayerAction.TransformStart:
                     Play(Sfx.TransformBurst, 1f, 1f);
                     Grunt(Sfx.VoxTransform, 1f, 1f, 1f);

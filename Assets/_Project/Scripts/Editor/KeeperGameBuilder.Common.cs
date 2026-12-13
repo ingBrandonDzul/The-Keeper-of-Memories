@@ -69,6 +69,8 @@ namespace KeeperOfMemories.EditorTools
             { "itm_etherflask", "Props/Items" },
             { "itm_clockshard", "Props/Items" },
             { "itm_inkamulet", "Props/Items" },
+            { "itm_coin", "Props/Items" },
+            { "fx_lightarrow", "FX" },
             { "env_clockwork_gear_large", "Environment/ClockworkScriptorium" },
             { "env_clockwork_gear_small", "Environment/ClockworkScriptorium" },
             { "fx_inkbolt", "FX" },
@@ -182,7 +184,8 @@ namespace KeeperOfMemories.EditorTools
             pixelPerfect.assetsPPU = WorldPpu;
             pixelPerfect.refResolutionX = 640;
             pixelPerfect.refResolutionY = 360;
-            pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
+            // Sin render texture a 640×360: los personajes tienen 3× de detalle (96 PPU) y se verían a 32.
+            pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.None;
             pixelPerfect.cropFrame = PixelPerfectCamera.CropFrame.None;
             if (follow) go.AddComponent<CameraFollow2D>();
             return camera;
@@ -553,6 +556,12 @@ namespace KeeperOfMemories.EditorTools
             Set(checkpoint, "checkpointId", id);
             Set(checkpoint, "animator", sprite.GetComponent<Animator>());
             Set(checkpoint, "flameLight", flame);
+            // Tienda de la vela: el cartel aparece con el jugador cerca y la vela encendida.
+            GameObject shop = WorldLabel(go.transform, $"E · Poción de Éter  {Gameplay.PlayerProgress.PotionPrice} monedas",
+                                         new Vector2(0f, 3.4f), Teal);
+            shop.name = "Shop Prompt";
+            shop.SetActive(false);
+            Set(checkpoint, "shopLabel", shop);
         }
 
         private static void Item(Transform parent, ItemType type, Vector2 position, string id)

@@ -28,8 +28,13 @@ import tempfile
 import bpy
 import numpy as np
 
-PPU = 32
+PPU = 32  # píxeles lógicos por unidad: la escala del mundo (tiles, cámara, colisionadores)
 FOOT_MARGIN_PX = 8
+# Densidad de detalle: cada píxel lógico se renderiza como PIXEL_SCALE × PIXEL_SCALE píxeles reales.
+# La celda, el Ortho Scale y el pivote siguen en píxeles lógicos (el sprite mide lo mismo en Unity);
+# el .json guarda el tamaño real y "ppu" = PPU × PIXEL_SCALE para que Unity lo importe a su medida.
+# Los generadores lo fijan (p. ej., R.PIXEL_SCALE = 3); --scale lo cambia en la línea de comandos.
+PIXEL_SCALE = 1
 OUTLINE_RGB = (0x0B / 255.0, 0x0A / 255.0, 0x12 / 255.0)
 MAX_SHEET_WIDTH = 4096
 
@@ -48,6 +53,7 @@ def parse_args():
     p.add_argument("--out", required=True)
     p.add_argument("--no-normals", action="store_true")
     p.add_argument("--outline", action="store_true")
+    p.add_argument("--scale", type=int, default=None, help="píxeles reales por píxel lógico (detalle)")
     p.add_argument("--rig", choices=["none", "gothic"], default="none")
     p.add_argument("--demo", action="store_true")
     return p.parse_args(argv)
@@ -185,10 +191,12 @@ def binarize_alpha(px):
     return mask
 
 
-def add_outline(px, mask):
-    padded = np.pad(mask, 1)
-    neighbour = padded[:-2, 1:-1] | padded[2:, 1:-1] | padded[1:-1, :-2] | padded[1:-1, 2:]
-    ring = neighbour & ~mask
+def add_outline(px, mask, width=1):
+    grown = mask
+    for _ in range(max(1, width)):
+        padded = np.pad(grown, 1)
+        grown = grown | padded[:-2, 1:-1] | padded[2:, 1:-1] | padded[1:-1, :-2] | padded[1:-1, 2:]
+    ring = grown & ~mask
     px[ring, 0], px[ring, 1], px[ring, 2] = OUTLINE_RGB
     px[ring, 3] = 1.0
 
@@ -216,7 +224,13 @@ def save_png(sheet, path, non_color):
     bpy.data.images.remove(img)
 
 
-def render_passes(scene, frame_list, normals=True, outline=False):
+def outline_width(scale):
+    """Grosor del contorno en píxeles reales: con más detalle, algo más grueso para que la silueta
+    siga separándose del fondo (1 px a escala 1, 2 px a escala 2–3, 3 px a escala 4+)."""
+    return 1 if scale <= 1 else (2 if scale <= 3 else 3)
+
+
+def render_passes(scene, frame_list, normals=True, outline=False, outline_px=1):
     """Renderiza los frames en albedo (y normales) con el contrato del pipeline.
 
     Devuelve (albedo, normales); cada lista tiene un array numpy (alto, ancho, 4) por frame, filas
@@ -231,7 +245,7 @@ def render_passes(scene, frame_list, normals=True, outline=False):
             px = render_frame(scene, frame, os.path.join(tmp, f"a_{i:04d}.png"), "Standard")
             mask = binarize_alpha(px)
             if outline:
-                add_outline(px, mask)
+                add_outline(px, mask, outline_px)
                 mask = px[..., 3] >= 0.5  # el contorno también es silueta
             albedo.append(px)
             masks.append(mask)
@@ -255,37 +269,43 @@ def render_passes(scene, frame_list, normals=True, outline=False):
 
 
 def render_sheet(scene, asset, anim, cell_w, cell_h, frame_list, out_dir, fps,
-                 normals=True, outline=False, extra_meta=None, configure=True):
+                 normals=True, outline=False, extra_meta=None, configure=True, scale=None):
     """API para otros scripts (p. ej., Tools/generate_characters_blender.py).
 
     Configura render y cámara (si configure=True), renderiza frame_list, escribe
     <asset>_<anim>.png, <asset>_<anim>_n.png y <asset>_<anim>.json en out_dir y devuelve el meta.
     extra_meta se añade al .json (p. ej., "loop" o "durations" por frame).
+    cell_w y cell_h van en píxeles lógicos; la imagen sale a cell × scale (PIXEL_SCALE por defecto).
     """
+    scale = max(1, int(scale or PIXEL_SCALE))
+    px_w, px_h = cell_w * scale, cell_h * scale
     if configure:
-        configure_render(scene, cell_w, cell_h)
+        configure_render(scene, px_w, px_h)
         configure_camera(scene, cell_w, cell_h)
+    else:
+        scene.render.resolution_x, scene.render.resolution_y = px_w, px_h
 
     os.makedirs(out_dir, exist_ok=True)
     base = os.path.join(out_dir, f"{asset}_{anim}")
-    albedo, normal_frames = render_passes(scene, frame_list, normals, outline)
+    albedo, normal_frames = render_passes(scene, frame_list, normals, outline, outline_width(scale))
 
-    sheet, cols, rows = pack_sheet(albedo, cell_w, cell_h)
+    sheet, cols, rows = pack_sheet(albedo, px_w, px_h)
     save_png(sheet, base + ".png", non_color=False)
     if normals:
-        nsheet, _, _ = pack_sheet(normal_frames, cell_w, cell_h)
+        nsheet, _, _ = pack_sheet(normal_frames, px_w, px_h)
         save_png(nsheet, base + "_n.png", non_color=True)
 
     meta = {
         "asset": asset,
         "animation": anim,
-        "cell_w": cell_w,
-        "cell_h": cell_h,
+        "cell_w": px_w,
+        "cell_h": px_h,
         "frames": len(frame_list),
         "columns": cols,
         "rows": rows,
         "fps": fps,
-        "ppu": PPU,
+        "ppu": PPU * scale,
+        "pixel_scale": scale,
         "pivot": [0.5, round(FOOT_MARGIN_PX / cell_h, 6)],
         "normals": normals,
     }
@@ -293,7 +313,7 @@ def render_sheet(scene, asset, anim, cell_w, cell_h, frame_list, out_dir, fps,
         meta.update(extra_meta)
     with open(base + ".json", "w", encoding="utf-8") as f:
         json.dump(meta, f, indent=2)
-    print(f"[KOM] {len(frame_list)} frames -> {base}.png ({cols}x{rows} celdas de {cell_w}x{cell_h})")
+    print(f"[KOM] {len(frame_list)} frames -> {base}.png ({cols}x{rows} celdas de {px_w}x{px_h}, x{scale})")
     return meta
 
 
@@ -314,7 +334,7 @@ def main():
     fps = args.fps or max(1, round(scene.render.fps / max(1, args.step)))
 
     render_sheet(scene, args.asset, args.anim, cell_w, cell_h, frame_list, args.out, fps,
-                 normals=not args.no_normals, outline=args.outline)
+                 normals=not args.no_normals, outline=args.outline, scale=args.scale)
 
 
 if __name__ == "__main__":

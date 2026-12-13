@@ -2,7 +2,9 @@
 The Keeper of Memories — generador procedural de personajes y enemigos (Blender 5.2, bpy).
 
 Modela, sombrea (toon de 4 bandas, paleta gótica) y anima con keyframes:
-  - El Guardián (chr_keeper): Idle 4, Run 6, Jump 3, Fall 2, Backdash 3, Attack1/2/3 4 c/u, Hurt 2.
+  - El Guardián (chr_keeper): Idle 4, Run 6, Jump 3, Fall 2, Backdash 3, Attack1/2/3 4 c/u, Hurt 2,
+    Shoot / Shoot_Air 4 (arco), Drink 6 (poción) y el retrato del HUD. Lleva arco y carcaj a la espalda.
+  - Moneda de Memoria (itm_coin) y Flecha de Luz (fx_lightarrow).
   - Centinela del Archivo (enm_archivesentinel): Idle, Walk, Attack.
   - Libro Maldito (prp_cursedtome): Idle_Float, Purified.
   - Air Dash del Guardián (chr_keeper_airdash).
@@ -14,7 +16,8 @@ Modela, sombrea (toon de 4 bandas, paleta gótica) y anima con keyframes:
   - Props: vela de checkpoint, engranajes, proyectil de tinta, libro orbital.
   - Jefe final, el Devorador de Memorias (bos_memorydevourer): Idle, Attack_Slash, Summon, Enrage_Transform.
 y llama a render_spritesheet.render_sheet() para exportar albedo + normal map + .json por animación,
-con el contrato de BLENDER_PIPELINE.md (32 PPU, sin antialiasing, alfa binario, contorno de 1 px).
+con el contrato de BLENDER_PIPELINE.md (32 px lógicos por unidad, sin antialiasing, alfa binario) a
+--scale 3: cada píxel lógico sale como 3×3 píxeles reales (96 PPU en Unity) y el contorno mide 2 px.
 
 Cada animación vive en su tramo de la línea de tiempo con un marcador (Idle, Run, …) y el .blend se
 guarda en ArtSource/Blender/<categoría>/ para retocarlo a mano.
@@ -26,7 +29,7 @@ Uso:
   blender --background --factory-startup --python Tools/generate_characters_blender.py -- [opciones]
 
 Opciones:
-  --only keeper,sentinel,tome,seal,specter,gargoyle,archivist,echo,items,amulet,props,boss
+  --only keeper,sentinel,tome,seal,specter,gargoyle,archivist,echo,items,amulet,loot,props,boss
                                 qué generar (por defecto, todo)
   --no-render                   solo construye y guarda los .blend
   --anims idle,attack1          limita las animaciones que se renderizan
@@ -53,9 +56,11 @@ OUT_TOME = os.path.join(K.ART_DIR, "Sprites", "Props", "CursedTome")
 
 def parse_args():
     p = argparse.ArgumentParser(description="Generador de personajes (The Keeper of Memories)")
-    p.add_argument("--only", default="keeper,sentinel,tome,seal,specter,gargoyle,archivist,echo,items,amulet,props,boss")
+    p.add_argument("--only", default="keeper,sentinel,tome,seal,specter,gargoyle,archivist,echo,items,amulet,loot,props,boss")
     p.add_argument("--no-render", action="store_true")
     p.add_argument("--anims", default=None)
+    p.add_argument("--scale", type=int, default=3,
+                   help="píxeles reales por píxel lógico: 3 = el triple de detalle a la misma medida en el juego")
     return p.parse_args(K.script_args())
 
 
@@ -75,12 +80,20 @@ KEEPER_COLORS = {
     "armor": "#A9B8CF",    # placas plateado-azuladas
     "suit": "#2C3350",     # jubón azul noche
     "leather": "#3A2F3F",  # botas, guantes, cinturón
-    "cape": "#433A5E",     # capa oscura desgastada (violeta: se separa del fondo negro-azul)
+    "cape": "#6B2030",     # capa carmesí de caballero (se separa del fondo negro-azul)
+    "tabard": "#2B3C7C",   # tabardo azul real sobre la coraza
+    "steel": "#6F7D99",    # acero oscuro: guanteletes, escarpes y juntas
+    "mail": "#59627A",     # cota de malla bajo las placas
+    "plume": "#A3283C",    # penacho del yelmo
     "skin": "#E3CDBD",
     "hair": "#7D8296",     # gris ceniza
     "eye": "#141019",
     "gold": "#E8C468",
     "blade": "#C9D8EA",    # espada espectral
+    "wood": "#6B4A35",     # arco y carcaj de madera oscura
+    "string": "#EDE6D2",   # cuerda del arco
+    "fletch": "#F2EBD8",   # plumas de las flechas
+    "ether": "#4FE0D6",    # poción de éter
 }
 
 
@@ -88,14 +101,59 @@ def keeper_materials(far):
     shade = 0.72 if far else 1.0
     suffix = "_far" if far else ""
     m = {}
-    for key in ("armor", "suit", "leather", "cape", "skin", "hair"):
+    for key in ("armor", "suit", "leather", "cape", "skin", "hair", "tabard", "steel", "mail", "plume"):
         m[key] = K.toon_material(f"KP_{key}{suffix}", KEEPER_COLORS[key], shade=shade,
-                                 rim=0.9 if key == "cape" else 0.55)
+                                 rim=0.9 if key in ("cape", "plume") else 0.55)
     m["gold"] = K.toon_material("KP_gold", KEEPER_COLORS["gold"], rim=0.2)
     m["eye"] = K.toon_material("KP_eye", KEEPER_COLORS["eye"], rim=0.0)
     m["blade"] = K.toon_material("KP_blade", KEEPER_COLORS["blade"], emission_hex=KEEPER_COLORS["gold"],
                                  emission=0.28, rim=0.8)
+    m["wood"] = K.toon_material(f"KP_wood{suffix}", KEEPER_COLORS["wood"], shade=shade, rim=0.6)
+    m["string"] = K.flat_emissive("KP_string", KEEPER_COLORS["string"], 0.9)
+    m["fletch"] = K.toon_material("KP_fletch", KEEPER_COLORS["fletch"], rim=0.3)
+    m["ether"] = K.toon_material("KP_ether", KEEPER_COLORS["ether"], emission_hex="#7FFFF0", emission=0.6, rim=0.6)
+    m["glass"] = K.toon_material("KP_glass", "#BFE9F0", emission_hex="#BFE9F0", emission=0.15, rim=0.9)
     return m
+
+
+BOW_HALF = 0.62   # media longitud del arco (u): 1,24 u de punta a punta (~40 px lógicos)
+BOW_BEND = 0.17   # cuánto se curvan las palas hacia el arquero
+
+
+def bow_profile(steps=10, half=BOW_HALF, bend=BOW_BEND, thick_mid=0.055, thick_tip=0.022):
+    """Silueta del arco en XZ (eje largo = Z, vientre hacia -X): palas curvas con las puntas recurvadas
+    hacia delante. Devuelve (polígono, punta superior, punta inferior)."""
+    def center(z):
+        t = abs(z) / half
+        x = -bend * t * t
+        if t > 0.82:  # recurva: la punta se abre hacia delante
+            x += (t - 0.82) * 0.45
+        return x
+    front, back = [], []
+    for i in range(steps * 2 + 1):
+        z = -half + i * (2 * half / (steps * 2))
+        t = abs(z) / half
+        w = thick_mid + (thick_tip - thick_mid) * t
+        c = center(z)
+        front.append((c + w / 2, z))
+        back.append((c - w / 2, z))
+    poly = front + list(reversed(back))
+    return poly, (center(half) - 0.01, half - 0.01), (center(-half) - 0.01, -half + 0.01)
+
+
+def build_bow(name, parent, mats, y=(-0.025, 0.025), with_string=True):
+    """Arco recurvo con empuñadura de cuero y adornos dorados, centrado en el origen de `parent`."""
+    poly, top, bottom = bow_profile()
+    K.prism_xz(f"{name}_limbs", poly, y[0], y[1], mats["wood"], parent)
+    K.box(f"{name}_grip", (0.075, y[1] - y[0] + 0.02, 0.16), (0.0, (y[0] + y[1]) / 2, 0.0), mats["leather"], parent)
+    for sign in (1, -1):
+        K.box(f"{name}_nock{sign:+d}", (0.05, y[1] - y[0] + 0.01, 0.05),
+              ((top if sign > 0 else bottom)[0] + 0.01, (y[0] + y[1]) / 2, sign * (BOW_HALF - 0.05)), mats["gold"], parent)
+    if with_string:
+        x = top[0]
+        K.prism_xz(f"{name}_string", [(x - 0.008, bottom[1]), (x + 0.008, bottom[1]), (x + 0.008, top[1]),
+                                      (x - 0.008, top[1])], y[0] - 0.01, y[0] - 0.005, mats["string"], parent)
+    return top, bottom
 
 
 def build_keeper():
@@ -107,34 +165,93 @@ def build_keeper():
     chest = rig.joint("chest", pelvis, (0, 0, 0.04))
     neck = rig.joint("neck", chest, (0.02, 0, 0.74))
 
-    # --- cadera y torso
-    K.box("faulds", (0.36, 0.48, 0.30), (0.0, 0, -0.10), near["armor"], pelvis, taper=(0.82, 0.9))
-    K.box("belt", (0.33, 0.46, 0.08), (0.0, 0, 0.05), near["leather"], pelvis)
-    K.box("buckle", (0.04, 0.10, 0.07), (0.17, -0.05, 0.05), near["gold"], pelvis)
-    K.box("abdomen", (0.27, 0.42, 0.32), (0.0, 0, 0.16), near["suit"], chest)
-    K.box("breastplate", (0.33, 0.48, 0.44), (0.015, 0, 0.47), near["armor"], chest, taper=(1.12, 1.1))
+    # --- cadera y torso: coraza bajo un tabardo azul real con ribete dorado (caballero, rediseño v3)
+    # Volúmenes anatómicos (v4): torso en anillos elípticos con pecho ancho y cintura, faldones de tela con
+    # contorno curvo. Nada de cajas: así deja de leerse como un muñeco de palitos.
+    torso_xy = (0.78, 1.12)
+    K.lathe("faulds", [(-0.22, 0.205), (-0.10, 0.20), (0.02, 0.18), (0.10, 0.17)], near["armor"], pelvis,
+            scale_xy=(0.92, 1.15))
+    K.lathe("belt", [(0.015, 0.19), (0.085, 0.185)], near["leather"], pelvis, scale_xy=(0.93, 1.16))
+    K.box("buckle", (0.04, 0.10, 0.07), (0.175, -0.05, 0.05), near["gold"], pelvis)
+    K.prism_xz("tabard_front", K.soft_outline([(0.13, -0.02), (0.22, -0.02), (0.245, -0.30), (0.21, -0.50),
+                                                (0.15, -0.46), (0.12, -0.28)]), -0.20, 0.20, near["tabard"], pelvis)
+    K.prism_xz("tabard_back", K.soft_outline([(-0.13, -0.02), (-0.22, -0.02), (-0.27, -0.32), (-0.23, -0.55),
+                                               (-0.16, -0.50), (-0.12, -0.30)]), -0.20, 0.20, far["tabard"], pelvis)
+    K.lathe("abdomen", [(0.0, 0.17), (0.10, 0.155), (0.22, 0.158), (0.28, 0.165)], near["mail"], chest,
+            scale_xy=torso_xy)
+    chest_off = [0.0, 0.005, 0.015, 0.028, 0.03, 0.022, 0.012]
+    K.lathe("breastplate", [(0.24, 0.16), (0.32, 0.175), (0.42, 0.205), (0.52, 0.222), (0.62, 0.224),
+                            (0.69, 0.20), (0.74, 0.15)], near["armor"], chest, scale_xy=torso_xy, offset_x=chest_off,
+            center_xy=(0.015, 0))
+    K.lathe("tabard_chest", [(0.22, 0.168), (0.32, 0.184), (0.42, 0.214), (0.52, 0.231), (0.555, 0.232)],
+            near["tabard"], chest, scale_xy=torso_xy, offset_x=chest_off[:5], center_xy=(0.015, 0))
+    K.lathe("tabard_trim", [(0.545, 0.237), (0.575, 0.236)], near["gold"], chest, scale_xy=torso_xy,
+            offset_x=[0.03, 0.03], center_xy=(0.015, 0))
+    K.box("tabard_emblem", (0.03, 0.06, 0.12), (0.205, -0.17, 0.38), near["gold"], chest)
     K.cylinder("gorget", 0.10, 0.125, 0.80, 0.66, near["armor"], chest, segments=10, center_xy=(0.01, 0))
+    K.cylinder("gorget_rim", 0.128, 0.13, 0.69, 0.66, near["gold"], chest, segments=10, center_xy=(0.01, 0))
 
-    # --- cabeza
-    K.sphere("head", 0.155, (0.035, 0, 0.17), near["skin"], neck, scale=(1.0, 0.9, 1.05))
-    K.sphere("hair", 0.165, (-0.025, 0, 0.215), near["hair"], neck, scale=(1.0, 0.95, 0.92))
-    K.box("hair_tail", (0.09, 0.20, 0.30), (-0.15, 0, 0.06), near["hair"], neck, taper=(0.6, 0.9))
-    K.box("eye", (0.04, 0.03, 0.035), (0.13, -0.135, 0.17), near["eye"], neck)
+    # --- yelmo cerrado: cráneo, visera saliente con rendija, cresta dorada y penacho carmesí
+    K.sphere("helm", 0.17, (0.02, 0, 0.17), near["armor"], neck, scale=(1.08, 0.95, 1.12))
+    K.prism_xz("visor", K.soft_outline([(0.04, 0.31), (0.17, 0.27), (0.215, 0.19), (0.22, 0.10), (0.18, 0.01),
+                                         (0.06, -0.02)]), -0.13, 0.13, near["armor"], neck, smooth=False)
+    K.box("visor_slit", (0.12, 0.012, 0.026), (0.16, -0.137, 0.185), near["eye"], neck)
+    K.box("visor_slit_far", (0.12, 0.012, 0.026), (0.16, 0.137, 0.185), near["eye"], neck)
+    for k, z in enumerate((0.11, 0.075)):
+        for dx in (0.15, 0.18):
+            K.box(f"breath_{k}_{dx:.2f}", (0.016, 0.012, 0.016), (dx, -0.137, z), near["eye"], neck)
+    K.cylinder("helm_band", 0.182, 0.182, 0.06, 0.025, near["gold"], neck, segments=12, center_xy=(0.02, 0),
+               scale_xy=(1.08, 0.95))
+    K.box("helm_crest", (0.30, 0.035, 0.05), (-0.01, 0, 0.35), near["gold"], neck)
+    K.prism_xz("plume", K.soft_outline([(0.06, 0.37), (-0.02, 0.45), (-0.16, 0.47), (-0.30, 0.42), (-0.42, 0.28),
+                                         (-0.48, 0.10), (-0.36, 0.20), (-0.40, 0.04), (-0.26, 0.22), (-0.12, 0.33),
+                                         (0.0, 0.36)], sharp=(5, 7)),
+               -0.045, 0.045, near["plume"], neck)
+    head_ref = K.empty("head_ref", neck, (0.04, 0, 0.10))
 
-    # --- brazos (n = cercano a la cámara, lleva la espada; f = lejano)
+    # --- brazos con armadura completa (n = cercano a la cámara, lleva la espada; f = lejano)
     def arm(side, y, mats):
         sh = rig.joint(f"sh_{side}", chest, (0.0, y, 0.64))
         el = rig.joint(f"el_{side}", sh, (0, 0, -UPPER_ARM))
         hand = rig.joint(f"hand_{side}", el, (0, 0, -FOREARM))
-        K.sphere(f"pauldron_{side}", 0.15, (0.0, 0.0, 0.0), mats["armor"], sh, scale=(1.1, 0.9, 0.85),
-                 cut_below=-0.04)
-        K.cylinder(f"upperarm_{side}", 0.075, 0.068, 0.0, -UPPER_ARM, mats["suit"], sh, segments=8)
-        K.cylinder(f"forearm_{side}", 0.07, 0.088, 0.0, -FOREARM + 0.02, mats["armor"], el, segments=8)
-        K.box(f"hand_{side}", (0.11, 0.09, 0.11), (0.0, 0, -0.04), mats["leather"], hand)
+        K.sphere(f"pauldron_{side}", 0.17, (0.0, 0.0, 0.01), mats["armor"], sh, scale=(1.15, 0.92, 0.85),
+                 cut_below=-0.05)
+        K.sphere(f"pauldron_lame_{side}", 0.15, (0.0, 0.0, -0.07), mats["armor"], sh, scale=(1.12, 0.9, 0.7),
+                 cut_below=-0.06)
+        K.cylinder(f"pauldron_rim_{side}", 0.165, 0.17, -0.10, -0.125, near["gold"], sh, segments=10,
+                   scale_xy=(1.12, 0.9))
+        K.lathe(f"upperarm_{side}", [(0.0, 0.085), (-0.06, 0.092), (-0.18, 0.088), (-0.30, 0.074), (-0.40, 0.066)],
+                mats["armor"], sh, offset_x=[0.0, 0.008, 0.012, 0.006, 0.0])
+        K.sphere(f"couter_{side}", 0.075, (-0.02, 0, 0.0), mats["steel"], el, segments=8, rings=6)
+        K.lathe(f"forearm_{side}", [(0.02, 0.07), (-0.06, 0.086), (-0.16, 0.082), (-0.26, 0.066), (-0.295, 0.062),
+                                    (-0.305, 0.088), (-0.35, 0.094)], mats["armor"], el,
+                offset_x=[0.0, -0.008, -0.006, 0.0, 0.0, 0.0, 0.0])
+        K.cylinder(f"cuff_{side}", 0.098, 0.098, -FOREARM + 0.06, -FOREARM + 0.02, near["gold"], el, segments=8)
+        # guantelete con dedos cerrados (sobre la empuñadura) y pulgar
+        K.box(f"palm_{side}", (0.09, 0.09, 0.10), (0.0, 0, -0.035), mats["steel"], hand, bevel=0.012)
+        K.box(f"fingers_{side}", (0.06, 0.085, 0.075), (0.045, 0, -0.085), mats["steel"], hand, bevel=0.012)
+        K.box(f"thumb_{side}", (0.04, 0.03, 0.065), (0.04, -0.05, -0.03), mats["steel"], hand, bevel=0.008)
         return hand
 
     hand_n = arm("n", -0.25, near)
-    arm("f", 0.25, far)
+    hand_f = arm("f", 0.25, far)
+
+    # --- arco en mano (brazo lejano): solo en la animación de disparo. La articulación "bow" se pone
+    # con un ángulo absoluto (como la hoja), así el arco queda vertical aunque el brazo apunte arriba.
+    bow = rig.joint("bow", hand_f, (0, 0, -0.05))
+    bow_top_xz, bow_bot_xz = build_bow("hand_bow", bow, near, y=(-0.03, 0.03), with_string=False)
+    bow_top = K.empty("bow_top", bow, (bow_top_xz[0], 0, bow_top_xz[1]))
+    bow_bot = K.empty("bow_bottom", bow, (bow_bot_xz[0], 0, bow_bot_xz[1]))
+    hand_bow_parts = [o for o in bow.children if o.type == "MESH"]
+
+    # --- frasco de éter en la mano cercana (animación de beber). El corcho apunta a -Z local, así el
+    # ángulo absoluto "flask" dice hacia dónde mira la boca del frasco (0 = abajo, 180 = arriba).
+    flask = rig.joint("flask", hand_n, (0, 0, -0.04))
+    K.sphere("flask_bulb", 0.13, (0, 0, 0.16), near["ether"], flask, scale=(1.0, 0.9, 1.0))
+    K.cylinder("flask_neck", 0.045, 0.055, 0.04, -0.08, near["glass"], flask, segments=8)
+    K.box("flask_cork", (0.07, 0.07, 0.05), (0, 0, -0.10), near["leather"], flask)
+    K.box("flask_shine", (0.03, 0.02, 0.07), (-0.06, -0.12, 0.18), near["string"], flask)
+    flask_parts = [o for o in flask.children]
 
     # --- espada espectral (la hoja sigue al antebrazo con ángulo 0)
     sword = rig.joint("sword", hand_n, (0, 0, -0.05))
@@ -144,17 +261,51 @@ def build_keeper():
     K.prism_xz("blade", [(-0.045, -0.06), (0.045, -0.06), (0.04, -1.14), (0.0, -1.30), (-0.04, -1.14)],
                -0.014, 0.014, near["blade"], sword)
     tip = K.empty("sword_tip", sword, (0, 0, -1.30))
+    sword_parts = [o for o in sword.children]
+
+    # --- vaina en la cadera: la espada se guarda al disparar el arco o beber una poción
+    scab = K.empty("scabbard", pelvis, (0.02, -0.27, 0.02))
+    scab.rotation_euler = (0, math.radians(-50), 0)
+    K.box("scabbard_body", (0.075, 0.04, 0.62), (0, 0, -0.30), near["leather"], scab, taper=(0.75, 1.0))
+    K.box("scabbard_throat", (0.10, 0.05, 0.06), (0, 0, 0.0), near["gold"], scab)
+    K.box("scabbard_chape", (0.06, 0.05, 0.07), (0, 0, -0.60), near["gold"], scab)
+    sheathed = K.empty("sheathed_hilt", scab, (0, 0, 0.0))
+    K.cylinder("sheathed_grip", 0.026, 0.026, 0.16, 0.0, near["leather"], sheathed, segments=6)
+    K.box("sheathed_guard", (0.20, 0.05, 0.04), (0, 0, 0.02), near["gold"], sheathed)
+    K.sphere("sheathed_pommel", 0.036, (0, 0, 0.19), near["gold"], sheathed, segments=8, rings=6)
+
+    # --- carcaj a la espalda con tres flechas de pluma blanca
+    quiver = K.empty("quiver", chest, (-0.21, -0.17, 0.42))
+    quiver.rotation_euler = (0, math.radians(28), 0)
+    K.box("quiver_body", (0.15, 0.07, 0.60), (0, 0, 0), far["leather"], quiver, taper=(0.85, 1.0))
+    K.box("quiver_band_top", (0.17, 0.08, 0.04), (0, 0, 0.27), near["gold"], quiver)
+    K.box("quiver_band_low", (0.17, 0.08, 0.04), (0, 0, -0.18), near["gold"], quiver)
+    for k, dx in enumerate((-0.04, 0.0, 0.045)):
+        K.box(f"quiver_shaft_{k}", (0.016, 0.02, 0.16), (dx, -0.01, 0.37), near["wood"], quiver)
+        K.prism_xz(f"quiver_fletch_{k}", [(dx - 0.035, 0.36), (dx + 0.035, 0.36), (dx + 0.02, 0.50), (dx - 0.02, 0.50)],
+                   -0.04, -0.02, near["fletch"], quiver)
+    # Arco guardado: cruzado en diagonal sobre la capa.
+    back_bow = K.empty("back_bow", chest, (-0.26, -0.12, 0.40))
+    back_bow.rotation_euler = (0, math.radians(-24), 0)
+    build_bow("back_bow", back_bow, far, y=(-0.02, 0.02))
+    back_bow_parts = [o for o in back_bow.children]
 
     # --- piernas
     def leg(side, y, mats):
         hip = rig.joint(f"hip_{side}", pelvis, (0, y, 0))
         knee = rig.joint(f"knee_{side}", hip, (0, 0, -THIGH))
         ankle = rig.joint(f"ank_{side}", knee, (0, 0, -SHIN))
-        K.cylinder(f"thigh_{side}", 0.105, 0.085, 0.0, -THIGH, mats["suit"], hip, segments=8)
-        K.sphere(f"kneecop_{side}", 0.075, (0.04, 0, 0), mats["armor"], knee, segments=8, rings=6)
-        K.cylinder(f"greave_{side}", 0.088, 0.07, -0.02, -SHIN + 0.02, mats["armor"], knee, segments=8)
-        K.cylinder(f"bootshaft_{side}", 0.082, 0.08, 0.06, -0.07, mats["leather"], ankle, segments=8)
-        K.box(f"boot_{side}", (0.27, 0.12, 0.13), (0.06, 0, -SOLE / 2.0), mats["leather"], ankle)
+        K.lathe(f"thigh_{side}", [(0.05, 0.112), (0.0, 0.118), (-0.12, 0.12), (-0.28, 0.105), (-0.42, 0.086),
+                                  (-0.50, 0.078)], mats["armor"], hip, offset_x=[0.0, 0.004, 0.012, 0.012, 0.004, 0.0])
+        K.sphere(f"kneecop_{side}", 0.085, (0.05, 0, 0), mats["steel"], knee, segments=8, rings=6)
+        K.box(f"kneewing_{side}", (0.05, 0.13, 0.10), (0.10, 0, 0.0), near["gold"], knee)
+        K.lathe(f"greave_{side}", [(0.0, 0.074), (-0.07, 0.086), (-0.17, 0.094), (-0.28, 0.084), (-0.38, 0.068),
+                                   (-0.47, 0.064)], mats["armor"], knee,
+                offset_x=[0.012, -0.006, -0.016, -0.012, -0.002, 0.004])
+        K.cylinder(f"bootshaft_{side}", 0.085, 0.082, 0.06, -0.07, mats["steel"], ankle, segments=8)
+        K.prism_xz(f"boot_{side}", K.soft_outline([(-0.09, 0.04), (0.05, 0.04), (0.16, -0.03), (0.30, -0.10),
+                                                   (0.31, -SOLE), (-0.09, -SOLE)], sharp=(4, 5)),
+                   -0.065, 0.065, mats["steel"], ankle)
 
     leg("n", -0.12, near)
     leg("f", 0.12, far)
@@ -164,15 +315,17 @@ def build_keeper():
     cape2 = rig.joint("cape2", cape1, (0, 0, -0.52))
     cape3 = rig.joint("cape3", cape2, (0, 0, -0.50))
     y0, y1 = -0.16, 0.30
-    K.prism_xz("cape_1", [(0.06, 0.06), (-0.07, 0.07), (-0.17, -0.22), (-0.21, -0.58), (0.0, -0.58), (0.04, -0.2)],
-               y0, y1, near["cape"], cape1)
+    K.prism_xz("cape_1", K.soft_outline([(0.06, 0.06), (-0.07, 0.08), (-0.17, -0.22), (-0.21, -0.60), (0.0, -0.60),
+                                          (0.04, -0.2)], sharp=(3, 4)), y0, y1, near["cape"], cape1)
     K.prism_xz("cape_2", [(0.0, 0.05), (-0.21, 0.05), (-0.27, -0.56), (0.02, -0.56)], y0, y1, near["cape"], cape2)
-    K.prism_xz("cape_3", [(0.02, 0.05), (-0.27, 0.05), (-0.31, -0.30), (-0.27, -0.44), (-0.21, -0.33),
-                          (-0.15, -0.52), (-0.09, -0.37), (-0.03, -0.47), (0.03, -0.30)],
-               y0, y1, near["cape"], cape3)
+    K.prism_xz("cape_3", K.soft_outline([(0.02, 0.05), (-0.27, 0.05), (-0.32, -0.30), (-0.28, -0.46), (-0.21, -0.34),
+                                          (-0.15, -0.54), (-0.09, -0.38), (-0.03, -0.48), (0.03, -0.30)],
+                                         sharp=(0, 1, 3, 5, 7)), y0, y1, near["cape"], cape3)
     K.box("collar_clasp", (0.06, 0.08, 0.06), (0.10, -0.24, 0.70), near["gold"], chest)
 
-    return rig, {"tip": tip, "shoulder": rig.joints["sh_n"], "hand": hand_n}
+    return rig, {"tip": tip, "shoulder": rig.joints["sh_n"], "hand": hand_n, "hand_f": hand_f,
+                 "sword_parts": sword_parts, "back_bow_parts": back_bow_parts, "hand_bow_parts": hand_bow_parts,
+                 "bow_top": bow_top, "bow_bottom": bow_bot, "flask_parts": flask_parts, "head": head_ref}
 
 
 def keeper_pose_fn(rig):
@@ -188,6 +341,10 @@ def keeper_pose_fn(rig):
                 a[f"ank_{side}"] = -(a[f"hip_{side}"] + a[f"knee_{side}"])
         if "blade" in a:  # ángulo absoluto de la hoja (respecto al cuerpo) → relativo a la mano
             a["sword"] = a.pop("blade") - (a.get("chest", 0.0) + a.get("sh_n", 0.0) + a.get("el_n", 0.0))
+        if "bow_abs" in a:  # arco: 0 = vertical
+            a["bow"] = a.pop("bow_abs") - (a.get("chest", 0.0) + a.get("sh_f", 0.0) + a.get("el_f", 0.0))
+        if "flask_abs" in a:  # frasco: hacia dónde mira el corcho
+            a["flask"] = a.pop("flask_abs") - (a.get("chest", 0.0) + a.get("sh_n", 0.0) + a.get("el_n", 0.0))
         dz = pose.get("dz", 0.0)
         if pose.get("ground", True):
             drop = max(leg_drop(a["hip_n"], a["knee_n"]), leg_drop(a["hip_f"], a["knee_f"]))
@@ -246,7 +403,9 @@ def keeper_animations():
         {"ground": False, "a": {"chest": -10, "neck": 4, "sh_n": 40, "el_n": 46, "blade": 20,
                                 "sh_f": 70, "el_f": 40,
                                 "hip_n": 72, "knee_n": -112, "hip_f": 42, "knee_f": -104,
-                                "cape1": -55, "cape2": -22, "cape3": -18}},
+                                # Capa en diagonal hacia atrás y abajo: con más ángulo queda horizontal a
+                                # la altura de la cabeza y parece despegada del cuerpo.
+                                "cape1": -28, "cape2": -10, "cape3": -4}},
     ]
     anims["jump"] = dict(poses=jump, fps=12, loop=False, durations=[0.05, 0.12, 0.12])
 
@@ -336,10 +495,111 @@ def keeper_animations():
                           "sh_f": 20, "el_f": 40, "hip_n": 30, "knee_n": -52, "hip_f": 18, "knee_f": -48,
                           "cape1": 10, "cape2": 4, "cape3": 4}},
     ])
+
+    # Shoot (0,32 s): tensa el arco, suelta en el 3.er frame (0,14 s, cuando PlayerShootState lanza la
+    # flecha) y lo baja. El brazo lejano sostiene el arco; el cercano tira de la cuerda hasta la mejilla.
+    archer = {"hip_n": 24, "knee_n": -22, "hip_f": -26, "knee_f": -14}
+    air_legs = {"hip_n": 44, "knee_n": -78, "hip_f": 8, "knee_f": -52, "ank_f": 20}
+
+    def shot(legs, ground=True, cape=(-6, -2, -2)):
+        def p(chest, neck, sh_n, el_n, sh_f, el_f, **extra):
+            a = {"chest": chest, "neck": neck, "sh_n": sh_n, "el_n": el_n, "sh_f": sh_f, "el_f": el_f,
+                 "bow_abs": 0.0, "cape1": cape[0], "cape2": cape[1], "cape3": cape[2]}
+            a.update(legs)
+            pose = {"a": a, "ground": ground}
+            pose.update(extra)
+            return pose
+        return [
+            p(2, 2, -40, 170, 92, 0),        # coloca la flecha y empieza a tensar
+            p(4, 4, -100, 195, 98, 0),       # tensión completa: la mano en la mejilla
+            p(4, 4, -118, 160, 98, -2),      # suelta: la mano sale hacia atrás, la cuerda vibra
+            p(-2, 2, -10, 40, 62, 12),       # baja el arco
+        ]
+
+    anims["shoot"] = dict(fps=12, loop=False, durations=[0.06, 0.08, 0.08, 0.10], poses=shot(archer))
+    anims["shoot_air"] = dict(fps=12, loop=False, durations=[0.06, 0.08, 0.08, 0.10],
+                              poses=shot(air_legs, ground=False, cape=(-40, -14, -10)))
+
+    # Drink (0,76 s): saca el frasco del cinturón, echa la cabeza atrás y bebe (cura a los 0,30 s,
+    # al empezar el 3.er frame), lo baja y lo guarda.
+    calm = {"hip_n": 12, "knee_n": -10, "hip_f": -12, "knee_f": -8}
+
+    def sip(chest, neck, sh_n, el_n, flask, sh_f=-14, el_f=24, cape=(-6, -2, -2)):
+        a = {"chest": chest, "neck": neck, "sh_n": sh_n, "el_n": el_n, "sh_f": sh_f, "el_f": el_f,
+             "flask_abs": flask, "cape1": cape[0], "cape2": cape[1], "cape3": cape[2]}
+        a.update(calm)
+        return {"a": a}
+
+    anims["drink"] = dict(fps=10, loop=False, durations=[0.10, 0.12, 0.16, 0.16, 0.12, 0.10], poses=[
+        sip(-8, 0, -12, 24, 0),            # mano al cinturón
+        sip(-2, 2, 40, 100, 180),          # sube el frasco, de pie
+        sip(6, 24, 85, 145, -40),          # bebe: cabeza atrás, frasco inclinado
+        sip(8, 28, 86, 148, -25, cape=(-9, -3, -3)),
+        sip(0, 6, 40, 92, 180),            # lo baja, ya vacío
+        sip(-4, 2, -8, 30, 0),             # lo guarda
+    ])
     return anims
 
 
-KEEPER_ORDER = ["idle", "run", "jump", "fall", "backdash", "airdash", "attack1", "attack2", "attack3", "hurt"]
+KEEPER_ORDER = ["idle", "run", "jump", "fall", "backdash", "airdash", "attack1", "attack2", "attack3", "hurt",
+                "shoot", "shoot_air", "drink"]
+
+
+def show_parts(parts, frames_visible, all_frames):
+    for obj in parts:
+        show_only_on(obj, frames_visible, all_frames)
+
+
+def bow_extras(scene, refs, specs, all_frames):
+    """Cuerda (dos tramos de las puntas a la mano o recta), flecha tensada y estela del disparo, por frame."""
+    string = K.flat_emissive("KP_string", KEEPER_COLORS["string"], 0.9)
+    shaft = K.toon_material("KP_arrow_shaft", "#B8925E", rim=0.4)
+    head = K.flat_emissive("KP_arrow_head", "#FFE7A0", 1.4)
+    fletch = K.toon_material("KP_fletch", KEEPER_COLORS["fletch"], rim=0.3)
+    trail = K.flat_emissive("KP_arrow_trail", "#FFDB8A", 1.2)
+    y = (-0.30, -0.29)  # delante del brazo lejano, detrás del cercano
+
+    def strip(name, p0, p1, half, mat, yy=y):
+        d = (p1 - p0)
+        n = Vector((-d.y, d.x)).normalized() * half
+        poly = [p0 + n, p1 + n, p1 - n, p0 - n]
+        return K.prism_xz(name, [(p.x, p.y) for p in poly], yy[0], yy[1], mat)
+
+    for anim in ("shoot", "shoot_air"):
+        frames = specs[anim]["frames"]
+        for i, f in enumerate(frames):
+            scene.frame_set(f)
+            top, bottom = world_xz(refs["bow_top"]), world_xz(refs["bow_bottom"])
+            hand = world_xz(refs["hand"])
+            objs = []
+            if i in (0, 1):  # cuerda tensada hasta la mano y flecha montada
+                nock = hand + Vector((0.02, 0.0))
+                objs.append(strip(f"str_{anim}_{i}_a", top, nock, 0.010, string))
+                objs.append(strip(f"str_{anim}_{i}_b", bottom, nock, 0.010, string))
+                grip = (top + bottom) * 0.5
+                d = (grip - nock).normalized()
+                tip = grip + d * 0.34
+                objs.append(strip(f"arr_{anim}_{i}", nock, tip, 0.016, shaft, (-0.31, -0.30)))
+                n = Vector((-d.y, d.x))
+                objs.append(K.prism_xz(f"arrh_{anim}_{i}", [(p.x, p.y) for p in (tip - n * 0.05, tip + d * 0.13, tip + n * 0.05)],
+                                       -0.32, -0.30, head))
+                tail = nock + d * 0.03
+                for side in (1, -1):
+                    pts = [tail, tail + d * 0.16, tail + d * 0.10 + n * side * 0.07, tail - d * 0.02 + n * side * 0.06]
+                    objs.append(K.prism_xz(f"arrf_{anim}_{i}_{side:+d}", [(p.x, p.y) for p in pts], -0.32, -0.30, fletch))
+            else:  # cuerda recta (vibra un poco al soltar)
+                wobble = Vector((0.03, 0.0)) if i == 2 else Vector((0.0, 0.0))
+                mid = (top + bottom) * 0.5 + wobble
+                objs.append(strip(f"str_{anim}_{i}_a", top, mid, 0.009, string))
+                objs.append(strip(f"str_{anim}_{i}_b", bottom, mid, 0.009, string))
+            if i == 2:  # la flecha ya salió: estela de luz por delante del arco
+                grip = (top + bottom) * 0.5
+                start, end = grip + Vector((0.25, 0.0)), grip + Vector((1.55, 0.0))
+                objs.append(K.prism_xz(f"trail_{anim}", [(start.x, start.y - 0.01), (end.x - 0.15, end.y - 0.05),
+                                                         (end.x, end.y), (end.x - 0.15, end.y + 0.05),
+                                                         (start.x, start.y + 0.01)], -0.33, -0.32, trail))
+            for obj in objs:
+                show_only_on(obj, [f], all_frames)
 
 
 def airdash_trails(frames, all_frames):
@@ -447,10 +707,42 @@ def generate_keeper(args):
     show_only_on(obj, [frames[1]], all_frames)
     airdash_trails(specs["airdash"]["frames"], all_frames)
 
+    # Qué se ve en cada animación: al disparar, el arco pasa de la espalda a la mano y la espada a la
+    # vaina; al beber, la espada también se guarda y aparece el frasco.
+    shoot_frames = specs["shoot"]["frames"] + specs["shoot_air"]["frames"]
+    drink_frames = specs["drink"]["frames"]
+    hands_busy = set(shoot_frames) | set(drink_frames)
+    show_parts(refs["sword_parts"], [f for f in all_frames if f not in hands_busy], all_frames)
+    show_parts(refs["back_bow_parts"], [f for f in all_frames if f not in shoot_frames], all_frames)
+    show_parts(refs["hand_bow_parts"], shoot_frames, all_frames)
+    show_parts(refs["flask_parts"], drink_frames[1:5], all_frames)
+    hilt = bpy.data.objects["sheathed_hilt"]
+    show_parts([hilt] + list(hilt.children), sorted(hands_busy), all_frames)
+    bow_extras(scene, refs, specs, all_frames)
+
     K.save_blend(os.path.join(K.SOURCE_DIR, "chr", "keeper.blend"))
     if not args.no_render:
         only = set(args.anims.split(",")) if args.anims else None
         K.render_timeline(R, scene, timeline, "chr_keeper", (192, 128), OUT_KEEPER, only=only)
+        if only is None or "portrait" in only:
+            render_keeper_portrait(scene, refs, specs["idle"]["frames"][0])
+
+
+PORTRAIT_CELL = 28  # px lógicos: cabeza y hombros para el retrato del HUD
+
+
+def render_keeper_portrait(scene, refs, frame):
+    """Retrato del HUD (chr_keeper_portrait): primer plano de la cabeza en la pose de reposo."""
+    scene.frame_set(frame)
+    head = world_xz(refs["head"])
+    if scene.camera is None:  # solo se pidió el retrato: la cámara aún no existe
+        R.configure_render(scene, PORTRAIT_CELL, PORTRAIT_CELL)
+        R.configure_camera(scene, PORTRAIT_CELL, PORTRAIT_CELL)
+    cam = scene.camera
+    cam.data.ortho_scale = PORTRAIT_CELL / 32.0
+    cam.location = (head.x + 0.15, -20.0, head.y + 0.02)
+    R.render_sheet(scene, "chr_keeper", "portrait", PORTRAIT_CELL, PORTRAIT_CELL, [frame], OUT_KEEPER, 1,
+                   normals=False, outline=True, extra_meta={"pivot": [0.5, 0.5], "loop": True}, configure=False)
 
 
 # ==================================================================================================
@@ -490,15 +782,17 @@ def build_sentinel():
     # Túnica: dos tramos con dobladillo roto; debajo no hay piernas, solo vacío.
     tunic1 = rig.joint("tunic1", core, (0, 0, 0.05))
     tunic2 = rig.joint("tunic2", tunic1, (0, 0, -0.48))
-    K.prism_xz("tunic_top", [(0.24, 0.02), (-0.24, 0.02), (-0.30, -0.52), (0.30, -0.52)], -0.26, 0.26,
-               near["tunic"], tunic1)
-    K.prism_xz("tunic_hem", [(0.30, 0.04), (-0.30, 0.04), (-0.36, -0.30), (-0.30, -0.42), (-0.22, -0.31),
-                             (-0.14, -0.46), (-0.04, -0.33), (0.05, -0.44), (0.14, -0.30), (0.22, -0.40),
-                             (0.32, -0.26)], -0.27, 0.27, near["tunic"], tunic2)
+    K.prism_xz("tunic_top", K.soft_outline([(0.24, 0.02), (-0.24, 0.02), (-0.29, -0.26), (-0.30, -0.52), (0.30, -0.52),
+                                             (0.28, -0.26)], sharp=(3, 4)), -0.26, 0.26, near["tunic"], tunic1)
+    K.prism_xz("tunic_hem", K.soft_outline([(0.30, 0.04), (-0.30, 0.04), (-0.36, -0.30), (-0.30, -0.44), (-0.22, -0.31),
+                                             (-0.14, -0.48), (-0.04, -0.33), (0.05, -0.46), (0.14, -0.30), (0.22, -0.42),
+                                             (0.32, -0.26)], sharp=(0, 1, 3, 5, 7, 9)), -0.27, 0.27, near["tunic"], tunic2)
     K.box("tunic_void", (0.46, 0.40, 0.10), (0, 0, -0.42), void, tunic2)
 
     # Coraza hueca: placas con el interior negro visible por el cuello.
-    K.box("cuirass", (0.46, 0.56, 0.56), (0.02, 0, 0.30), near["iron"], chest, taper=(1.12, 1.12))
+    K.lathe("cuirass", [(0.02, 0.20), (0.14, 0.215), (0.30, 0.25), (0.46, 0.275), (0.56, 0.27), (0.60, 0.22)],
+            near["iron"], chest, scale_xy=(0.86, 1.05), center_xy=(0.02, 0),
+            offset_x=[0.0, 0.01, 0.025, 0.035, 0.03, 0.015])
     K.box("plackart", (0.40, 0.50, 0.16), (0.02, 0, 0.0), near["iron"], chest, taper=(1.1, 1.05))
     K.box("belt", (0.42, 0.52, 0.06), (0.02, 0, -0.08), void, chest)
     K.cylinder("neck_void", 0.12, 0.14, 0.66, 0.56, void, chest, segments=8)
@@ -510,14 +804,43 @@ def build_sentinel():
     K.prism_xz("crest", [(0.08, 0.37), (-0.14, 0.41), (-0.19, 0.34), (-0.06, 0.36)], -0.03, 0.03,
                near["iron"], helm)
 
+    # Rediseño (v2): cuernos de hueso, corona de púas, ribetes de bronce, sello en la coraza,
+    # capa hecha jirones y estelas espectrales bajo la túnica (comparten el color del farol).
+    brass = K.toon_material("SN_brass", "#9A7A44", rim=0.4)
+    bone = K.toon_material("SN_bone", "#CFC3A6", rim=0.5)
+    bone_far = K.toon_material("SN_bone_far", "#CFC3A6", shade=0.7, rim=0.3)
+    horn = [(-0.04, 0.26), (0.06, 0.28), (0.02, 0.40), (-0.12, 0.54), (-0.30, 0.60), (-0.16, 0.48), (-0.08, 0.38)]
+    K.prism_xz("horn_n", horn, -0.20, -0.13, bone, helm)
+    K.prism_xz("horn_f", [(x - 0.03, z + 0.02) for x, z in horn], 0.13, 0.20, bone_far, helm)
+    for k, x in enumerate((-0.10, -0.02, 0.06)):
+        K.prism_xz(f"helm_spike_{k}", [(x - 0.03, 0.36), (x + 0.03, 0.36), (x, 0.47 - abs(k - 1) * 0.04)],
+                   -0.10, 0.10, near["iron"], helm)
+    K.box("helm_band", (0.36, 0.34, 0.04), (0.0, 0, 0.06), brass, helm, taper=(0.95, 0.95))
+    K.box("eye_glow_wide", (0.12, 0.03, 0.03), (0.09, -0.168, 0.20), eyes, helm)
+    K.box("cuirass_rim", (0.50, 0.60, 0.05), (0.02, 0, 0.56), brass, chest)
+    K.box("plackart_rim", (0.42, 0.52, 0.04), (0.02, 0, 0.08), brass, chest)
+    K.box("sigil_ring", (0.14, 0.02, 0.14), (0.06, -0.31, 0.32), brass, chest)
+    K.box("sigil_core", (0.07, 0.025, 0.07), (0.06, -0.312, 0.32), eyes, chest)
+    K.prism_xz("tatter_cape", [(-0.16, 0.56), (-0.30, 0.50), (-0.42, 0.00), (-0.50, -0.50), (-0.40, -0.40),
+                               (-0.36, -0.70), (-0.28, -0.46), (-0.20, -0.62), (-0.18, -0.10)],
+               0.05, 0.24, far["tunic"], chest)
+    K.box("tunic_trim", (0.62, 0.56, 0.04), (0, 0, -0.50), brass, tunic1)
+    K.prism_xz("wisps", [(-0.30, -0.36), (-0.22, -0.58), (-0.16, -0.44), (-0.06, -0.66), (0.02, -0.46),
+                         (0.12, -0.62), (0.18, -0.42), (0.28, -0.54), (0.30, -0.34)], -0.20, 0.20, flame, tunic2)
+
     # Brazos huecos: hombrera, brazal y guantelete flotan separados (no hay brazo dentro).
     def arm(side, y, m):
         sh = rig.joint(f"sh_{side}", chest, (0.0, y, 0.52))
         el = rig.joint(f"el_{side}", sh, (0, 0, -0.42))
         hand = rig.joint(f"hand_{side}", el, (0, 0, -0.40))
         K.sphere(f"pauldron_{side}", 0.19, (0, 0, 0.02), m["iron"], sh, scale=(1.15, 0.85, 0.8), cut_below=-0.05)
-        K.cylinder(f"rerebrace_{side}", 0.08, 0.075, -0.10, -0.36, m["iron"], sh, segments=8)
-        K.cylinder(f"vambrace_{side}", 0.075, 0.09, -0.05, -0.34, m["iron"], el, segments=8)
+        for k, dx in enumerate((-0.10, 0.04)):
+            K.prism_xz(f"pauldron_spike_{side}_{k}", [(dx - 0.04, 0.12), (dx + 0.04, 0.12), (dx - 0.02, 0.30 - k * 0.05)],
+                       -0.03, 0.03, m["iron"], sh)
+        K.lathe(f"rerebrace_{side}", [(-0.10, 0.085), (-0.18, 0.09), (-0.28, 0.08), (-0.36, 0.072)], m["iron"], sh,
+                offset_x=[0.0, 0.01, 0.006, 0.0])
+        K.lathe(f"vambrace_{side}", [(-0.05, 0.075), (-0.14, 0.085), (-0.26, 0.082), (-0.30, 0.09), (-0.34, 0.10)],
+                m["iron"], el, offset_x=[0.0, -0.008, -0.004, 0.0, 0.0])
         K.box(f"gauntlet_{side}", (0.13, 0.10, 0.14), (0.02, 0, -0.05), m["iron"], hand)
         K.box(f"claw_{side}", (0.05, 0.08, 0.10), (0.07, 0, -0.14), m["iron"], hand, taper=(0.4, 1.0))
         return hand
@@ -1044,25 +1367,47 @@ def build_specter(scene):
     hem1 = rig.joint("hem1", core, (0, 0, -0.10))
     hem2 = rig.joint("hem2", hem1, (0, 0, -0.55))
 
-    K.prism_xz("robe_torso", [(0.26, 0.64), (-0.26, 0.64), (-0.36, -0.12), (0.34, -0.12)], -0.26, 0.26, robe, chest)
-    K.prism_xz("robe_mid", [(0.34, 0.02), (-0.36, 0.02), (-0.44, -0.58), (0.40, -0.58)], -0.28, 0.28, robe, hem1)
-    K.prism_xz("robe_hem", [(0.40, 0.03), (-0.44, 0.03), (-0.52, -0.30), (-0.40, -0.62), (-0.30, -0.36),
-                            (-0.18, -0.74), (-0.06, -0.40), (0.06, -0.68), (0.18, -0.34), (0.30, -0.58),
-                            (0.46, -0.22)], -0.29, 0.29, robe, hem2)
+    K.prism_xz("robe_torso", K.soft_outline([(0.22, 0.64), (-0.24, 0.64), (-0.32, 0.30), (-0.36, -0.12), (0.34, -0.12),
+                                              (0.30, 0.30)], sharp=(3, 4)), -0.26, 0.26, robe, chest)
+    K.prism_xz("robe_mid", K.soft_outline([(0.34, 0.02), (-0.36, 0.02), (-0.42, -0.30), (-0.44, -0.58), (0.40, -0.58),
+                                            (0.38, -0.30)], sharp=(0, 1, 3, 4)), -0.28, 0.28, robe, hem1)
+    K.prism_xz("robe_hem", K.soft_outline([(0.40, 0.03), (-0.44, 0.03), (-0.52, -0.30), (-0.40, -0.62), (-0.30, -0.36),
+                                            (-0.18, -0.74), (-0.06, -0.40), (0.06, -0.68), (0.18, -0.34), (0.30, -0.58),
+                                            (0.46, -0.22)], sharp=(0, 1, 3, 5, 7, 9)), -0.29, 0.29, robe, hem2)
     K.box("hem_void", (0.6, 0.5, 0.08), (0, 0, -0.42), inner, hem2)
 
     K.sphere("hood", 0.27, (-0.02, 0, 0.14), robe, head, scale=(1.0, 0.95, 1.15))
-    K.prism_xz("hood_tip", [(-0.10, 0.38), (-0.38, 0.30), (-0.52, 0.0), (-0.20, 0.12)], -0.12, 0.12, robe, head)
+    K.prism_xz("hood_tip", K.soft_outline([(-0.10, 0.38), (-0.38, 0.30), (-0.52, 0.0), (-0.20, 0.12)], sharp=(2,)),
+               -0.12, 0.12, robe, head)
     K.sphere("face_void", 0.17, (0.16, 0, 0.10), inner, head, scale=(0.6, 1.0, 1.1))
     K.box("eye_n", (0.05, 0.04, 0.045), (0.27, -0.08, 0.15), eyes, head)
     K.box("eye_f", (0.05, 0.04, 0.045), (0.27, 0.06, 0.15), eyes, head)
+
+    # Rediseño (v2): cuello alto de erudito, runas que brillan en el borde de la túnica, cinturón de
+    # cuerda con llave y librito colgando, y una bruma espectral que sale de la capucha.
+    rune = K.flat_emissive("SL_rune", "#8FF0DC")
+    brass = K.toon_material("SL_brass", "#A88A4C", rim=0.4)
+    mist = K.toon_material("SL_mist", "#B8F4E4", emission_hex="#8FF0DC", emission=0.6, rim=0.2)
+    K.prism_xz("collar", [(0.10, 0.50), (0.22, 0.60), (0.16, 0.78), (0.0, 0.70), (-0.18, 0.80), (-0.28, 0.62),
+                          (-0.20, 0.50)], -0.27, 0.27, robe, chest)
+    K.box("rope_belt", (0.62, 0.56, 0.05), (0.0, 0, 0.02), brass, chest, taper=(0.95, 1.0))
+    K.box("belt_cord", (0.025, 0.025, 0.34), (0.20, -0.29, -0.16), brass, chest)
+    K.box("belt_key", (0.05, 0.03, 0.12), (0.20, -0.30, -0.36), brass, chest)
+    K.box("belt_tome", (0.14, 0.05, 0.18), (0.06, -0.31, -0.20), cover, chest)
+    K.box("belt_tome_pages", (0.11, 0.055, 0.15), (0.075, -0.31, -0.20), pages, chest)
+    for k in range(4):
+        K.box(f"rune_front_{k}", (0.04, 0.02, 0.07), (0.30 - k * 0.015, -0.29, 0.40 - k * 0.16), rune, chest)
+    K.prism_xz("hem_runes", [(0.40, -0.06), (-0.44, -0.06), (-0.44, -0.10), (0.40, -0.10)], -0.295, 0.295, rune, hem2)
+    K.prism_xz("hood_mist", [(0.20, 0.02), (0.30, -0.04), (0.26, -0.20), (0.20, -0.10), (0.14, -0.26), (0.10, -0.06)],
+               -0.10, 0.10, mist, head)
 
     def arm(side, y, mat):
         sh = rig.joint(f"sh_{side}", chest, (0.04, y, 0.50))
         el = rig.joint(f"el_{side}", sh, (0, 0, -0.34))
         hand = rig.joint(f"hand_{side}", el, (0, 0, -0.32))
-        K.cylinder(f"sleeve_u_{side}", 0.08, 0.10, 0.02, -0.34, mat, sh, segments=8)
-        K.cylinder(f"sleeve_l_{side}", 0.09, 0.16, 0.0, -0.30, mat, el, segments=8)
+        K.lathe(f"sleeve_u_{side}", [(0.02, 0.08), (-0.12, 0.085), (-0.26, 0.09), (-0.34, 0.10)], mat, sh)
+        K.lathe(f"sleeve_l_{side}", [(0.0, 0.09), (-0.10, 0.10), (-0.20, 0.13), (-0.28, 0.17), (-0.31, 0.18)], mat, el,
+                offset_x=[0.0, -0.01, -0.03, -0.05, -0.06])
         K.sphere(f"hand_{side}", 0.065, (0, 0, -0.04), skin, hand, segments=8, rings=6)
         return hand
 
@@ -1152,7 +1497,8 @@ def build_gargoyle(scene):
     head = rig.joint("head", chest, (0.20, 0, 0.82))
 
     K.box("faulds", (0.46, 0.58, 0.28), (0, 0, -0.08), near["armor"], pelvis, taper=(0.85, 0.9))
-    K.box("belly", (0.40, 0.52, 0.36), (0, 0, 0.16), near["stone"], chest, taper=(1.1, 1.05))
+    K.lathe("belly", [(-0.02, 0.21), (0.10, 0.22), (0.22, 0.23), (0.34, 0.25)], near["stone"], chest,
+            scale_xy=(0.92, 1.1), offset_x=[0.0, 0.015, 0.02, 0.01])
     K.box("cuirass", (0.54, 0.64, 0.52), (0.05, 0, 0.54), near["armor"], chest, taper=(1.15, 1.1), bevel=0.03)
     K.box("spine_ridge", (0.12, 0.20, 0.52), (-0.27, 0, 0.62), near["dark"], chest)
     for i in range(3):
@@ -1168,28 +1514,47 @@ def build_gargoyle(scene):
     K.prism_xz("horn_f", [(x - 0.04, z + 0.02) for x, z in horn], 0.10, 0.17, far["dark"], head)
     K.box("eye", (0.06, 0.04, 0.045), (0.24, -0.13, 0.17), eyes, head)
 
+    # Rediseño (v2): melena de púas, ribetes de bronce, grietas que brillan en la piedra del pecho,
+    # alas con membrana violeta oscuro (se distinguen de los huesos) y grilletes en las muñecas.
+    bronze = K.toon_material("GK_bronze", "#8C6E3E", rim=0.4)
+    membrane = K.toon_material("GK_membrane", "#4A3A62", rim=0.8)
+    membrane_far = K.toon_material("GK_membrane_far", "#4A3A62", shade=0.7, rim=0.5)
+    crack = K.flat_emissive("GK_crack", "#C59BFF")
+    for k in range(4):
+        K.prism_xz(f"mane_{k}", [(-0.06 - k * 0.07, 0.24 - k * 0.04), (0.0 - k * 0.07, 0.26 - k * 0.04),
+                                 (-0.20 - k * 0.08, 0.36 - k * 0.06)], -0.12, 0.12, near["dark"], head)
+    K.box("eye_glow", (0.10, 0.03, 0.03), (0.22, -0.135, 0.17), eyes, head)
+    K.box("cuirass_rim", (0.60, 0.70, 0.05), (0.05, 0, 0.78), bronze, chest, taper=(1.0, 1.0))
+    K.box("faulds_rim", (0.48, 0.60, 0.04), (0, 0, -0.21), bronze, pelvis)
+    for k, (x, z, w) in enumerate(((0.08, 0.20, 0.22), (0.02, 0.10, 0.14), (0.12, 0.28, 0.10))):
+        K.box(f"crack_{k}", (w, 0.02, 0.025), (x, -0.27, z), crack, chest)
+
     wing_outline = [(0.0, 0.0), (-0.10, 0.30), (-0.30, 0.86), (-0.62, 1.06), (-0.80, 0.72), (-0.70, 0.62),
                     (-0.84, 0.38), (-0.66, 0.30), (-0.72, 0.06), (-0.42, 0.02)]
     wings = {}
     for side, y, mset in (("n", 0.06, near), ("f", 0.30, far)):
         wing = rig.joint(f"wing_{side}", chest, (-0.22, y, 0.72))
-        K.prism_xz(f"wing_{side}", wing_outline, -0.02, 0.02, mset["dark"], wing)
+        K.prism_xz(f"wing_{side}", wing_outline, -0.02, 0.02, membrane if side == "n" else membrane_far, wing)
         for j, tip in enumerate(((-0.62, 1.06), (-0.84, 0.38), (-0.72, 0.06))):
             stroke(f"wing_bone_{side}_{j}", (0.0, 0.05), tip, 0.05, mset["stone"], wing, y=(-0.035, 0.035))
         wings[side] = wing
 
     tail = rig.joint("tail", pelvis, (-0.24, 0, -0.05))
-    K.prism_xz("tail", [(0.0, 0.06), (0.0, -0.06), (-0.40, -0.30), (-0.70, -0.58), (-0.86, -0.50),
-                        (-0.78, -0.70), (-0.64, -0.62), (-0.36, -0.22)], -0.05, 0.05, near["dark"], tail)
+    K.prism_xz("tail", K.soft_outline([(0.0, 0.06), (0.0, -0.06), (-0.40, -0.30), (-0.70, -0.58), (-0.86, -0.50),
+                                        (-0.78, -0.70), (-0.64, -0.62), (-0.36, -0.22)], sharp=(4, 5)),
+               -0.05, 0.05, near["dark"], tail)
 
     def arm(side, y, m):
         sh = rig.joint(f"sh_{side}", chest, (0.05, y, 0.66))
         el = rig.joint(f"el_{side}", sh, (0, 0, -0.42))
         hand = rig.joint(f"hand_{side}", el, (0, 0, -0.40))
         K.sphere(f"pauldron_{side}", 0.18, (0, 0, 0.02), m["armor"], sh, scale=(1.15, 0.9, 0.85), cut_below=-0.05)
-        K.cylinder(f"upper_{side}", 0.09, 0.08, -0.05, -0.42, m["stone"], sh, segments=8)
-        K.cylinder(f"fore_{side}", 0.08, 0.10, 0.0, -0.36, m["armor"], el, segments=8)
+        K.lathe(f"upper_{side}", [(-0.05, 0.10), (-0.14, 0.115), (-0.26, 0.11), (-0.36, 0.085), (-0.42, 0.08)],
+                m["stone"], sh, offset_x=[0.0, 0.02, 0.025, 0.01, 0.0])
+        K.lathe(f"fore_{side}", [(0.0, 0.085), (-0.08, 0.105), (-0.20, 0.10), (-0.30, 0.09), (-0.36, 0.105)],
+                m["armor"], el, offset_x=[0.0, -0.012, -0.008, 0.0, 0.0])
         K.box(f"fist_{side}", (0.15, 0.12, 0.14), (0.02, 0, -0.05), m["stone"], hand)
+        K.cylinder(f"shackle_{side}", 0.115, 0.115, -0.26, -0.33, bronze, el, segments=8)
         K.prism_xz(f"claws_{side}", [(0.06, -0.10), (0.16, -0.10), (0.14, -0.24), (0.10, -0.14), (0.06, -0.22)],
                    -0.04, 0.04, m["dark"], hand)
         return hand
@@ -1206,8 +1571,10 @@ def build_gargoyle(scene):
         hip = rig.joint(f"hip_{side}", pelvis, (0, y, 0))
         knee = rig.joint(f"knee_{side}", hip, (0, 0, -G_THIGH))
         ank = rig.joint(f"ank_{side}", knee, (0, 0, -G_SHIN))
-        K.cylinder(f"thigh_{side}", 0.12, 0.09, 0.0, -G_THIGH, m["stone"], hip, segments=8)
-        K.cylinder(f"shin_{side}", 0.09, 0.07, 0.0, -G_SHIN, m["armor"], knee, segments=8)
+        K.lathe(f"thigh_{side}", [(0.04, 0.13), (-0.08, 0.14), (-0.22, 0.13), (-0.38, 0.10), (-0.48, 0.09)],
+                m["stone"], hip, offset_x=[0.0, 0.012, 0.02, 0.01, 0.0])
+        K.lathe(f"shin_{side}", [(0.0, 0.09), (-0.10, 0.105), (-0.22, 0.10), (-0.36, 0.075), (-0.46, 0.07)],
+                m["armor"], knee, offset_x=[0.01, -0.015, -0.02, -0.006, 0.0])
         K.box(f"foot_{side}", (0.30, 0.14, 0.12), (0.06, 0, -G_SOLE / 2), m["stone"], ank)
         K.prism_xz(f"talon_{side}", [(0.20, -0.12), (0.30, -0.12), (0.34, -0.04)], -0.03, 0.03, m["dark"], ank)
 
@@ -1385,13 +1752,16 @@ def generate_archivist(args):
 # ==================================================================================================
 
 def build_echo(scene):
-    # Rediseño (v2): más contraste para leerla de un vistazo. Cabello índigo oscuro contra el vestido
-    # claro, cara con ojo y flequillo, chal azul, faja, lazo rojo de la promesa en el pelo y en la mano.
-    # El brillo es moderado: el aspecto espectral lo dan el rim y la luz del juego, no un lavado blanco.
+    # Rediseño (v3, damisela): vestido largo de princesa con cola y ribete dorado, corpiño con escote
+    # cuadrado, mangas acampanadas, diadema con gema, velo y melena hasta la cintura. Se conservan el
+    # lazo rojo de la promesa (pelo y mano) y el brillo espectral moderado (rim + emisión suave).
     dress = K.toon_material("EH_dress", "#E4ECFF", emission_hex="#DCE8FF", emission=0.22, rim=1.0)
     dress_shade = K.toon_material("EH_dress_shade", "#A8B8E8", emission_hex="#B8C8F4", emission=0.18, rim=0.8)
     dress_far = K.toon_material("EH_dress_far", "#B4C2EC", emission_hex="#B4C4F0", emission=0.12, shade=0.8, rim=0.5)
-    shawl = K.toon_material("EH_shawl", "#4F67B0", emission_hex="#6F88D8", emission=0.15, rim=0.7)
+    kirtle = K.toon_material("EH_kirtle", "#4F67B0", emission_hex="#6F88D8", emission=0.15, rim=0.7)
+    gold = K.toon_material("EH_gold", "#E8C468", emission_hex="#F4D888", emission=0.25, rim=0.3)
+    gem = K.toon_material("EH_gem", "#8FE3D0", emission_hex="#B8FFF0", emission=0.8, rim=0.2)
+    veil = K.toon_material("EH_veil", "#C8D4F4", emission_hex="#DCE6FF", emission=0.3, rim=1.0)
     skin = K.toon_material("EH_skin", "#F2E2DA", emission_hex="#FFF2EC", emission=0.15, rim=0.6)
     hair = K.toon_material("EH_hair", "#2C2858", emission_hex="#5A4FA8", emission=0.12, rim=0.9)
     eye = K.toon_material("EH_eye", "#1A1430", rim=0.0)
@@ -1402,43 +1772,81 @@ def build_echo(scene):
     core = rig.joint("core", root, (0, 0, 1.12))
     skirt1 = rig.joint("skirt1", core, (0, 0, 0.0))
     skirt2 = rig.joint("skirt2", skirt1, (0, 0, -0.55))
-    K.prism_xz("skirt_top", [(0.17, 0.02), (-0.17, 0.02), (-0.34, -0.56), (0.32, -0.56)], -0.22, 0.22, dress, skirt1)
-    K.prism_xz("skirt_hem", [(0.32, 0.02), (-0.34, 0.02), (-0.50, -0.40), (-0.38, -0.52), (-0.24, -0.44),
-                             (-0.08, -0.58), (0.06, -0.46), (0.22, -0.58), (0.38, -0.36)], -0.24, 0.24, dress_shade, skirt2)
+    # falda en campana: sobrefalda azul abierta por delante sobre la enagua clara
+    K.prism_xz("skirt_top", K.soft_outline([(0.15, 0.02), (-0.15, 0.02), (-0.30, -0.30), (-0.38, -0.56), (0.34, -0.56),
+                                             (0.26, -0.28)], sharp=(3, 4)), -0.23, 0.23, dress, skirt1)
+    K.prism_xz("overskirt", K.soft_outline([(0.06, 0.02), (-0.16, 0.02), (-0.32, -0.30), (-0.40, -0.56), (0.10, -0.56),
+                                             (0.07, -0.28)], sharp=(3, 4)), -0.25, 0.25, kirtle, skirt1)
+    K.prism_xz("overskirt_trim", [(0.06, 0.02), (0.09, 0.02), (0.14, -0.56), (0.10, -0.56)], -0.255, 0.255, gold, skirt1)
+    K.prism_xz("skirt_hem", K.soft_outline([(0.34, 0.02), (-0.38, 0.02), (-0.62, -0.46), (-0.46, -0.54), (-0.30, -0.50),
+                                             (-0.12, -0.58), (0.06, -0.54), (0.24, -0.58), (0.40, -0.40)], sharp=(0, 1)),
+               -0.25, 0.25, dress_shade, skirt2)
+    K.prism_xz("overskirt_hem", K.soft_outline([(0.10, 0.02), (-0.40, 0.02), (-0.66, -0.40), (-0.52, -0.46),
+                                                 (-0.34, -0.40), (-0.16, -0.48), (0.04, -0.40)], sharp=(0, 1)),
+               -0.27, 0.27, kirtle, skirt2)
+    K.prism_xz("hem_trim", [(0.04, -0.36), (-0.16, -0.44), (-0.34, -0.36), (-0.52, -0.42), (-0.66, -0.36),
+                            (-0.66, -0.40), (-0.52, -0.46), (-0.34, -0.40), (-0.16, -0.48), (0.04, -0.40)],
+               -0.275, 0.275, gold, skirt2)
     chest = rig.joint("chest", core, (0, 0, 0.02))
-    K.box("bodice", (0.26, 0.34, 0.50), (0.0, 0, 0.26), dress, chest, taper=(1.2, 1.1))
-    K.box("sash", (0.30, 0.37, 0.08), (0.0, 0, 0.05), shawl, chest)
-    K.prism_xz("shawl", [(0.16, 0.56), (0.02, 0.62), (-0.16, 0.56), (-0.22, 0.20), (-0.12, 0.14),
-                         (-0.04, 0.34), (0.10, 0.38), (0.18, 0.46)], -0.19, 0.19, shawl, chest)
+    body_xy = (0.78, 1.10)
+    bust_off = [0.0, 0.0, 0.01, 0.025, 0.02, 0.008]
+    K.lathe("bodice", [(0.0, 0.15), (0.12, 0.125), (0.24, 0.13), (0.34, 0.15), (0.43, 0.155), (0.44, 0.15)], kirtle,
+            chest, scale_xy=body_xy, offset_x=bust_off)
+    K.lathe("chemise", [(0.42, 0.152), (0.48, 0.15), (0.52, 0.13), (0.54, 0.08)], dress, chest, scale_xy=body_xy,
+            offset_x=[0.02, 0.012, 0.006, 0.0])
+    K.lathe("neckline", [(0.425, 0.162), (0.445, 0.162)], gold, chest, scale_xy=body_xy, offset_x=[0.021, 0.02])
+    K.lathe("girdle", [(0.03, 0.158), (0.075, 0.15)], gold, chest, scale_xy=(0.80, 1.12))
+    K.box("girdle_tail", (0.03, 0.03, 0.42), (0.15, -0.12, -0.17), gold, chest)
+    K.box("girdle_jewel", (0.04, 0.04, 0.04), (0.15, -0.12, -0.39), gem, chest)
     head = rig.joint("head", chest, (0.02, 0, 0.62))
-    K.cylinder("neck", 0.05, 0.05, 0.08, -0.08, skin, head, segments=6)
+    K.lathe("neck", [(-0.08, 0.055), (0.0, 0.048), (0.08, 0.05)], skin, head)
+    K.prism_xz("profile", K.soft_outline([(0.10, 0.20), (0.155, 0.16), (0.175, 0.12), (0.15, 0.105), (0.155, 0.06),
+                                           (0.12, 0.02), (0.06, 0.02)], iterations=1), -0.10, 0.10, skin, head)
     K.sphere("head", 0.14, (0.02, 0, 0.16), skin, head, scale=(0.95, 0.9, 1.08))
     K.sphere("hair_cap", 0.155, (-0.03, 0, 0.21), hair, head, scale=(1.0, 0.95, 0.95))
-    K.prism_xz("fringe", [(-0.02, 0.36), (0.14, 0.30), (0.17, 0.18), (0.10, 0.22), (0.04, 0.17), (-0.04, 0.24)],
-               -0.14, 0.14, hair, head)
+    K.prism_xz("fringe", K.soft_outline([(-0.02, 0.36), (0.14, 0.30), (0.17, 0.18), (0.10, 0.22), (0.04, 0.17),
+                                          (-0.04, 0.24)], sharp=(2, 4)), -0.14, 0.14, hair, head)
     K.box("eye", (0.035, 0.02, 0.045), (0.11, -0.125, 0.15), eye, head)
+    K.box("lash", (0.05, 0.02, 0.012), (0.115, -0.127, 0.178), eye, head)
     K.box("blush", (0.04, 0.02, 0.02), (0.09, -0.12, 0.09), ribbon, head)
+    K.box("lips", (0.025, 0.02, 0.015), (0.135, -0.11, 0.065), ribbon, head)
+    # diadema dorada con gema y velo que cae por la espalda
+    K.cylinder("circlet", 0.162, 0.162, 0.30, 0.27, gold, head, segments=12, center_xy=(-0.02, 0), scale_xy=(1.0, 0.95))
+    K.prism_xz("circlet_peak", [(0.08, 0.29), (0.13, 0.29), (0.105, 0.36)], -0.16, 0.16, gold, head)
+    K.box("circlet_gem", (0.035, 0.33, 0.035), (0.105, 0, 0.305), gem, head)
+    K.prism_xz("veil", [(-0.06, 0.34), (-0.16, 0.30), (-0.26, 0.10), (-0.30, -0.22), (-0.24, -0.40), (-0.18, -0.20),
+                        (-0.12, 0.10), (-0.04, 0.26)], 0.05, 0.17, veil, head)
     bow = K.empty("bow", head, (-0.14, -0.10, 0.28))
     K.prism_xz("bow_l", [(0.0, 0.0), (-0.09, 0.07), (-0.09, -0.06)], -0.02, 0.02, ribbon, bow)
     K.prism_xz("bow_r", [(0.0, 0.0), (0.07, 0.08), (0.08, -0.04)], -0.02, 0.02, ribbon, bow)
     K.prism_xz("bow_tail", [(-0.01, 0.0), (0.02, 0.0), (-0.02, -0.16), (-0.06, -0.14)], -0.02, 0.02, ribbon, bow)
     hair1 = rig.joint("hair1", head, (-0.10, 0, 0.18))
-    hair2 = rig.joint("hair2", hair1, (0, 0, -0.40))
-    K.prism_xz("hair_long", [(0.05, 0.08), (-0.12, 0.05), (-0.18, -0.42), (0.02, -0.42)], -0.13, 0.13, hair, hair1)
-    K.prism_xz("hair_tip", [(0.02, 0.02), (-0.18, 0.02), (-0.27, -0.32), (-0.13, -0.24), (-0.06, -0.36)],
+    hair2 = rig.joint("hair2", hair1, (0, 0, -0.48))
+    K.prism_xz("hair_long", K.soft_outline([(0.05, 0.08), (-0.12, 0.05), (-0.20, -0.24), (-0.16, -0.50), (0.04, -0.50),
+                                             (0.0, -0.20)], sharp=(3, 4)), -0.13, 0.13, hair, hair1)
+    K.prism_xz("hair_tip", K.soft_outline([(0.04, 0.02), (-0.16, 0.02), (-0.24, -0.20), (-0.20, -0.42), (-0.12, -0.30),
+                                            (-0.06, -0.46), (0.0, -0.30), (0.06, -0.20)], sharp=(3, 5)),
                -0.12, 0.12, hair, hair2)
 
-    def arm(side, y, sleeve, hand_mat):
+    def arm(side, y, sleeve, hand_mat, cuff):
         sh = rig.joint(f"sh_{side}", chest, (0.0, y, 0.48))
         el = rig.joint(f"el_{side}", sh, (0, 0, -0.28))
         hand = rig.joint(f"hand_{side}", el, (0, 0, -0.26))
-        K.cylinder(f"upper_{side}", 0.055, 0.045, 0.0, -0.28, sleeve, sh, segments=6)
-        K.cylinder(f"fore_{side}", 0.04, 0.035, 0.0, -0.26, hand_mat, el, segments=6)
-        K.sphere(f"hand_{side}", 0.045, (0, 0, -0.03), hand_mat, hand, segments=6, rings=4)
+        K.sphere(f"puff_{side}", 0.08, (0.0, 0, -0.02), sleeve, sh, segments=8, rings=6, scale=(1.0, 0.9, 1.1))
+        K.lathe(f"upper_{side}", [(0.0, 0.056), (-0.10, 0.054), (-0.22, 0.045), (-0.28, 0.042)], sleeve, sh,
+                offset_x=[0.0, 0.006, 0.003, 0.0])
+        K.lathe(f"fore_{side}", [(0.0, 0.043), (-0.08, 0.042), (-0.18, 0.033), (-0.22, 0.03)], sleeve, el)
+        # manga acampanada: se abre en el antebrazo y cuelga por detrás
+        K.prism_xz(f"bell_{side}", K.soft_outline([(0.05, -0.08), (-0.05, -0.08), (-0.16, -0.36), (-0.04, -0.30),
+                                                    (0.06, -0.22)], sharp=(2,)), -0.05, 0.05, cuff, el)
+        # mano fina con dedos juntos y pulgar
+        K.sphere(f"hand_{side}", 0.04, (0, 0, -0.025), hand_mat, hand, segments=8, rings=6, scale=(0.9, 0.7, 1.0))
+        K.box(f"fingers_{side}", (0.045, 0.04, 0.07), (0.01, 0, -0.075), hand_mat, hand, bevel=0.012)
+        K.box(f"thumb_{side}", (0.025, 0.02, 0.04), (0.035, -0.02, -0.035), hand_mat, hand, bevel=0.006)
         return hand
 
-    hand_n = arm("n", -0.17, shawl, skin)
-    arm("f", 0.17, dress_far, dress_far)
+    hand_n = arm("n", -0.17, dress, skin, kirtle)
+    arm("f", 0.17, dress_far, dress_far, dress_far)
     rib1 = rig.joint("rib1", hand_n, (0.0, -0.04, -0.05))
     rib2 = rig.joint("rib2", rib1, (0, 0, -0.30))
     K.prism_xz("ribbon_1", [(-0.035, 0.02), (0.035, 0.02), (0.045, -0.30), (-0.025, -0.30)], -0.01, 0.01, ribbon, rib1)
@@ -1615,6 +2023,73 @@ def generate_items(args):
               item_anims("shard"), extra_meta=CENTER_PIVOT)
 
 
+COIN_CELL = (32, 32)
+
+
+def build_coin(scene):
+    """Moneda de Memoria: disco de oro con un ojo grabado; gira sobre su eje vertical."""
+    gold = K.toon_material("CN_gold", "#E8C468", emission_hex="#FFE7A0", emission=0.35, rim=0.8)
+    dark = K.toon_material("CN_engrave", "#9A7430", rim=0.2)
+    shine = K.flat_emissive("CN_shine", "#FFF6D8")
+    cz = center_z(COIN_CELL[1])
+    root = K.empty("COIN_ROOT", location=(0, 0, cz))
+    spin = K.empty("spin", root)
+    face = K.empty("face", spin)
+    face.rotation_euler = (math.radians(90), 0, 0)  # el cilindro (eje Z) pasa a mirar a la cámara (eje Y)
+    K.cylinder("disc", 0.25, 0.25, 0.035, -0.035, gold, face, segments=20)
+    K.cylinder("rim_in", 0.19, 0.19, 0.045, 0.025, dark, face, segments=20)
+    K.cylinder("rim_core", 0.16, 0.16, 0.05, 0.03, gold, face, segments=20)
+    K.box("eye_slit", (0.16, 0.02, 0.04), (0, -0.06, 0), dark, spin)
+    K.sphere("eye_pupil", 0.035, (0, -0.06, 0), dark, spin, segments=8, rings=6)
+    glint = K.box("glint", (0.04, 0.01, 0.10), (-0.10, -0.07, 0.08), shine, spin)
+
+    def state(frame, s):
+        key_obj(root, frame, loc=(0, 0, cz + s.get("bob", 0.0)))
+        key_obj(spin, frame, rot=(0, 0, s.get("turn", 0.0)))
+        key_obj(glint, frame, visible=s.get("glint", False))
+    return {"pose_fn": prop_pose_fn(state)}
+
+
+def coin_anims(_ctx):
+    px = 1.0 / 32.0
+    poses = []
+    for i in range(6):
+        poses.append({"turn": i * 30.0, "bob": px * math.sin(i / 6 * 2 * math.pi), "glint": i in (0, 5)})
+    return [("idle", dict(poses=poses, fps=10, loop=True))]
+
+
+ARROW_CELL = (48, 16)
+
+
+def build_lightarrow(scene):
+    """Flecha de Luz (proyectil del arco): astil claro, punta dorada que brilla y plumas blancas."""
+    shaft = K.toon_material("LA_shaft", "#D8B77E", emission_hex="#FFE7A0", emission=0.35, rim=0.5)
+    head = K.flat_emissive("LA_head", "#FFE7A0", 1.5)
+    core = K.flat_emissive("LA_core", "#FFFFFF", 1.0)
+    fletch = K.toon_material("LA_fletch", KEEPER_COLORS["fletch"], emission_hex="#FFFFFF", emission=0.25, rim=0.3)
+    root = K.empty("ARROW_ROOT", location=(0, 0, center_z(ARROW_CELL[1])))
+    K.box("shaft", (1.0, 0.03, 0.035), (-0.08, 0, 0), shaft, root)
+    K.prism_xz("head", [(0.42, -0.09), (0.66, 0.0), (0.42, 0.09), (0.46, 0.0)], -0.03, 0.03, head, root)
+    K.prism_xz("head_core", [(0.47, -0.03), (0.60, 0.0), (0.47, 0.03)], -0.04, -0.035, core, root)
+    for side in (1, -1):
+        K.prism_xz(f"fletch_{side:+d}", [(-0.58, 0.0), (-0.36, 0.0), (-0.46, side * 0.11), (-0.64, side * 0.11)],
+                   -0.02, 0.02, fletch, root)
+    glow = K.prism_xz("glow", [(-0.60, -0.025), (0.40, -0.05), (0.40, 0.05), (-0.60, 0.025)], 0.05, 0.06,
+                      K.flat_emissive("LA_glow", "#FFDB8A", 0.8), root)
+
+    def state(frame, s):
+        key_obj(glow, frame, scale=(1.0, 1.0, s.get("glow", 1.0)))
+    return {"pose_fn": prop_pose_fn(state)}
+
+
+def generate_loot(args):
+    run_asset(args, "itm_coin", "prp/itm_coin.blend", COIN_CELL, OUT_ITEMS, build_coin, coin_anims,
+              extra_meta=CENTER_PIVOT)
+    run_asset(args, "fx_lightarrow", "fx/lightarrow.blend", ARROW_CELL, OUT_FX, build_lightarrow,
+              lambda _c: [("idle", dict(poses=[{"glow": 1.0}, {"glow": 1.6}], fps=16, loop=True))],
+              extra_meta=CENTER_PIVOT)
+
+
 def generate_amulet(args):
     run_asset(args, "itm_inkamulet", "prp/itm_inkamulet.blend", ITEM_CELL, OUT_ITEMS, build_inkamulet,
               item_anims("amulet"), extra_meta=CENTER_PIVOT)
@@ -1773,12 +2248,14 @@ def build_boss(scene):
     for k, (x, y) in enumerate(((-0.5, 0.2), (0.0, -0.3), (0.45, 0.15), (-0.2, 0.4), (0.3, -0.1))):
         t1 = rig.joint(f"tail{k}a", core, (x * 0.7, y, -0.15))
         t2 = rig.joint(f"tail{k}b", t1, (0, 0, -0.85))
-        K.prism_xz(f"tendril_{k}a", [(-0.24, 0.05), (0.24, 0.05), (0.17, -0.90), (-0.17, -0.90)], -0.2, 0.2, ink, t1)
-        K.prism_xz(f"tendril_{k}b", [(-0.17, 0.03), (0.17, 0.03), (0.06, -0.80), (0.0, -1.05), (-0.08, -0.70)],
-                   -0.16, 0.16, ink, t2)
+        K.prism_xz(f"tendril_{k}a", K.soft_outline([(-0.24, 0.05), (0.24, 0.05), (0.21, -0.45), (0.17, -0.90),
+                                                     (-0.17, -0.90), (-0.21, -0.45)], sharp=(3, 4)), -0.2, 0.2, ink, t1)
+        K.prism_xz(f"tendril_{k}b", K.soft_outline([(-0.17, 0.03), (0.17, 0.03), (0.06, -0.80), (0.0, -1.05),
+                                                     (-0.08, -0.70)], sharp=(0, 1, 3)), -0.16, 0.16, ink, t2)
 
-    K.box("abdomen", (0.9, 1.0, 0.8), (0, 0, 0.25), shadow, chest, taper=(1.25, 1.15))
-    K.box("ribcage", (1.2, 1.25, 1.1), (0.05, 0, 1.15), shadow, chest, taper=(1.15, 1.1), bevel=0.05)
+    K.lathe("abdomen", [(-0.15, 0.42), (0.10, 0.40), (0.40, 0.45), (0.66, 0.54)], shadow, chest, scale_xy=(0.95, 1.1))
+    K.lathe("ribcage", [(0.60, 0.55), (0.85, 0.63), (1.15, 0.69), (1.45, 0.71), (1.65, 0.63), (1.76, 0.48)], shadow,
+            chest, scale_xy=(0.92, 0.92), center_xy=(0.05, 0), offset_x=[0.0, 0.03, 0.06, 0.06, 0.04, 0.02])
     for i in range(4):
         z = 0.78 + i * 0.24
         rib = K.box(f"rib_{i}", (0.95 - i * 0.08, 0.05, 0.07), (0.05, -0.66, z), bone, chest)
@@ -1806,13 +2283,34 @@ def build_boss(scene):
     K.prism_xz("teeth_low", [(-0.12, 0.00), (0.30, 0.00), (0.28, 0.10), (0.24, 0.02), (0.20, 0.10), (0.16, 0.02),
                              (0.12, 0.10), (0.08, 0.02)], -0.18, 0.18, bone, jaw)
 
+    # Rediseño (v2): corona de hueso sobre el cráneo, manto hecho jirones a la espalda, púas a lo largo
+    # de la columna, ojos más grandes y runas violetas que laten en los brazos.
+    for k in range(5):
+        x = -0.18 + k * 0.10
+        K.prism_xz(f"crown_{k}", [(x - 0.05, 0.56), (x + 0.05, 0.56), (x, 0.80 - abs(k - 2) * 0.07)],
+                   -0.22, 0.22, bone, neck)
+    K.box("crown_band", (0.62, 0.50, 0.08), (0.10, 0, 0.56), iron, neck, taper=(0.95, 0.95))
+    K.box("eye_n_glow", (0.20, 0.04, 0.05), (0.38, -0.31, 0.34), eyes, neck)
+    K.prism_xz("mantle", [(-0.30, 1.70), (-0.70, 1.60), (-1.00, 0.80), (-1.10, -0.40), (-0.90, -0.20),
+                          (-0.86, -0.70), (-0.66, -0.30), (-0.56, -0.80), (-0.40, -0.20), (-0.30, 0.60)],
+               0.30, 0.70, shadow_far, chest)
+    K.prism_xz("mantle_trim", [(-0.30, 1.70), (-0.70, 1.60), (-0.72, 1.52), (-0.32, 1.62)], 0.29, 0.71, sigil, chest)
+    for k in range(4):
+        z = 0.70 + k * 0.30
+        K.prism_xz(f"spine_{k}", [(-0.62, z), (-0.62, z + 0.14), (-0.92 + k * 0.03, z + 0.20)], -0.06, 0.06, bone, chest)
+
     def arm(side, y, mat, claw_mat):
         sh = rig.joint(f"sh_{side}", chest, (0.1, y, 1.50))
         el = rig.joint(f"el_{side}", sh, (0, 0, -1.25))
         hand = rig.joint(f"hand_{side}", el, (0, 0, -1.15))
-        K.cylinder(f"upper_{side}", 0.24, 0.20, 0.0, -1.25, mat, sh, segments=10)
-        K.cylinder(f"fore_{side}", 0.20, 0.27, 0.0, -1.15, ink, el, segments=10)
+        K.lathe(f"upper_{side}", [(0.05, 0.25), (-0.25, 0.28), (-0.60, 0.27), (-0.95, 0.22), (-1.25, 0.20)], mat, sh,
+                offset_x=[0.0, 0.04, 0.05, 0.02, 0.0])
+        K.lathe(f"fore_{side}", [(0.0, 0.21), (-0.25, 0.25), (-0.60, 0.24), (-0.95, 0.24), (-1.15, 0.28)], ink, el,
+                offset_x=[0.0, -0.03, -0.02, 0.0, 0.0])
         K.cylinder(f"cuff_{side}", 0.29, 0.29, -0.55, -0.80, iron, el, segments=10)
+        for k in range(3):
+            K.box(f"arm_rune_{side}_{k}", (0.10, 0.03, 0.05), (0.06, -0.25 if side == "n" else 0.25, -0.20 - k * 0.12),
+                  sigil, el)
         K.box(f"palm_{side}", (0.38, 0.30, 0.30), (0.04, 0, -0.10), mat, hand)
         for j, dx in enumerate((-0.10, 0.04, 0.17)):
             K.prism_xz(f"claw_{side}_{j}", [(dx - 0.05, -0.20), (dx + 0.05, -0.20), (dx + 0.16, -0.62)],
@@ -1957,12 +2455,13 @@ GENERATORS = {
     "keeper": generate_keeper, "sentinel": generate_sentinel, "tome": generate_tome,
     "seal": generate_seal, "specter": generate_specter, "gargoyle": generate_gargoyle,
     "archivist": generate_archivist, "echo": generate_echo, "items": generate_items,
-    "props": generate_props, "boss": generate_boss, "amulet": generate_amulet,
+    "props": generate_props, "boss": generate_boss, "amulet": generate_amulet, "loot": generate_loot,
 }
 
 
 def main():
     args = parse_args()
+    R.PIXEL_SCALE = max(1, args.scale)
     targets = [t.strip() for t in args.only.split(",") if t.strip()]
     for target in targets:
         print(f"[KOM] === {target} ===")

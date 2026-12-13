@@ -1,13 +1,14 @@
 {
   "asset": "prp_cursedtome",
   "animation": "purified",
-  "cell_w": 96,
-  "cell_h": 96,
+  "cell_w": 288,
+  "cell_h": 288,
   "frames": 6,
   "columns": 6,
   "rows": 1,
   "fps": 10,
-  "ppu": 32,
+  "ppu": 96,
+  "pixel_scale": 3,
   "pivot": [
     0.5,
     0.083333

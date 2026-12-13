@@ -118,7 +118,8 @@ namespace KeeperOfMemories.EditorTools
         {
             Sprite[] frames = SheetFrames(asset, anim);
             Sprite first = frames.Length > 0 ? frames[0] : null;
-            Vector2 size = first != null ? first.rect.size * scale : new Vector2(64f, 64f);
+            // El tamaño se mide en píxeles lógicos (32 por unidad): una hoja a 3× de detalle no sale 3× más grande.
+            Vector2 size = first != null ? first.rect.size * scale * (WorldPpu / first.pixelsPerUnit) : new Vector2(64f, 64f);
             RectTransform rect = Rect(name, parent, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0f), position, size);
             Image image = Img(rect, first, color);
             var flipbook = rect.gameObject.AddComponent<UISpriteFlipbook>();

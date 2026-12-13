@@ -28,14 +28,18 @@ Metroidvania 2D gótico de acción y aventura. Proyecto final de **Graficación*
 | Planear* | Mantener Saltar al caer | Mantener A |
 | Atacar (combo de 3 golpes) | J / Clic izquierdo | X |
 | Backdash / Air Dash* | Shift izquierdo / L | RB / RT |
-| Pluma de Luz (disparo a distancia; Arriba/Abajo apunta) | I / Clic derecho | B |
-| Ascensión del Guardián (con la Resonancia llena) | Q / O | LB / LT |
-| Interactuar (velas, NPC) | E | Y |
+| Arco: Flecha de Luz (disparo a distancia; Arriba/Abajo apunta) | I / Clic derecho | B |
+| Beber poción (en el suelo, +50 PV) | R | LT |
+| Ascensión del Guardián (con la Resonancia llena) | Q / O | LB |
+| Interactuar (velas, NPC) · comprar poción en una vela encendida | E | Y |
+| Inventario | Tab | Select |
 | Pausa | Esc | Start |
 
 \* Se desbloquea al recuperar recuerdos de los Libros Malditos.
 
-**Ascensión del Guardián:** la barra de Resonancia (bajo los objetos del HUD) se llena golpeando y derrotando enemigos, y de golpe al purificar un recuerdo. Llena, Q transforma al Guardián durante 15 s: forma dorada más grande, daño ×1,5, ataques y movimiento más rápidos, mitad de daño recibido, onda de luz al despertar y la Pluma de Luz dispara tres plumas que atraviesan enemigos.
+**Ascensión del Guardián:** la barra de Resonancia (bajo los objetos del HUD) se llena golpeando y derrotando enemigos, y de golpe al purificar un recuerdo. Llena, Q transforma al Guardián durante 15 s: forma dorada más grande, daño ×1,5, ataques y movimiento más rápidos, mitad de daño recibido, onda de luz al despertar y el arco dispara tres Flechas de Luz en abanico que atraviesan enemigos.
+
+**Pociones, dinero e inventario:** los Frascos de Éter del mapa y algunos enemigos sueltan pociones que se guardan (máximo 5) y se beben con R; el Guardián se detiene, destapa el frasco y bebe (se puede cancelar saltando antes del trago y no se gasta). Los enemigos sueltan monedas que vuelan hacia ti; en cualquier vela encendida puedes comprar una poción por 30 monedas con E. Tab abre el inventario: pociones, monedas, objetos especiales, recuerdos y armas (espada y arco), con su descripción.
 
 ## Flujo del juego
 

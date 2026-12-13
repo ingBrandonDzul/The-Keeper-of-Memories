@@ -1,13 +1,14 @@
 {
   "asset": "itm_clockshard",
   "animation": "idle",
-  "cell_w": 64,
-  "cell_h": 64,
+  "cell_w": 192,
+  "cell_h": 192,
   "frames": 6,
   "columns": 6,
   "rows": 1,
   "fps": 8,
-  "ppu": 32,
+  "ppu": 96,
+  "pixel_scale": 3,
   "pivot": [
     0.5,
     0.5

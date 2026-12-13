@@ -13,8 +13,9 @@ using UnityEngine.InputSystem;
 namespace KeeperOfMemories.UI
 {
     /// <summary>
-    /// Pausa con Esc / Start: Continuar o volver al menú principal. Muestra el inventario (objetos con su
-    /// efecto acumulado, recuerdos, puntaje y dificultad), que se rellena cada vez que se abre.
+    /// Pausa con Esc / Start: Continuar o volver al menú principal. Muestra un resumen del inventario
+    /// (objetos con su efecto acumulado, pociones, monedas, recuerdos, puntaje y dificultad), que se
+    /// rellena cada vez que se abre. El inventario completo, con casillas, se abre con Tab.
     /// </summary>
     [RequireComponent(typeof(CanvasGroup))]
     public class PauseMenuUI : MonoBehaviour
@@ -42,7 +43,7 @@ namespace KeeperOfMemories.UI
 
         private void Update()
         {
-            if (!PausePressed() || SceneFlow.IsTransitioning || GameOverScreenUI.IsOpen) return;
+            if (!PausePressed() || SceneFlow.IsTransitioning || GameOverScreenUI.IsOpen || InventoryScreenUI.BlocksPause) return;
             if (_open) Close();
             else if (!TimeScaleController.IsPaused) Open();
         }
@@ -90,6 +91,9 @@ namespace KeeperOfMemories.UI
                 $"vel. de ataque x{PlayerProgress.AttackSpeedMultiplier:0.00}");
             Row(sb, "Amuletos de Tinta", PlayerProgress.InkAmulets,
                 $"daño x{PlayerProgress.DamageMultiplier:0.00}");
+            Row(sb, "Pociones de Éter", PlayerProgress.Potions,
+                $"+{PlayerProgress.PotionHeal} PV c/u · R para beber");
+            sb.Append("Monedas<pos=46%>").Append(PlayerProgress.Coins).Append('\n');
             if (MemoryManager.HasInstance)
                 sb.Append("Recuerdos<pos=46%>")
                   .Append(MemoryManager.Instance.RecoveredRequiredCount).Append('/')

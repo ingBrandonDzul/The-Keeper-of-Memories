@@ -10,6 +10,12 @@ namespace KeeperOfMemories.Core
         public Sprite mote;
         public Sprite[] leaves = Array.Empty<Sprite>();
         public Sprite inkBolt;
+        [Tooltip("Flecha de Luz (proyectil del arco), frames de la hoja fx_lightarrow_idle.")]
+        public Sprite[] lightArrow = Array.Empty<Sprite>();
+        [Tooltip("Moneda de Memoria girando (itm_coin_idle).")]
+        public Sprite[] coin = Array.Empty<Sprite>();
+        [Tooltip("Poción de Éter flotando (itm_etherflask_idle): botín de los enemigos.")]
+        public Sprite[] potion = Array.Empty<Sprite>();
         [Tooltip("Material sin iluminación para partículas que brillan (Sprite-Unlit-Default).")]
         public Material unlitMaterial;
 

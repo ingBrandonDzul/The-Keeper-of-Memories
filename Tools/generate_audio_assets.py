@@ -25,7 +25,8 @@ SFX:
   rugido/transformación del jefe, daño recibido, muerte de enemigo, disparo de tinta, checkpoint,
   apertura de sello, portal, clic y hover de UI, tecla de máquina de escribir, pasos de bota (4),
   pisada pesada de armadura, choques de espada (3), cortes alternos (2), tajo pesado,
-  corte ascendente, picada, onda de choque, planeo, zarpazo del jefe, Pluma de Luz y Ascensión.
+  corte ascendente, picada, onda de choque, planeo, zarpazo del jefe, Pluma de Luz y Ascensión,
+  arco (tensar y disparar la Flecha de Luz), moneda y trago de poción.
 Voz (síntesis de formantes, ver voice()):
   vox_attack_1..3, vox_attack_heavy, vox_jump, vox_dash, vox_hurt_1..2, vox_death,
   vox_transform                                                                 (el Guardián)
@@ -988,6 +989,52 @@ def sfx_light_shot():
     return finalize(buf, 0.75)
 
 
+def sfx_bow_draw():
+    """Arco que se tensa: crujido de madera (ruido filtrado que sube) y la cuerda que se estira."""
+    buf = buffer(0.35)
+    svf_noise_sweep(buf, 0.0, 0.22, 500.0, 1400.0, q=2.5, amp=0.25, attack=0.12, shape=1.0)
+    sweep_tone(buf, 0.02, 0.2, 140.0, 190.0, TABLES["sine"], amp=0.12, attack=0.1, curve=1.0)
+    buf = reverb(buf, mix=0.15)
+    return finalize(buf, 0.6)
+
+
+def sfx_bow_shot():
+    """Flecha de Luz: chasquido grave de la cuerda (cae de tono), silbido del aire y destello dorado."""
+    buf = buffer(0.55)
+    sweep_tone(buf, 0.0, 0.16, 240.0, 95.0, TABLES["sine"], amp=0.55, attack=0.001, curve=0.6, decay=0.08)
+    noise_burst(buf, 0.0, 0.05, amp=0.35, decay=0.02, lowpass=0.6)
+    svf_noise_sweep(buf, 0.02, 0.28, 6000.0, 1800.0, q=0.7, amp=0.35, attack=0.01, shape=1.6)
+    for i, note in enumerate(("B6", "E7")):
+        osc_note(buf, 0.03 + i * 0.03, 0.08, midi(n(note)), TABLES["bell"], amp=0.07, attack=0.001, decay=0.12,
+                 release=0.1)
+    buf = reverb(buf, mix=0.18)
+    return finalize(buf, 0.8)
+
+
+def sfx_coin():
+    """Moneda: dos campanitas agudas (quinta justa), como una moneda que tintinea."""
+    buf = buffer(0.5)
+    osc_note(buf, 0.0, 0.08, midi(n("B6")), TABLES["bell"], amp=0.22, attack=0.001, decay=0.1, release=0.08)
+    osc_note(buf, 0.06, 0.22, midi(n("E7")), TABLES["bell"], amp=0.22, attack=0.001, decay=0.25, release=0.15)
+    buf = reverb(buf, mix=0.2)
+    return finalize(buf, 0.7)
+
+
+def sfx_potion_drink():
+    """Beber: tres tragos (tonos graves que suben con burbujeo) y un brillo curativo al final."""
+    buf = buffer(0.9)
+    for i in range(3):
+        t = i * 0.13
+        sweep_tone(buf, t, 0.09, 160.0 + i * 15, 320.0 + i * 20, TABLES["sine"], amp=0.35, attack=0.01, curve=1.4,
+                   decay=0.06)
+        svf_noise_sweep(buf, t + 0.02, 0.06, 900.0, 2200.0, q=3.0, amp=0.12, attack=0.01, shape=1.0)
+    for i, note in enumerate(("E5", "A5", "C#6")):
+        osc_note(buf, 0.42 + i * 0.05, 0.3, midi(n(note)), TABLES["bell"], amp=0.1, attack=0.005, decay=0.3,
+                 release=0.25)
+    buf = reverb(buf, mix=0.25)
+    return finalize(buf, 0.75)
+
+
 def sfx_transform_burst():
     """Ascensión: subida de coro y ruido, estallido grave y acorde mayor brillante."""
     buf = buffer(2.8)
@@ -1285,6 +1332,8 @@ SFX = {
     "sfx_slash_heavy": sfx_slash_heavy, "sfx_rising_slash": sfx_rising_slash, "sfx_plunge": sfx_plunge,
     "sfx_shockwave": sfx_shockwave, "sfx_glide": sfx_glide, "sfx_boss_slash": sfx_boss_slash,
     "sfx_light_shot": sfx_light_shot, "sfx_transform": sfx_transform_burst, "sfx_transform_end": sfx_transform_end,
+    "sfx_bow_draw": sfx_bow_draw, "sfx_bow_shot": sfx_bow_shot, "sfx_coin": sfx_coin,
+    "sfx_potion_drink": sfx_potion_drink,
 }
 
 VOICE = {

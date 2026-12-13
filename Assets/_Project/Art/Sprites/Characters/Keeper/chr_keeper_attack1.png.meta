@@ -60,7 +60,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 32
+  spritePixelsToUnits: 96
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
@@ -129,8 +129,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 192
-        height: 128
+        width: 576
+        height: 384
       alignment: 9
       pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -149,10 +149,10 @@ TextureImporter:
       name: chr_keeper_attack1_1
       rect:
         serializedVersion: 2
-        x: 192
+        x: 576
         y: 0
-        width: 192
-        height: 128
+        width: 576
+        height: 384
       alignment: 9
       pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,10 +171,10 @@ TextureImporter:
       name: chr_keeper_attack1_2
       rect:
         serializedVersion: 2
-        x: 384
+        x: 1152
         y: 0
-        width: 192
-        height: 128
+        width: 576
+        height: 384
       alignment: 9
       pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -193,10 +193,10 @@ TextureImporter:
       name: chr_keeper_attack1_3
       rect:
         serializedVersion: 2
-        x: 576
+        x: 1728
         y: 0
-        width: 192
-        height: 128
+        width: 576
+        height: 384
       alignment: 9
       pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}

@@ -168,6 +168,9 @@ namespace KeeperOfMemories.EditorTools
             { "ui_button_pressed", new Vector4(18, 8, 18, 8) },
             { "ui_panel_frame", new Vector4(10, 10, 10, 10) },
             { "ui_hud_frame", new Vector4(6, 6, 6, 6) },
+            { "ui_portrait_frame", new Vector4(10, 10, 10, 10) },
+            { "ui_slot", new Vector4(8, 8, 8, 8) },
+            { "ui_slot_selected", new Vector4(8, 8, 8, 8) },
         };
 
         /// <summary>Sprites de UI: un sprite por textura, 100 PPU (1 px = 1 unidad del canvas 640×360), Point.</summary>
@@ -368,6 +371,10 @@ namespace KeeperOfMemories.EditorTools
                 Sfx(Audio.Sfx.SwordClang3, "sfx_sword_clang_3", 0.6f, 0.05f, 0.04f),
                 Sfx(Audio.Sfx.SwordSlash2, "sfx_sword_slash_2", 0.7f, 0.08f),
                 Sfx(Audio.Sfx.SwordSlash3, "sfx_sword_slash_3", 0.7f, 0.08f),
+                Sfx(Audio.Sfx.BowDraw, "sfx_bow_draw", 0.5f, 0.06f, 0.05f),
+                Sfx(Audio.Sfx.BowShot, "sfx_bow_shot", 0.75f, 0.06f, 0.05f),
+                Sfx(Audio.Sfx.Coin, "sfx_coin", 0.55f, 0.08f, 0.04f),
+                Sfx(Audio.Sfx.PotionDrink, "sfx_potion_drink", 0.8f, 0.03f, 0.3f),
             };
             int missing = library.music.Count(m => m.clip == null) + library.sfx.Count(s => s.clip == null);
             if (missing > 0) Debug.LogWarning($"[KeeperGameBuilder] {missing} clips de audio sin encontrar: ejecuta Tools/generate_audio_assets.py.");
@@ -387,6 +394,9 @@ namespace KeeperOfMemories.EditorTools
             library.mote = LoadSprite($"{SpritesRoot}/FX/fx_mote.png");
             library.leaves = new[] { LoadSprite($"{SpritesRoot}/FX/fx_leaf_a.png"), LoadSprite($"{SpritesRoot}/FX/fx_leaf_b.png") };
             library.inkBolt = SheetFrame("fx_inkbolt", "idle");
+            library.lightArrow = SheetFrames("fx_lightarrow", "idle");
+            library.coin = SheetFrames("itm_coin", "idle");
+            library.potion = SheetFrames("itm_etherflask", "idle");
             library.unlitMaterial = AssetDatabase.LoadAssetAtPath<Material>(UnlitMaterialPath);
             EditorUtility.SetDirty(library);
         }
@@ -410,6 +420,7 @@ namespace KeeperOfMemories.EditorTools
             StateController("itm_etherflask", "EtherFlask", "idle");
             StateController("itm_clockshard", "ClockShard", "idle");
             StateController("itm_inkamulet", "InkAmulet", "idle");
+            StateController("itm_coin", "Coin", "idle");
             StateController("prp_checkpoint", "Checkpoint", "unlit", "lit");
             StateController("fx_inkbolt", "InkBolt", "idle");
             StateController("fx_orbitbook", "OrbitBook", "idle");

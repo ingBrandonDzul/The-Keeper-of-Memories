@@ -102,6 +102,10 @@ namespace KeeperOfMemories.Player
         public PlayerAbilities Abilities { get; private set; }
         public PlayerCombat Combat { get; private set; }
         public Health Health { get; private set; }
+        /// <summary>Arco: el estado de disparo le pide la flecha en el frame de soltar.</summary>
+        public PlayerRangedAttack RangedAttack { get; private set; }
+        /// <summary>Bolsa de pociones: el estado de beber le pide la curación al tragar.</summary>
+        public PlayerPotionUser Potions { get; private set; }
 
         // --- Tuning (solo lectura para los estados) ---
         public MovementSettings Movement => movement;
@@ -155,6 +159,8 @@ namespace KeeperOfMemories.Player
         public PlayerAirAttackState AirAttackState { get; private set; }
         public PlayerHurtState HurtState { get; private set; }
         public PlayerDeadState DeadState { get; private set; }
+        public PlayerShootState ShootState { get; private set; }
+        public PlayerDrinkState DrinkState { get; private set; }
 
         // --- Eventos para animación, audio y FX ---
         public event Action Jumped;
@@ -188,9 +194,14 @@ namespace KeeperOfMemories.Player
             AirAttackState = new PlayerAirAttackState(this);
             HurtState = new PlayerHurtState(this);
             DeadState = new PlayerDeadState(this);
+            ShootState = new PlayerShootState(this);
+            DrinkState = new PlayerDrinkState(this);
 
-            // Arma a distancia y transformación: se añaden solas, sin tocar el prefab ni las escenas.
-            if (GetComponent<PlayerRangedAttack>() == null) gameObject.AddComponent<PlayerRangedAttack>();
+            // Arco, pociones y transformación: se añaden solos, sin tocar el prefab ni las escenas.
+            RangedAttack = GetComponent<PlayerRangedAttack>();
+            if (RangedAttack == null) RangedAttack = gameObject.AddComponent<PlayerRangedAttack>();
+            Potions = GetComponent<PlayerPotionUser>();
+            if (Potions == null) Potions = gameObject.AddComponent<PlayerPotionUser>();
             if (GetComponent<PlayerTransformation>() == null) gameObject.AddComponent<PlayerTransformation>();
         }
 

@@ -7,10 +7,11 @@ using UnityEngine.Rendering.Universal;
 namespace KeeperOfMemories.Player
 {
     /// <summary>
-    /// Pluma de Luz: el proyectil del Guardián. Se crea por código (sin prefab).
-    /// Trayectoria: traslación lineal p(t) = p0 + d·v·t. El sprite se orienta con R(θ), θ = atan2(d),
-    /// y "late" con una escala senoidal S(1 + a·sin ωt, 1 − a·sin ωt). Para no atravesar enemigos a 18 u/s
-    /// cada tick se barre el segmento recorrido con un CircleCast.
+    /// Flecha de Luz: el proyectil del arco del Guardián. Se crea por código (sin prefab).
+    /// Trayectoria: traslación lineal p(t) = p0 + d·v·t. El sprite (fx_lightarrow, de FxLibrary) se orienta
+    /// con R(θ), θ = atan2(d), alterna sus dos frames de brillo y "vibra" con una escala senoidal leve
+    /// S(1 + a·sin ωt, 1 − a·sin ωt). Para no atravesar enemigos a 20 u/s cada tick se barre el segmento
+    /// recorrido con un CircleCast. (El nombre de la clase se conserva de cuando era la Pluma de Luz.)
     /// </summary>
     public class LightQuillProjectile : MonoBehaviour
     {
@@ -33,13 +34,14 @@ namespace KeeperOfMemories.Player
         private SpriteRenderer _renderer;
         private Vector3 _baseScale;
         private float _trailTimer;
+        private Sprite[] _frames;
 
-        /// <summary>Crea y dispara una pluma.</summary>
+        /// <summary>Crea y dispara una flecha.</summary>
         /// <param name="pierce">Cuántos enemigos atraviesa (0 = se deshace en el primero).</param>
         public static LightQuillProjectile Fire(GameObject owner, Vector2 origin, Vector2 direction, int damage, float speed,
                                                 float lifetime, int pierce, LayerMask ground, float size = 1f)
         {
-            var go = new GameObject("Light Quill");
+            var go = new GameObject("Light Arrow");
             go.transform.position = origin;
             var quill = go.AddComponent<LightQuillProjectile>();
             quill.Init(owner, direction, damage, speed, lifetime, pierce, ground, size);
@@ -59,7 +61,10 @@ namespace KeeperOfMemories.Player
             _targets = new ContactFilter2D { useTriggers = true };
 
             _renderer = gameObject.AddComponent<SpriteRenderer>();
-            _renderer.sprite = QuillSprite();
+            FxLibrary arrowLibrary = FxLibrary.Instance;
+            _frames = arrowLibrary != null && arrowLibrary.lightArrow != null && arrowLibrary.lightArrow.Length > 0
+                ? arrowLibrary.lightArrow : null;
+            _renderer.sprite = _frames != null ? _frames[0] : QuillSprite();
             _renderer.color = Color.white;
             _renderer.sortingLayerName = "FX";
             _renderer.sortingOrder = 30;
@@ -108,7 +113,7 @@ namespace KeeperOfMemories.Player
             Vector2 from = transform.position;
             float distance = _speed * dt;
 
-            // Escenario: la pluma se deshace contra el suelo y las paredes.
+            // Escenario: la flecha se deshace contra el suelo y las paredes.
             RaycastHit2D wall = Physics2D.CircleCast(from, 0.12f, _direction, distance, _ground);
             float travel = wall.collider != null && !wall.collider.isTrigger ? wall.distance : distance;
 
@@ -124,8 +129,9 @@ namespace KeeperOfMemories.Player
                 return;
             }
 
-            // Aleteo: escala anisótropa senoidal sobre el eje de la pluma.
-            float flutter = 0.12f * Mathf.Sin(_age * 40f);
+            // Vibración: escala anisótropa senoidal leve sobre el eje de la flecha, y brillo alterno.
+            float flutter = (_frames != null ? 0.04f : 0.12f) * Mathf.Sin(_age * 40f);
+            if (_frames != null && _frames.Length > 1) _renderer.sprite = _frames[(int)(_age * 16f) % _frames.Length];
             transform.localScale = new Vector3(_baseScale.x * (1f + flutter), _baseScale.y * (1f - flutter), 1f);
 
             _trailTimer -= dt;

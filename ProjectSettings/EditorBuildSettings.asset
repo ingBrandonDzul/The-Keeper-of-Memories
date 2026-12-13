@@ -13,7 +13,7 @@ EditorBuildSettings:
     guid: e5324021072e3f34ab587c7edef6c1e3
   - enabled: 1
     path: Assets/_Project/Scenes/Castle_Demo.unity
-    guid: dd2750923f4236f48a68d3f61ef4c0b2
+    guid: 72c6157b4e315594cbf3a5512b49dec3
   - enabled: 1
     path: Assets/_Project/Scenes/Level2_ClockworkScriptorium.unity
     guid: 147ed11f0c5e0204cba3ab06cb7dc779

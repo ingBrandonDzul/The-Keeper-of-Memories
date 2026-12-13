@@ -1,13 +1,14 @@
 {
   "asset": "fx_inkbolt",
   "animation": "idle",
-  "cell_w": 48,
-  "cell_h": 48,
+  "cell_w": 144,
+  "cell_h": 144,
   "frames": 4,
   "columns": 4,
   "rows": 1,
   "fps": 12,
-  "ppu": 32,
+  "ppu": 96,
+  "pixel_scale": 3,
   "pivot": [
     0.5,
     0.5

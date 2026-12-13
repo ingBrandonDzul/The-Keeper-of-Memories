@@ -8,14 +8,22 @@ using UnityEngine;
 namespace KeeperOfMemories.Gameplay
 {
     /// <summary>
-    /// Progreso de la partida que no son recuerdos: objetos recogidos, punto de control y bonificaciones.
-    /// Estático (sobrevive a los cambios de escena) y se aplica al jugador cada vez que aparece.
+    /// Progreso de la partida que no son recuerdos: objetos recogidos, inventario (pociones y monedas),
+    /// punto de control y bonificaciones. Estático (sobrevive a los cambios de escena) y se aplica al
+    /// jugador cada vez que aparece.
     /// </summary>
     public static class PlayerProgress
     {
         public const int HealthPerLostPage = 20;
         public const float AttackSpeedPerClockShard = 0.15f;
         public const float DamagePerInkAmulet = 0.25f;
+        /// <summary>Pociones de Éter que caben en la bolsa.</summary>
+        public const int MaxPotions = 5;
+        /// <summary>PV que cura cada poción.</summary>
+        public const int PotionHeal = 50;
+        /// <summary>Precio de una poción en las velas encendidas.</summary>
+        public const int PotionPrice = 30;
+        public const int MaxCoins = 9999;
 
         private static readonly HashSet<string> CollectedIds = new HashSet<string>();
         private static readonly HashSet<string> LitCheckpoints = new HashSet<string>();
@@ -26,6 +34,11 @@ namespace KeeperOfMemories.Gameplay
         public static float AttackSpeedMultiplier => 1f + ClockShards * AttackSpeedPerClockShard;
         public static int InkAmulets { get; private set; }
         public static float DamageMultiplier => 1f + InkAmulets * DamagePerInkAmulet;
+        /// <summary>Pociones de Éter en la bolsa (se beben con R / LT).</summary>
+        public static int Potions { get; private set; }
+        /// <summary>Monedas de Memoria (sueltan los enemigos; se gastan en pociones).</summary>
+        public static int Coins { get; private set; }
+        public static bool PotionsFull => Potions >= MaxPotions;
 
         public static bool HasCheckpoint { get; private set; }
         public static string CheckpointScene { get; private set; }
@@ -57,6 +70,8 @@ namespace KeeperOfMemories.Gameplay
             LostPages = 0;
             ClockShards = 0;
             InkAmulets = 0;
+            Potions = 1; // empieza con una poción para enseñar el sistema
+            Coins = 0;
             HasCheckpoint = false;
             CheckpointScene = null;
             CheckpointId = null;
@@ -98,6 +113,40 @@ namespace KeeperOfMemories.Gameplay
             InkAmulets++;
             ApplyToCurrentPlayer();
             Changed?.Invoke();
+        }
+
+        /// <summary>Guarda una poción en la bolsa. Devuelve false si está llena.</summary>
+        public static bool AddPotion()
+        {
+            if (PotionsFull) return false;
+            Potions++;
+            Changed?.Invoke();
+            return true;
+        }
+
+        /// <summary>Gasta una poción (al tragarla). Devuelve false si no quedaba ninguna.</summary>
+        public static bool ConsumePotion()
+        {
+            if (Potions <= 0) return false;
+            Potions--;
+            Changed?.Invoke();
+            return true;
+        }
+
+        public static void AddCoins(int amount)
+        {
+            if (amount <= 0) return;
+            Coins = Mathf.Min(MaxCoins, Coins + amount);
+            Changed?.Invoke();
+        }
+
+        /// <summary>Paga si alcanza. Devuelve false (sin cobrar) si no hay monedas suficientes.</summary>
+        public static bool TrySpendCoins(int amount)
+        {
+            if (amount < 0 || Coins < amount) return false;
+            Coins -= amount;
+            Changed?.Invoke();
+            return true;
         }
 
         public static bool IsCheckpointLit(string id) => LitCheckpoints.Contains(id);

@@ -39,7 +39,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2379866853042135514}
-  - {fileID: 13730046745628863}
+  - {fileID: 680710328885197584}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &7269077564517652061
@@ -195,6 +195,76 @@ MonoBehaviour:
     knockback: {x: 7, y: 3.5}
     hitStop: 0.1
     lungeSpeed: 4
+  airComboSteps:
+  - name: "Tajo A\xE9reo"
+    damage: 11
+    startup: 0.05
+    active: 0.08
+    recovery: 0.14
+    comboLinkDelay: 0.04
+    hitboxOffset: {x: 1.1, y: 1.2}
+    hitboxSize: {x: 2, y: 1.5}
+    knockback: {x: 3, y: 3}
+    hitStop: 0.05
+    lungeSpeed: 0
+  - name: "Rev\xE9s A\xE9reo"
+    damage: 12
+    startup: 0.05
+    active: 0.08
+    recovery: 0.16
+    comboLinkDelay: 0.04
+    hitboxOffset: {x: 1, y: 1}
+    hitboxSize: {x: 2, y: 1.7}
+    knockback: {x: 3.5, y: 3.5}
+    hitStop: 0.06
+    lungeSpeed: 0
+  - name: "Giro del Guardi\xE1n"
+    damage: 16
+    startup: 0.06
+    active: 0.22
+    recovery: 0.18
+    comboLinkDelay: 0.04
+    hitboxOffset: {x: 0, y: 1.2}
+    hitboxSize: {x: 3.4, y: 2.8}
+    knockback: {x: 6, y: 4}
+    hitStop: 0.08
+    lungeSpeed: 0
+  risingSlash:
+    name: Corte Ascendente
+    damage: 15
+    startup: 0.05
+    active: 0.12
+    recovery: 0.18
+    comboLinkDelay: 0.04
+    hitboxOffset: {x: 0.4, y: 2.6}
+    hitboxSize: {x: 2.4, y: 2.2}
+    knockback: {x: 1.5, y: 9}
+    hitStop: 0.07
+    lungeSpeed: 0
+  plungeStrike:
+    name: Picada de Tinta
+    damage: 18
+    startup: 0.08
+    active: 0.6
+    recovery: 0
+    comboLinkDelay: 0.04
+    hitboxOffset: {x: 0.2, y: -0.1}
+    hitboxSize: {x: 1.8, y: 1.6}
+    knockback: {x: 2, y: -2}
+    hitStop: 0.08
+    lungeSpeed: 0
+  plungeShockwave:
+    name: Onda de Tinta
+    damage: 12
+    startup: 0
+    active: 0.08
+    recovery: 0.22
+    comboLinkDelay: 0.04
+    hitboxOffset: {x: 0, y: 0.5}
+    hitboxSize: {x: 5, y: 1.2}
+    knockback: {x: 6, y: 4}
+    hitStop: 0.06
+    lungeSpeed: 0
   hittableLayers:
     serializedVersion: 2
     m_Bits: 257
@@ -277,129 +347,6 @@ MonoBehaviour:
   animator: {fileID: 0}
   blinkRenderers: []
   blinkInterval: 0.06
---- !u!1 &4938125105695482344
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 13730046745628863}
-  - component: {fileID: 7354376608749200903}
-  - component: {fileID: 8862482641518885577}
-  m_Layer: 0
-  m_Name: Aura Light
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &13730046745628863
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4938125105695482344}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.25, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7373174603661065308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7354376608749200903
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4938125105695482344}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
-  m_ComponentVersion: 4
-  m_LightType: 3
-  m_BlendStyleIndex: 0
-  m_Light2DProvider:
-    rid: -2
-  m_SelectionSources:
-    rid: 611543059318702099
-  m_FalloffIntensity: 0.75
-  m_Color: {r: 0.9019608, g: 0.8627451, b: 0.7529412, a: 1}
-  m_Intensity: 0.55
-  m_LightVolumeIntensity: 1
-  m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 1611445d00000000e65ca722e1a8804636c89a783289fc4f6b4c2259i
-  m_LightCookieSprite: {fileID: 0}
-  m_DeprecatedPointLightCookieSprite: {fileID: 0}
-  m_LightOrder: 0
-  m_AlphaBlendOnOverlap: 0
-  m_OverlapOperation: 0
-  m_NormalMapDistance: 0.6
-  m_NormalMapQuality: 1
-  m_UseNormalMap: 0
-  m_ShadowsEnabled: 1
-  m_ShadowIntensity: 0.75
-  m_ShadowSoftness: 0.3
-  m_ShadowSoftnessFalloffIntensity: 0.5
-  m_ShadowVolumeIntensityEnabled: 0
-  m_ShadowVolumeIntensity: 0.75
-  m_RenderingLayersMask:
-    serializedVersion: 0
-    m_Bits: 1
-  m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
-  m_PointLightInnerAngle: 360
-  m_PointLightOuterAngle: 360
-  m_PointLightInnerRadius: 0.6
-  m_PointLightOuterRadius: 3.2
-  m_ShapeLightParametricSides: 5
-  m_ShapeLightParametricAngleOffset: 0
-  m_ShapeLightParametricRadius: 1
-  m_ShapeLightFalloffSize: 0.5
-  m_ShapeLightFalloffOffset: {x: 0, y: 0}
-  m_ShapePath:
-  - {x: -0.5, y: -0.5, z: 0}
-  - {x: 0.5, y: -0.5, z: 0}
-  - {x: 0.5, y: 0.5, z: 0}
-  - {x: -0.5, y: 0.5, z: 0}
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
-    - rid: 611543059318702099
-      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
-      data:
-        m_SelectedHashCode: 3
-        m_SelectedSource:
-          rid: -2
-        m_Provider2DCache:
-          rid: -2
---- !u!114 &8862482641518885577
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4938125105695482344}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19b9f45a2ac9f7841930d016cbced0ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::KeeperOfMemories.Gameplay.PlayerAuraLight
-  baseIntensity: 0.55
-  breathAmplitude: 0.08
-  breathFrequency: 0.35
-  baseRadius: 3.2
-  flashIntensity: 1.6
-  flashDecay: 2.5
 --- !u!1 &6906492151462202588
 GameObject:
   m_ObjectHideFlags: 0
@@ -515,6 +462,131 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &7664661493212965896
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 680710328885197584}
+  - component: {fileID: 2029668682792540616}
+  - component: {fileID: 5372755135679599278}
+  m_Layer: 0
+  m_Name: Aura Light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &680710328885197584
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7664661493212965896}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.25, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7373174603661065308}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2029668682792540616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7664661493212965896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 4
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_Light2DProvider:
+    rid: -2
+  m_SelectionSources:
+    rid: 611543171356164116
+  m_FalloffIntensity: 0.75
+  m_Color: {r: 0.9019608, g: 0.8627451, b: 0.7529412, a: 1}
+  m_Intensity: 0.55
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 1611445d00000000e65ca722e1a8804636c89a783289fc4f6b4c2259i
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 0.6
+  m_NormalMapQuality: 1
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_LocalBounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0.6
+  m_PointLightOuterRadius: 3.2
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 611543171356164116
+      type: {class: Light2DProviderSources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
+      data:
+        m_SelectedHashCode: 3
+        m_SelectedSource:
+          rid: -2
+        m_Provider2DCache:
+          rid: -2
+--- !u!114 &5372755135679599278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7664661493212965896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19b9f45a2ac9f7841930d016cbced0ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KeeperOfMemories.Gameplay.PlayerAuraLight
+  baseIntensity: 0.55
+  breathAmplitude: 0.08
+  breathFrequency: 0.35
+  baseRadius: 3.2
+  flashIntensity: 1.6
+  flashDecay: 2.5
+  ascensionColor: {r: 1, g: 0.8, b: 0.4, a: 1}
+  ascensionIntensity: 1.1
 --- !u!1 &7935548998558487558
 GameObject:
   m_ObjectHideFlags: 0

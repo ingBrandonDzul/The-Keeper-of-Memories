@@ -73,6 +73,8 @@ namespace KeeperOfMemories.EditorTools
             public int columns;
             public int rows;
             public int fps;
+            /// <summary>Píxeles reales por unidad (32 × pixel_scale). 0 en hojas antiguas = 32.</summary>
+            public int ppu;
             public float[] pivot;
             public bool normals;
             public bool loop;
@@ -242,7 +244,7 @@ namespace KeeperOfMemories.EditorTools
                     var rect = new Rect(column * meta.cell_w, sheetHeight - (row + 1) * meta.cell_h, meta.cell_w, meta.cell_h);
                     rects.Add(($"{baseName}_{i}", rect, pivot));
                 }
-                ImportSpriteTexture(pngPath, rects, normal);
+                ImportSpriteTexture(pngPath, rects, normal, meta.ppu > 0 ? meta.ppu : PixelsPerUnit);
                 result[baseName] = new Sheet { Meta = meta, Frames = LoadSprites(pngPath, rects.Select(r => r.Item1)) };
             }
             return result;
@@ -293,12 +295,15 @@ namespace KeeperOfMemories.EditorTools
         }
 
         /// <summary>Sprite Multiple con los rectángulos dados (bottom-left, en píxeles) y el normal map.</summary>
-        private static void ImportSpriteTexture(string path, IList<(string name, Rect rect, Vector2 pivot)> sprites, Texture2D normalMap)
+        /// <param name="ppu">Píxeles por unidad de la textura: 32 en el arte base, 96 en los personajes a 3× de
+        /// detalle (el sprite mide lo mismo en el mundo, con el triple de píxeles).</param>
+        private static void ImportSpriteTexture(string path, IList<(string name, Rect rect, Vector2 pivot)> sprites, Texture2D normalMap,
+                                                int ppu = PixelsPerUnit)
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Multiple;
-            importer.spritePixelsPerUnit = PixelsPerUnit;
+            importer.spritePixelsPerUnit = ppu;
             importer.filterMode = FilterMode.Point;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.mipmapEnabled = false;
@@ -472,6 +477,10 @@ namespace KeeperOfMemories.EditorTools
             AnimatorState attack3 = AddState(machine, "Attack3", Clip("attack3"), new Vector2(560, 120));
             AnimatorState hurt = AddState(machine, "Hurt", Clip("hurt"), new Vector2(560, 200));
             AnimatorState dead = AddState(machine, "Dead", Clip("hurt"), new Vector2(560, 260));
+            // Arco (de pie y en el aire) y poción. Si faltaran las hojas, reutilizan poses parecidas.
+            AnimatorState shoot = AddState(machine, "Shoot", Clip("shoot") ?? Clip("attack3"), new Vector2(820, 0));
+            AnimatorState shootAir = AddState(machine, "ShootAir", Clip("shoot_air") ?? Clip("shoot") ?? Clip("fall"), new Vector2(820, 60));
+            AnimatorState drink = AddState(machine, "Drink", Clip("drink") ?? Clip("idle"), new Vector2(820, 120));
             machine.defaultState = idle;
 
             // Orden = prioridad: daño, golpes, y luego locomoción.
@@ -484,6 +493,13 @@ namespace KeeperOfMemories.EditorTools
                 toAttack.AddCondition(AnimatorConditionMode.If, 0f, "Attack");
                 toAttack.AddCondition(AnimatorConditionMode.Equals, step, "AttackStep");
             }
+            AnimatorStateTransition toShoot = AnyTo(machine, shoot);
+            toShoot.AddCondition(AnimatorConditionMode.Equals, (int)PlayerStateId.Shoot, "State");
+            toShoot.AddCondition(AnimatorConditionMode.If, 0f, "Grounded");
+            AnimatorStateTransition toShootAir = AnyTo(machine, shootAir);
+            toShootAir.AddCondition(AnimatorConditionMode.Equals, (int)PlayerStateId.Shoot, "State");
+            toShootAir.AddCondition(AnimatorConditionMode.IfNot, 0f, "Grounded");
+            AnyTo(machine, drink).AddCondition(AnimatorConditionMode.Equals, (int)PlayerStateId.Drink, "State");
             AnyTo(machine, backdash).AddCondition(AnimatorConditionMode.Equals, (int)PlayerStateId.Backdash, "State");
             AnyTo(machine, airDash).AddCondition(AnimatorConditionMode.Equals, (int)PlayerStateId.AirDash, "State");
             AnyTo(machine, idle).AddCondition(AnimatorConditionMode.Equals, (int)PlayerStateId.Idle, "State");
@@ -921,7 +937,10 @@ namespace KeeperOfMemories.EditorTools
             pixelPerfect.assetsPPU = PixelsPerUnit;
             pixelPerfect.refResolutionX = 640;
             pixelPerfect.refResolutionY = 360;
-            pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
+            // Sin "Upscale Render Texture": esa opción dibuja todo a 640×360 y borraría el detalle extra de los
+            // personajes (96 PPU). Así cada píxel del arte base mide un número entero de píxeles de pantalla
+            // (zoom de Pixel Perfect) y los personajes conservan su resolución completa.
+            pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.None;
             pixelPerfect.cropFrame = PixelPerfectCamera.CropFrame.None;
         }
 

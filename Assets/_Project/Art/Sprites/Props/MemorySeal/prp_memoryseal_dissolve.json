@@ -1,13 +1,14 @@
 {
   "asset": "prp_memoryseal",
   "animation": "dissolve",
-  "cell_w": 128,
-  "cell_h": 224,
+  "cell_w": 384,
+  "cell_h": 672,
   "frames": 6,
   "columns": 6,
   "rows": 1,
   "fps": 10,
-  "ppu": 32,
+  "ppu": 96,
+  "pixel_scale": 3,
   "pivot": [
     0.5,
     0.035714
