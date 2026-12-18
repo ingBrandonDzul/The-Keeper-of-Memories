@@ -43,7 +43,8 @@ namespace KeeperOfMemories.UI
 
         private void Update()
         {
-            if (!PausePressed() || SceneFlow.IsTransitioning || GameOverScreenUI.IsOpen || InventoryScreenUI.BlocksPause) return;
+            if (!PausePressed() || SceneFlow.IsTransitioning || GameOverScreenUI.IsOpen || InventoryScreenUI.BlocksPause ||
+                ChoiceMenuUI.BlocksPause || MinimapUI.BlocksPause) return;
             if (_open) Close();
             else if (!TimeScaleController.IsPaused) Open();
         }

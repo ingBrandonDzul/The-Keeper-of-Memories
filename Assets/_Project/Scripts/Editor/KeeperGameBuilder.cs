@@ -22,8 +22,9 @@ namespace KeeperOfMemories.EditorTools
     ///     Castle_Demo (Nivel 1) con arte, luces (aura del Guardián incluida) y cámara pixel perfect.
     ///  2. Importa la UI, los fondos, el audio y la fuente pixel gótica (TMP_FontAsset), y crea los
     ///     catálogos de Resources (KeeperAudioLibrary, KeeperFxLibrary) y los Animator Controllers nuevos.
-    ///  3. Construye las escenas: MainMenu, IntroStory, Castle_Demo (ampliado), Level2_ClockworkScriptorium,
-    ///     Level3_SanctumOfTheDevourer, Epilogue_WhisperingTree y Credits, y las registra en Build Settings.
+    ///  3. Construye las escenas: MainMenu, IntroStory, Village_Oakhaven (Hub), Forest_WhisperingWoods,
+    ///     Castle_Demo (ampliado), Level2_ClockworkScriptorium, Level3_SanctumOfTheDevourer,
+    ///     Epilogue_WhisperingTree y Credits, y las registra en Build Settings (ver ExpandedWorld).
     ///  4. Regenera los .csproj para poder verificar con <c>dotnet build</c>.
     /// Batch: Unity.exe -batchmode -nographics -quit -projectPath . -executeMethod
     ///        KeeperOfMemories.EditorTools.KeeperGameBuilder.BatchBuild
@@ -50,8 +51,8 @@ namespace KeeperOfMemories.EditorTools
 
         private static readonly string[] SceneOrder =
         {
-            SceneNames.MainMenu, SceneNames.IntroStory, SceneNames.Level1, SceneNames.Level2,
-            SceneNames.Level3, SceneNames.Epilogue, SceneNames.Credits,
+            SceneNames.MainMenu, SceneNames.IntroStory, SceneNames.Hub, SceneNames.Forest, SceneNames.Level1,
+            SceneNames.Level2, SceneNames.Level3, SceneNames.Epilogue, SceneNames.Credits,
         };
 
         private static string ScenePath(string name) => $"{ScenesRoot}/{name}.unity";
@@ -65,7 +66,7 @@ namespace KeeperOfMemories.EditorTools
             BuildAll();
             EditorSceneManager.OpenScene(ScenePath(SceneNames.MainMenu), OpenSceneMode.Single);
             EditorUtility.DisplayDialog("The Keeper of Memories",
-                "Juego montado: 7 escenas en Build Settings.\nAbre MainMenu y pulsa Play.", "OK");
+                $"Juego montado: {SceneOrder.Length} escenas en Build Settings.\nAbre MainMenu y pulsa Play.", "OK");
         }
 
         /// <summary>Para batch mode: sale con código 1 si algo falla.</summary>
@@ -128,17 +129,25 @@ namespace KeeperOfMemories.EditorTools
             Log("2/4 UI, audio, fuente, catálogos y controladores");
             ImportUiArt();
             ImportWorldSingles();
+            ImportExpandedArt();
+            ImportMetroidvaniaArt();
             ImportAudio();
             ImportVoice();
             BuildFontAsset();
             BuildAudioLibrary();
             BuildFxLibrary();
             BuildControllers();
+            BuildExpandedControllers();
             BuildInkBoltPrefab();
+            BuildRpgData();
             AssetDatabase.SaveAssets();
 
             Log("3/4 Escenas");
             AugmentLevel1();
+            BuildVillage();
+            BuildForest();
+            LinkCastleToForest();
+            ExpandCastleLabyrinth();
             BuildLevel2();
             BuildLevel3();
             BuildEpilogue();

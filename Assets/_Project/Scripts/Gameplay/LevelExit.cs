@@ -15,6 +15,8 @@ namespace KeeperOfMemories.Gameplay
     {
         [Tooltip("Vacío = la siguiente de SceneNames.Order.")]
         [SerializeField] private string targetScene;
+        [Tooltip("Opcional: SpawnPoint de la escena destino donde aparece el jugador (vacío = su inicio).")]
+        [SerializeField] private string targetSpawnId;
         [SerializeField] private bool startsActive = true;
         [Tooltip("Visual que solo se ve con la salida activa (portal).")]
         [SerializeField] private GameObject activeVisual;
@@ -47,6 +49,7 @@ namespace KeeperOfMemories.Gameplay
             AudioManager.PlaySfx(Sfx.Portal);
             PlayerProgress.ClearCheckpoint();
             string next = string.IsNullOrEmpty(targetScene) ? SceneNames.Next(gameObject.scene.name) : targetScene;
+            SpawnPoint.Pending = targetSpawnId;
             SceneFlow.Load(next, 1f, 0.9f);
         }
     }

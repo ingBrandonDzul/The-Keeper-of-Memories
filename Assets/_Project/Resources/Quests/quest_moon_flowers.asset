@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 650756e096cfdfb4baf6c717736d4b63, type: 3}
+  m_Name: quest_moon_flowers
+  m_EditorClassIdentifier: Assembly-CSharp::KeeperOfMemories.Quests.QuestSO
+  questId: quest_moon_flowers
+  title: Flores de Luna para la Herbolaria
+  description: Ilse, la Herbolaria, necesita Flores de Luna del Bosque de los Susurros para sus elixires.
+  giverName: Ilse, la Herbolaria
+  objective: 0
+  targetId: moon_flower
+  requiredAmount: 4
+  consumeOnTurnIn: 1
+  offerLines:
+  - Las Flores de Luna solo abren de noche, en el bosque. Su brillo cura heridas que ninguna hierba cierra.
+  - "Tr\xE1eme cuatro y te coser\xE9 una bolsa nueva para tus Pociones de \xC9ter."
+  progressLines:
+  - "Llevas {progress}. B\xFAscalas donde la luz de la luna toca el suelo."
+  completeLines:
+  - "Qu\xE9 p\xE9talos tan blancos... a\xFAn est\xE1n fr\xEDas."
+  - "Aqu\xED tienes la bolsa: cabe una poci\xF3n m\xE1s. Y ll\xE9vate tambi\xE9n estas monedas, las vas a necesitar."
+  rewardCoins: 100
+  rewardCharm: {fileID: 0}
+  rewardWeapon: {fileID: 0}
+  rewardCharmSlots: 0
+  rewardPotionCapacity: 1
+  rewardScore: 350

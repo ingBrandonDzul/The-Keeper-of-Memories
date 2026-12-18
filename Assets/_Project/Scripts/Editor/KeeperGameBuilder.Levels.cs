@@ -90,6 +90,7 @@ namespace KeeperOfMemories.EditorTools
                 Set(seal, "requiredMemory", promise);
                 Set(seal, "prompt", "Resonar con la Promesa");
                 Set(seal, "rejectedHint", "Las runas piden un recuerdo: «La promesa».");
+                Set(seal, "sealId", "L1_seal_promise");
                 DressSeal(seal);
             }
 
@@ -134,13 +135,16 @@ namespace KeeperOfMemories.EditorTools
             var dark = new Color(0.62f, 0.52f, 0.78f);
 
             Transform systems = GameplaySystems(PixelArtVisuals.Hex("#4A4058"), 0.55f);
-            LevelDirector(systems, MusicTrack.Exploration, -9f, 110f);
+            LevelDirector(systems, MusicTrack.Exploration, -9f, 147f);
             Light2D fill = PointLight("Moon Fill", systems, new Vector2(50f, 22f), Moon, 0.5f, 80f);
             fill.pointLightInnerRadius = 40f;
 
             var level = new GameObject("--- Level ---").transform;
             Block("Wall_Left", new Rect(-10f, -9f, 1f, 30f), level, tiles, stone);
-            Block("Floor_A", new Rect(-9f, -9f, 29f, 9f), level, tiles, stone);
+            // v1.0: Floor_A es una losa sobre el Túnel Olvidado (y −6); el pozo de la entrada (x −6…−3) baja a él.
+            Block("Floor_A_West", new Rect(-9f, -1.5f, 3f, 1.5f), level, tiles, stone);
+            Block("Floor_A", new Rect(-3f, -1.5f, 23f, 1.5f), level, tiles, stone);
+            Block("Tunnel_Floor", new Rect(-9f, -10f, 29f, 4f), level, tiles, stone);
             Block("Pit_Floor", new Rect(20f, -9f, 10f, 3f), level, tiles, stone);
             Block("Pit_Step", new Rect(23.5f, -3.25f, 2f, 0.5f), level, tiles, stone);
             Block("Floor_B", new Rect(30f, -9f, 37f, 9f), level, tiles, stone);
@@ -148,7 +152,8 @@ namespace KeeperOfMemories.EditorTools
             Block("Ledge_Climb_1", new Rect(56.5f, 2.25f, 3f, 0.5f), level, tiles, stone);
             Block("Ledge_Climb_2", new Rect(60.5f, 4.75f, 3f, 0.5f), level, tiles, stone);
             Block("Upper_Floor", new Rect(67f, -9f, 44f, 17f), level, tiles, stone);
-            Block("Wall_Right", new Rect(111f, -9f, 1f, 40f), level, tiles, stone);
+            Block("Wall_Right", new Rect(147f, -9f, 1f, 40f), level, tiles, stone);
+            BuildScriptoriumLabyrinth(level, tiles, stone);
 
             // Plataformas oscuras móviles (traslación interpolada con PingPong).
             MovingPlatform("Dark Platform H", new Vector2(21.8f, 1f), 3f, new Vector2(4.4f, 0f), 3f, level, tiles, dark);
@@ -202,12 +207,12 @@ namespace KeeperOfMemories.EditorTools
             CreateTome(content, "Tome_IV (Memory Resonance)", Memory("MEM_04"), gargoyleB, new Vector2(92f, 9.6f));
             Npc(content, "NPC_EchoOfHer", "npc_echoofher", "EchoOfHer", new Vector2(97f, 8f), -1, "Eco de Ella", EchoLines, EchoTruthLines, true);
             NewSeal(content, new Vector2(101f, 8f), AbilityType.MemoryResonance, null, "Resonar",
-                    "Las runas no responden. Necesitas la Resonancia de la Memoria.");
-            Portal(content, new Vector2(106f, 8f), null, true, Crimson);
+                    "Las runas no responden. Necesitas la Resonancia de la Memoria.", "L2_seal_resonance");
+            Portal(content, new Vector2(144f, 8f), null, true, Crimson);
 
             PlayerController player = SpawnPlayer(new Vector2(0f, 0.05f));
             Camera camera = CreateCamera(NightBg, new Vector3(0f, 1.5f, -10f), true);
-            FollowCamera(camera, player.transform, new Rect(-0.5f, -3f, 101.5f, 17f));
+            FollowCamera(camera, player.transform, new Rect(-0.5f, -3f, 138f, 22f));
             BuildHud(false);
             RetargetLights();
             SaveScene(scene, SceneNames.Level2);
@@ -264,6 +269,10 @@ namespace KeeperOfMemories.EditorTools
             Item(content, ItemType.EtherFlask, new Vector2(5f, 4.6f), "L3_flask_a");
             Item(content, ItemType.EtherFlask, new Vector2(33f, 4.6f), "L3_flask_b");
             MemoryDevourerBoss(content, new Vector2(30f, 0.05f));
+            EndingShrineAt(content, new Vector2(0.5f, 0f));
+            Transform sanctumRooms = RoomsRoot(content);
+            MapRoom(sanctumRooms, "L3_umbral", "Umbral del Santuario", new Rect(-8f, 0f, 12f, 14f));
+            MapRoom(sanctumRooms, "L3_nave", "Nave del Devorador", new Rect(4f, 0f, 38f, 14f));
 
             PlayerController player = SpawnPlayer(new Vector2(-6f, 0.05f));
             Camera camera = CreateCamera(PixelArtVisuals.Hex("#0A0610"), new Vector3(1f, 5.2f, -10f), true);

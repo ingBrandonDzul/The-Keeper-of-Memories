@@ -142,6 +142,8 @@ namespace KeeperOfMemories.Player
         public int LastGroundedTick { get; private set; } = Never;
         public int KnockbackDirection { get; private set; } = -1;
         public bool IsInDamageInvulnerability => Time.time < _damageInvulnerableUntil;
+        /// <summary>Alcance del backdash y del air dash (amuletos como la Cinta Roja). 1 = valores del GDD.</summary>
+        public float DashDistanceMultiplier { get; set; } = 1f;
 
         private int _lastJumpPressTick = Never;
         private int _lastAttackPressTick = Never;

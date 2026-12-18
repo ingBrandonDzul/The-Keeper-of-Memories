@@ -45,6 +45,8 @@ namespace KeeperOfMemories.Memories
             base.Awake();
             if (IsDuplicate) return;
             BuildDatabase();
+            // CONTINUAR desde el menú: los recuerdos de la partida esperan a que exista el manager.
+            if (SaveSystem.TryConsumePendingMemories(out MemorySaveData pending)) RestoreState(pending);
         }
 
         private void OnEnable()

@@ -32,6 +32,15 @@ namespace KeeperOfMemories.Memories
 
         private void Start()
         {
+            if (_seal.AlreadyOpenAtStart)
+            {
+                // Abierto en una visita anterior: queda el marco vacío, sin runas ni luz.
+                _dissolved = true;
+                if (animator != null && animator.runtimeAnimatorController != null) animator.Play(dissolveState, 0, 1f);
+                if (runeCircle != null) runeCircle.gameObject.SetActive(false);
+                if (glow != null) glow.enabled = false;
+                return;
+            }
             if (animator != null && animator.runtimeAnimatorController != null) animator.Play(idleState, 0, 0f);
         }
 

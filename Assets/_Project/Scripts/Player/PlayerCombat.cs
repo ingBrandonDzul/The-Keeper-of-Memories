@@ -55,11 +55,22 @@ namespace KeeperOfMemories.Player
         public float BuffDamageMultiplier { get; set; } = 1f;
         public float BuffSpeedMultiplier { get; set; } = 1f;
 
-        /// <summary>Velocidad de ataque real: ítems × bonificación temporal.</summary>
-        public float EffectiveAttackSpeed => AttackSpeedMultiplier * BuffSpeedMultiplier;
+        /// <summary>Bonos de los amuletos equipados (los fija CharmManager). Aparte de ítems y Ascensión.</summary>
+        public float CharmDamageMultiplier { get; set; } = 1f;
+        public float CharmSpeedMultiplier { get; set; } = 1f;
 
-        /// <summary>Daño final de un golpe con ítems y bonificación.</summary>
-        public int ScaleDamage(int baseDamage) => Mathf.Max(1, Mathf.RoundToInt(baseDamage * DamageMultiplier * BuffDamageMultiplier));
+        /// <summary>Arma cuerpo a cuerpo equipada (la fija WeaponSystem). Por defecto, la Espada del Juramento.</summary>
+        public WeaponProfile Weapon { get; private set; } = WeaponProfile.Default;
+
+        public void SetWeaponProfile(in WeaponProfile profile) => Weapon = profile;
+
+        /// <summary>Velocidad de ataque cuerpo a cuerpo real: ítems × bonificación × amuletos × arma.</summary>
+        public float EffectiveAttackSpeed =>
+            AttackSpeedMultiplier * BuffSpeedMultiplier * CharmSpeedMultiplier * Mathf.Max(0.1f, Weapon.SpeedFactor);
+
+        /// <summary>Daño final con ítems, bonificación y amuletos (espada, flechas y onda de la Ascensión).</summary>
+        public int ScaleDamage(int baseDamage) =>
+            Mathf.Max(1, Mathf.RoundToInt(baseDamage * DamageMultiplier * BuffDamageMultiplier * CharmDamageMultiplier));
 
         public int ComboLength => comboSteps != null ? comboSteps.Length : 0;
         public int AirComboLength => airComboSteps != null ? airComboSteps.Length : 0;
@@ -86,7 +97,10 @@ namespace KeeperOfMemories.Player
         public int ProcessHitbox(AttackStep step, int facing)
         {
             Vector2 center = HitboxCenter(step, facing);
-            int count = Physics2D.OverlapBox(center, step.hitboxSize, 0f, _filter, _overlaps);
+            Vector2 size = HitboxSize(step);
+            int count = Physics2D.OverlapBox(center, size, 0f, _filter, _overlaps);
+            WeaponProfile weapon = Weapon;
+            float hitStop = step.hitStop * Mathf.Max(0f, weapon.HitStopFactor);
             int hits = 0;
 
             for (int i = 0; i < count; i++)
@@ -99,13 +113,13 @@ namespace KeeperOfMemories.Player
                 _hitThisSwing.Add(target);
 
                 Vector2 point = col.ClosestPoint(center);
-                int damage = ScaleDamage(step.damage);
-                var info = new DamageInfo(damage, new Vector2(step.knockback.x * facing, step.knockback.y),
-                                          point, team, gameObject, step.hitStop);
+                int damage = ScaleDamage(Mathf.RoundToInt(step.damage * Mathf.Max(0.1f, weapon.DamageFactor)));
+                Vector2 knockback = new Vector2(step.knockback.x * facing, step.knockback.y) * Mathf.Max(0f, weapon.KnockbackFactor);
+                var info = new DamageInfo(damage, knockback, point, team, gameObject, hitStop);
                 if (!target.TryTakeDamage(info)) continue;
 
                 hits++;
-                CombatEvents.RaiseHitConfirmed(new HitEvent(gameObject, team, point, damage, step.hitStop));
+                CombatEvents.RaiseHitConfirmed(new HitEvent(gameObject, team, point, damage, hitStop));
                 // Un choque de espada por golpe, aunque el tajo alcance a varios enemigos.
                 if (hits == 1) PlayerEvents.RaiseAction(PlayerAction.SwordHit, point);
             }
@@ -113,8 +127,21 @@ namespace KeeperOfMemories.Player
             return hits;
         }
 
-        private Vector2 HitboxCenter(AttackStep step, int facing) =>
-            (Vector2)transform.position + new Vector2(step.hitboxOffset.x * facing, step.hitboxOffset.y);
+        /// <summary>
+        /// Centro del hitbox. Con un arma de más (o menos) alcance el borde trasero se queda donde estaba y el
+        /// delantero se alarga: el golpe llega más lejos sin dar por detrás. Los golpes centrados (giro, onda)
+        /// crecen hacia los dos lados.
+        /// </summary>
+        private Vector2 HitboxCenter(AttackStep step, int facing)
+        {
+            float offsetX = step.hitboxOffset.x;
+            if (Mathf.Abs(offsetX) > 0.01f)
+                offsetX += (HitboxSize(step).x - step.hitboxSize.x) * 0.5f * Mathf.Sign(offsetX);
+            return (Vector2)transform.position + new Vector2(offsetX * facing, step.hitboxOffset.y);
+        }
+
+        private Vector2 HitboxSize(AttackStep step) =>
+            new Vector2(step.hitboxSize.x * Mathf.Clamp(Weapon.ReachFactor, 0.3f, 3f), step.hitboxSize.y);
 
         private void OnDrawGizmosSelected()
         {
@@ -125,13 +152,13 @@ namespace KeeperOfMemories.Player
 
             Gizmos.color = new Color(1f, 0.85f, 0.2f, 0.8f);
             foreach (AttackStep step in comboSteps)
-                Gizmos.DrawWireCube(HitboxCenter(step, facing), step.hitboxSize);
+                Gizmos.DrawWireCube(HitboxCenter(step, facing), HitboxSize(step));
             Gizmos.color = new Color(0.6f, 0.8f, 1f, 0.8f);
             if (airComboSteps != null)
                 foreach (AttackStep step in airComboSteps)
-                    Gizmos.DrawWireCube(HitboxCenter(step, facing), step.hitboxSize);
+                    Gizmos.DrawWireCube(HitboxCenter(step, facing), HitboxSize(step));
             foreach (AttackStep step in new[] { risingSlash, plungeStrike, plungeShockwave })
-                if (step != null) Gizmos.DrawWireCube(HitboxCenter(step, facing), step.hitboxSize);
+                if (step != null) Gizmos.DrawWireCube(HitboxCenter(step, facing), HitboxSize(step));
         }
     }
 }

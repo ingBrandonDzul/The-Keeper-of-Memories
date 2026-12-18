@@ -216,10 +216,28 @@ namespace KeeperOfMemories.EditorTools
 
         #region Importación
 
-        private static Dictionary<string, Sheet> ImportAllSheets()
+        /// <summary>
+        /// Importa las hojas animadas de una carpeta (p. ej. Sprites/Enemies/WhisperingWoods) y crea o actualiza
+        /// sus clips, sin reconstruir Castle_Demo. Lo usa Build Expanded World. Devuelve cuántas hojas importó.
+        /// </summary>
+        internal static int ImportSheetsAndClips(string folder)
+        {
+            Dictionary<string, Sheet> sheets = ImportAllSheets(folder);
+            BuildClips(sheets);
+            AssetDatabase.SaveAssets();
+            return sheets.Count;
+        }
+
+        /// <summary>Atlas de tiles de cualquier set: los sprites quedan con el nombre sin <paramref name="prefix"/>.</summary>
+        internal static Dictionary<string, Sprite> ImportTileAtlas(string pngPath, string prefix) => ImportAtlas(pngPath, prefix);
+
+        /// <summary>Sprite único a 32 PPU con pivote abajo al centro (fondos parallax y props grandes).</summary>
+        internal static Sprite ImportWorldSprite(string pngPath) => ImportBackground(pngPath);
+
+        private static Dictionary<string, Sheet> ImportAllSheets(string folder = SpritesRoot)
         {
             var result = new Dictionary<string, Sheet>();
-            string root = Path.GetFullPath(SpritesRoot);
+            string root = Path.GetFullPath(folder);
             if (!Directory.Exists(root)) return result;
 
             foreach (string jsonFile in Directory.GetFiles(root, "*.json", SearchOption.AllDirectories))
@@ -250,7 +268,7 @@ namespace KeeperOfMemories.EditorTools
             return result;
         }
 
-        private static Dictionary<string, Sprite> ImportAtlas(string pngPath)
+        private static Dictionary<string, Sprite> ImportAtlas(string pngPath, string prefix = "env_castlelibrary_")
         {
             var result = new Dictionary<string, Sprite>();
             string jsonPath = Path.ChangeExtension(pngPath, ".json");
@@ -265,7 +283,7 @@ namespace KeeperOfMemories.EditorTools
             ImportSpriteTexture(pngPath, rects, normal);
             Sprite[] sprites = LoadSprites(pngPath, rects.Select(r => r.Item1));
             foreach (Sprite sprite in sprites)
-                if (sprite != null) result[sprite.name.Replace("env_castlelibrary_", "")] = sprite;
+                if (sprite != null) result[sprite.name.Replace(prefix, "")] = sprite;
             return result;
         }
 

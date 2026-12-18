@@ -12,8 +12,14 @@ EditorBuildSettings:
     path: Assets/_Project/Scenes/IntroStory.unity
     guid: e5324021072e3f34ab587c7edef6c1e3
   - enabled: 1
+    path: Assets/_Project/Scenes/Village_Oakhaven.unity
+    guid: fdc0af9de4b91a74aa0ae7ddffe50ff8
+  - enabled: 1
+    path: Assets/_Project/Scenes/Forest_WhisperingWoods.unity
+    guid: 54a9cc6295edb334f8bd103bcfd8acb7
+  - enabled: 1
     path: Assets/_Project/Scenes/Castle_Demo.unity
-    guid: 72c6157b4e315594cbf3a5512b49dec3
+    guid: 629b3d131e64a2e4baa44e252c526d09
   - enabled: 1
     path: Assets/_Project/Scenes/Level2_ClockworkScriptorium.unity
     guid: 147ed11f0c5e0204cba3ab06cb7dc779

@@ -180,7 +180,7 @@ Otros scripts lo usan como módulo con `render_sheet()` (una hoja) y `render_pas
 Modelan, sombrean y animan los assets desde cero, guardan el `.blend` en `ArtSource/Blender/` para retocarlo y renderizan con `render_sheet()`:
 
 ```bash
-blender --background --factory-startup --python Tools/generate_characters_blender.py -- [--only keeper,sentinel,tome,seal,specter,gargoyle,archivist,echo,items,props,boss,loot] [--anims idle,run,portrait] [--scale 3]
+blender --background --factory-startup --python Tools/generate_characters_blender.py -- [--only keeper,sentinel,tome,seal,specter,gargoyle,archivist,echo,items,props,boss,loot,rootwarden,rootspike,oathbreaker] [--anims idle,run,portrait] [--scale 3]
 blender --background --factory-startup --python Tools/generate_tileset_blender.py
 ```
 
@@ -201,6 +201,13 @@ blender --background --factory-startup --python Tools/generate_tileset_blender.p
 | | `itm_coin` idle 6 (giro) · `fx_lightarrow` 2 (`--only loot`) | 32×32 · 48×16 | `Sprites/Props/Items/` · `Sprites/FX/` |
 | | `bos_memorydevourer`: idle 6, attack_slash 6, summon 6, enrage_transform 6 | 352×224 | `Sprites/Bosses/MemoryDevourer/` |
 | `generate_tileset_blender.py` | atlas de 15 sprites (suelo, cornisas, columna, candelabro, vitral, estantería) + `bg_far` 640×384 | 32 px/tile | `Sprites/Environment/CastleLibrary/` |
+| `generate_tileset_blender.py --only village` | Aldea Gótica: atlas de 21 sprites (suelo de tierra y adoquín, muros, pasarelas, 3 cabañas, farol, valla, puente, pozo, cofres, poste, yunque, puesto de hierbas) + `bg_far` + silueta del castillo | 32 px/tile | `Sprites/Environment/Village/` |
+| `generate_tileset_blender.py --only forest` | Bosque de los Susurros: atlas de 18 sprites (musgo, corteza, plataformas de raíz, tronco antiguo, follaje, setas, lápida, arco de raíces, objetos de misión) + `bg_far` + Árbol de los Susurros 10×14 | 32 px/tile | `Sprites/Environment/Forest/` |
+| `generate_tileset_blender.py --only stalker` | Root Stalker: buried, emerge, walk, windup, lunge, burrow (suelo *holdout* para ocultar lo enterrado) | ×3 (96 PPU) | `Sprites/Enemies/WhisperingWoods/` |
+| `generate_characters_blender.py --only villagers` | Herrero, Herbolaria, Aldeana y Anciano: idle, talk | ×3 (96 PPU) | `Sprites/Characters/NPC/` |
+| `generate_characters_blender.py --only rootwarden` | `bos_rootwarden` (Guardián de Raíces, jefe del Bosque): idle 4, slam_roots 6, charge 4, hurt 3. Corteza, musgo, astas y ojos ámbar emisivos | 320×224 | `Sprites/Bosses/RootWarden/` |
+| `generate_characters_blender.py --only rootspike` | `fx_rootspike`: emerge 4 (raíz que brota del suelo; Unity la sube y la retrae por código) | 64×96 | `Sprites/FX/` |
+| `generate_characters_blender.py --only oathbreaker` | `bos_oathbreaker` (Autómata Perjuro, jefe del Scriptorium): idle 4, shield_block 3, heavy_slash 6, leap_smash 6, guard_break 4. Coraza, escudo torre, visor azul emisivo; estela del mandoble en los frames activos | 320×224 | `Sprites/Bosses/Oathbreaker/` |
 
 - Material toon compartido (`Tools/kom_blender_common.py`): `Shader to RGB` → rampa Constant de 4 bandas con sombras hacia el violeta, rim de luna en los bordes superiores-izquierdos y emisión aparte. Los miembros del lado lejano usan el color base al 72 %.
 - Cada animación ocupa su tramo de la línea de tiempo con un marcador (`idle`, `run`, …).
@@ -213,6 +220,7 @@ Generadores sin Blender (solo biblioteca estándar de Python):
 |---|---|
 | `generate_ui_art.py` | Fondos 640×360 (menú, intro ×4, Scriptorium, Sanctum, amanecer, Árbol Susurrante), botones y marcos 9-slice, iconos de habilidad, círculo de runas, viñeta → `Art/UI/` y `Art/Backgrounds/` |
 | `generate_pixel_font.py` | Fuente gótica pixel `KeeperGothic.ttf` (con acentos y ñ) → `Art/UI/Fonts/`; Unity crea el TMP Font Asset rasterizado |
+| `generate_metroidvania_props.py` (PIL) | Tiles de 32×32 para el muro agrietado, los barrotes de la reja, la reja de arena y la cortina de tinta; palanca apagada y encendida (32×48); `prp_solid` 4×4 para rellenos → `Sprites/Props/Metroidvania/` |
 | `generate_audio_assets.py` | Música en bucle (menú, intro, exploración, jefe, epílogo) y 18 efectos `.wav` sintetizados → `Audio/` |
 
 **Tools › Keeper of Memories › Build Full Game Setup** ejecuta todo lo anterior en Unity: importa, crea controladores, librerías de audio y FX, construye las 7 escenas y las registra en *Build Settings*.

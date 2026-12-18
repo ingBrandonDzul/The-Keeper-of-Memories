@@ -40,8 +40,9 @@ namespace KeeperOfMemories.EditorTools
             ("Arco: Flecha de Luz", "I / Clic derecho  ·  Arriba/Abajo apunta"),
             ("Beber poción", "R"),
             ("Ascensión (Resonancia llena)", "Q / O"),
-            ("Interactuar · comprar en velas", "E"),
+            ("Interactuar · descansar en velas", "E"),
             ("Inventario", "Tab"),
+            ("Mapa", "M"),
             ("Pausa", "Esc"),
         };
 
@@ -93,12 +94,18 @@ namespace KeeperOfMemories.EditorTools
             Label("Subtitle", main.transform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -112f), new Vector2(400f, 12f),
                   "Un metroidvania gótico sobre la memoria y una promesa", 10f, Parchment);
 
-            Button play = GothicButton("Btn_Jugar", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -14f), new Vector2(172f, 32f), "JUGAR");
+            // CONTINUAR (solo con partida guardada; MainMenuController lo apaga y lo saca de la navegación si no la hay).
+            Button cont = GothicButton("Btn_Continuar", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, 20f), new Vector2(172f, 32f), "CONTINUAR");
+            TextMeshProUGUI saveSummary = Label("Save Summary", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 42f),
+                                                new Vector2(320f, 12f), "", 10f, Teal);
+            Button play = GothicButton("Btn_Jugar", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -14f), new Vector2(172f, 32f), "NUEVA PARTIDA", 14f);
             Button difficulty = GothicButton("Btn_Dificultad", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -46f), new Vector2(172f, 28f), "DIFICULTAD: NORMAL", 10f);
             Button controls = GothicButton("Btn_Controles", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -78f), new Vector2(172f, 28f), "CONTROLES");
             Button credits = GothicButton("Btn_Creditos", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -110f), new Vector2(172f, 28f), "CRÉDITOS");
             Button quit = GothicButton("Btn_Salir", main.transform, new Vector2(0.5f, 0.5f), new Vector2(0f, -142f), new Vector2(172f, 28f), "SALIR");
-            Navigation(play, difficulty, controls, credits, quit);
+            Navigation(cont, play, difficulty, controls, credits, quit);
+            TextMeshProUGUI emblem = Label("Emblem", main.transform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(10f, -10f),
+                                           new Vector2(260f, 12f), "", 10f, Gold, TextAlignmentOptions.Left);
             TextMeshProUGUI record = Label("Record", main.transform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-10f, -10f),
                                            new Vector2(160f, 12f), "Récord 000000", 10f, Gold, TextAlignmentOptions.Right);
             Set(record.gameObject.AddComponent<ScoreUI>(), "mode", ScoreUI.Mode.Record);
@@ -145,6 +152,9 @@ namespace KeeperOfMemories.EditorTools
             Button controlsBack = GothicButton("Btn_Volver", controlsCard, new Vector2(0.5f, 0f), new Vector2(0f, 24f), new Vector2(120f, 30f), "VOLVER", 10f);
 
             var controller = new GameObject("MainMenuController").AddComponent<MainMenuController>();
+            Set(controller, "continueButton", cont);
+            Set(controller, "saveSummaryText", saveSummary);
+            Set(controller, "emblemText", emblem);
             Set(controller, "playButton", play);
             Set(controller, "difficultyButton", difficulty);
             Set(controller, "difficultyLabel", difficulty.GetComponentInChildren<TextMeshProUGUI>());
@@ -260,7 +270,8 @@ namespace KeeperOfMemories.EditorTools
             CreateCamera(PixelArtVisuals.Hex("#2A2238"), new Vector3(0f, 4.6f, -10f), false);
             var systems = new GameObject("--- Systems ---").transform;
             EventSystemObject(systems);
-            GlobalLight(systems, PixelArtVisuals.Hex("#FFD9B0"), 0.85f);
+            // Antes del alba: luz fría. El Final Verdadero la calienta (BeatAction.Dawn); el Normal se queda así.
+            Light2D dawnLight = GlobalLight(systems, PixelArtVisuals.Hex("#A9B4DA"), 0.62f);
 
             var world = new GameObject("--- World ---").transform;
             Sprite dawn = LoadSprite($"{SpritesRoot}/Environment/WhisperingTree/env_dawn_bg_far.png");
@@ -271,6 +282,11 @@ namespace KeeperOfMemories.EditorTools
                 r.drawMode = SpriteDrawMode.Tiled;
                 r.size = new Vector2(24f, dawn.rect.height / WorldPpu);
             }
+            // El castillo liberado, lejos a la izquierda: el Guardián lo mira en el Final Normal.
+            Sprite castleFar = LoadSprite($"{VillageArt}/env_village_castle_far.png");
+            GameObject castle = castleFar != null
+                ? Prop("Castle Far", world, castleFar, new Vector2(-9f, 0f), "Background", 2, Unlit, new Color(0.75f, 0.72f, 0.85f, 0f))
+                : null;
             var grass = new Color(0.55f, 0.68f, 0.45f);
             Block("Ground", new Rect(-14f, -6f, 28f, 6f), world, tiles, grass);
             GameObject tree = Prop("Whispering Tree", world, LoadSprite($"{SpritesRoot}/Environment/WhisperingTree/env_whispering_tree.png"),
@@ -318,8 +334,17 @@ namespace KeeperOfMemories.EditorTools
             body.fontSizeMax = 20f;
             body.fontSizeMin = 14f;
             Button skip = GothicButton("Btn_Saltar", canvas.transform, new Vector2(1f, 0f), new Vector2(-62f, 22f), new Vector2(100f, 26f), "SALTAR ▸", 10f);
+            RectTransform banner = Rect("Ending Banner", canvas.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 10f), new Vector2(520f, 70f));
+            Img(banner, UiSprite("ui_panel_frame"), Color.white, sliced: true);
+            CanvasGroup bannerGroup = Group(banner.gameObject, 0f);
+            TextMeshProUGUI bannerText = Text(Stretch("Text", banner, 8f), "", 20f, Gold);
+            bannerText.richText = true;
 
             var controller = new GameObject("EpilogueController").AddComponent<EpilogueController>();
+            Set(controller, "castleSilhouette", castle != null ? castle.GetComponent<SpriteRenderer>() : null);
+            Set(controller, "dawnLight", dawnLight);
+            Set(controller, "endingBanner", bannerGroup);
+            Set(controller, "endingBannerText", bannerText);
             Set(controller, "keeper", keeper.transform);
             Set(controller, "keeperAnimator", keeper.GetComponent<Animator>());
             Set(controller, "echoRenderers", new Object[] { echoRenderer });
@@ -330,28 +355,45 @@ namespace KeeperOfMemories.EditorTools
             Set(controller, "bodyText", body);
             Set(controller, "skipButton", skip);
 
-            var beats = new (string speaker, string text, EpilogueController.BeatAction action)[]
+            // Final Verdadero: el amanecer extendido y la promesa cumplida (las 9 líneas con voz de siempre + 3 nuevas).
+            var beats = new (string speaker, string text, EpilogueController.BeatAction action, string voice)[]
             {
-                ("Guardián", "El árbol... Lo recuerdo. Aquí le prometí que volvería.", EpilogueController.BeatAction.None),
-                ("Eco de Ella", "Volviste. Siempre supe que lo harías.", EpilogueController.BeatAction.EchoAppears),
-                ("Guardián", "Los libros me lo devolvieron todo. También lo que no quería recordar.", EpilogueController.BeatAction.None),
-                ("Guardián", "Te fuiste hace muchos inviernos. Y yo seguí custodiando un castillo vacío, esperándote.", EpilogueController.BeatAction.None),
-                ("Eco de Ella", "No custodiabas un castillo. Custodiabas lo nuestro. Ya puedes descansar.", EpilogueController.BeatAction.None),
-                ("Guardián", "Prometimos vernos bajo este árbol cuando todo terminara. Aquí estoy.", EpilogueController.BeatAction.KneelAtTree),
-                ("Eco de Ella", "Entonces la promesa está cumplida. Recuérdame con luz, no con miedo.", EpilogueController.BeatAction.None),
-                ("Guardián", "Lo haré. Adiós... y gracias.", EpilogueController.BeatAction.EchoFades),
-                ("", "Las hojas caen. Por primera vez en siglos, el Guardián sonríe.", EpilogueController.BeatAction.None),
+                ("", "Amanece sobre el Árbol de los Susurros. Por primera vez en siglos, la luz llega dorada.", EpilogueController.BeatAction.Dawn, null),
+                ("Guardián", "El árbol... Lo recuerdo. Aquí le prometí que volvería.", EpilogueController.BeatAction.None, "vo_epi_01"),
+                ("Eco de Ella", "Volviste. Siempre supe que lo harías.", EpilogueController.BeatAction.EchoAppears, "vo_epi_02"),
+                ("Guardián", "Los libros me lo devolvieron todo. También lo que no quería recordar.", EpilogueController.BeatAction.None, "vo_epi_03"),
+                ("Guardián", "Te fuiste hace muchos inviernos. Y yo seguí custodiando un castillo vacío, esperándote.", EpilogueController.BeatAction.None, "vo_epi_04"),
+                ("Eco de Ella", "No custodiabas un castillo. Custodiabas lo nuestro. Ya puedes descansar.", EpilogueController.BeatAction.None, "vo_epi_05"),
+                ("Eco de Ella", "Y no lo hiciste solo: la aldea vuelve a reír gracias a ti. Eso también lo recordaré.", EpilogueController.BeatAction.None, null),
+                ("Guardián", "Prometimos vernos bajo este árbol cuando todo terminara. Aquí estoy.", EpilogueController.BeatAction.KneelAtTree, "vo_epi_06"),
+                ("Eco de Ella", "Entonces la promesa está cumplida. Recuérdame con luz, no con miedo.", EpilogueController.BeatAction.None, "vo_epi_07"),
+                ("Guardián", "Lo haré. Adiós... y gracias.", EpilogueController.BeatAction.EchoFades, "vo_epi_08"),
+                ("Guardián", "Ahora recuerdo mi nombre entero. Ella fue la última en pronunciarlo... y la primera.", EpilogueController.BeatAction.None, null),
+                ("", "Las hojas caen. Por primera vez en siglos, el Guardián sonríe.", EpilogueController.BeatAction.None, "vo_epi_09"),
+            };
+            // Final Normal: sin el Eco. El Guardián recupera su nombre y mira el castillo liberado.
+            var normal = new (string speaker, string text, EpilogueController.BeatAction action, string voice)[]
+            {
+                ("Guardián", "El árbol... Aquí hice una promesa. La recuerdo a medias, como un sueño al despertar.", EpilogueController.BeatAction.None, null),
+                ("Guardián", "El Devorador ha caído. Los recuerdos vuelven a sus libros... y a mí vuelve mi nombre.", EpilogueController.BeatAction.None, null),
+                ("Guardián", "Lo digo en voz baja, para no perderlo otra vez.", EpilogueController.BeatAction.KneelAtTree, null),
+                ("Guardián", "Allí está el castillo. Libre de tinta, por fin.", EpilogueController.BeatAction.LookAtCastle, null),
+                ("", "Pero bajo el árbol nadie lo espera. Algunos recuerdos siguen perdidos y la promesa guarda silencio.", EpilogueController.BeatAction.None, null),
+                ("", "Quizá, si recupera lo que falta y ayuda a los suyos, el alba le responda.", EpilogueController.BeatAction.None, null),
             };
             var so = new SerializedObject(controller);
-            SerializedProperty array = so.FindProperty("beats");
-            array.arraySize = beats.Length;
-            for (int i = 0; i < beats.Length; i++)
+            foreach ((string field, var list) in new[] { ("beats", beats), ("normalBeats", normal) })
             {
-                SerializedProperty b = array.GetArrayElementAtIndex(i);
-                b.FindPropertyRelative("speaker").stringValue = beats[i].speaker;
-                b.FindPropertyRelative("text").stringValue = beats[i].text;
-                b.FindPropertyRelative("action").intValue = (int)beats[i].action;
-                b.FindPropertyRelative("voice").objectReferenceValue = VoiceClip($"vo_epi_{i + 1:00}");
+                SerializedProperty array = so.FindProperty(field);
+                array.arraySize = list.Length;
+                for (int i = 0; i < list.Length; i++)
+                {
+                    SerializedProperty b = array.GetArrayElementAtIndex(i);
+                    b.FindPropertyRelative("speaker").stringValue = list[i].speaker;
+                    b.FindPropertyRelative("text").stringValue = list[i].text;
+                    b.FindPropertyRelative("action").intValue = (int)list[i].action;
+                    b.FindPropertyRelative("voice").objectReferenceValue = list[i].voice != null ? VoiceClip(list[i].voice) : null;
+                }
             }
             so.ApplyModifiedPropertiesWithoutUndo();
             RetargetLights();

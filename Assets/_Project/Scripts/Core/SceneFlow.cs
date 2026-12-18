@@ -11,28 +11,45 @@ namespace KeeperOfMemories.Core
     {
         public const string MainMenu = "MainMenu";
         public const string IntroStory = "IntroStory";
+        /// <summary>Nivel 0 / Hub: la aldea donde despierta el Guardián (base segura con Herrero y Herbolaria).</summary>
+        public const string Hub = "Village_Oakhaven";
+        /// <summary>Nivel 1: el bosque gótico entre la aldea y el castillo (Árbol de los Susurros).</summary>
+        public const string Forest = "Forest_WhisperingWoods";
+        /// <summary>Nivel 2 en la estructura ampliada (Los Archivos Hundidos). Se conserva el nombre histórico.</summary>
         public const string Level1 = "Castle_Demo";
         public const string Level2 = "Level2_ClockworkScriptorium";
         public const string Level3 = "Level3_SanctumOfTheDevourer";
         public const string Epilogue = "Epilogue_WhisperingTree";
         public const string Credits = "Credits";
 
-        public static readonly string[] Order = { MainMenu, IntroStory, Level1, Level2, Level3, Epilogue, Credits };
+        public static readonly string[] Order =
+            { MainMenu, IntroStory, Hub, Forest, Level1, Level2, Level3, Epilogue, Credits };
 
-        /// <summary>La escena que sigue a <paramref name="current"/>; tras los créditos vuelve al menú.</summary>
+        /// <summary>
+        /// La escena que sigue a <paramref name="current"/>; tras los créditos vuelve al menú. Salta las escenas
+        /// que no están en Build Settings (p. ej., la Aldea y el Bosque antes de "Build Expanded World").
+        /// </summary>
         public static string Next(string current)
         {
             int index = Array.IndexOf(Order, current);
-            return index < 0 || index + 1 >= Order.Length ? MainMenu : Order[index + 1];
+            if (index < 0) return MainMenu;
+            for (int i = index + 1; i < Order.Length; i++)
+                if (IsInBuild(Order[i])) return Order[i];
+            return MainMenu;
         }
+
+        /// <summary>True si la escena se puede cargar (está registrada y activa en Build Settings).</summary>
+        public static bool IsInBuild(string scene) => !string.IsNullOrEmpty(scene) && Application.CanStreamedLevelBeLoaded(scene);
 
         public static string LevelTitle(string scene)
         {
             switch (scene)
             {
-                case Level1: return "I · Los Archivos Hundidos";
-                case Level2: return "II · El Scriptorium de Engranajes";
-                case Level3: return "III · El Santuario del Devorador";
+                case Hub: return "0 · La Aldea de Oakhaven";
+                case Forest: return "I · El Bosque de los Susurros";
+                case Level1: return "II · Los Archivos Hundidos";
+                case Level2: return "III · El Scriptorium de Engranajes";
+                case Level3: return "IV · El Santuario del Devorador";
                 case Epilogue: return "Epílogo · El Árbol de los Susurros";
                 default: return string.Empty;
             }

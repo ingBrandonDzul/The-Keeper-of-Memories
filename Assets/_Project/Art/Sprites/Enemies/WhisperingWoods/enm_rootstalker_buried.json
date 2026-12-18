@@ -1,0 +1,18 @@
+{
+  "asset": "enm_rootstalker",
+  "animation": "buried",
+  "cell_w": 384,
+  "cell_h": 384,
+  "frames": 2,
+  "columns": 2,
+  "rows": 1,
+  "fps": 3,
+  "ppu": 96,
+  "pixel_scale": 3,
+  "pivot": [
+    0.5,
+    0.0625
+  ],
+  "normals": true,
+  "loop": true
+}

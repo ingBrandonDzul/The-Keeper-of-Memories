@@ -1,0 +1,10 @@
+{
+  "asset": "env_village_castle_far",
+  "type": "prop",
+  "ppu": 32,
+  "normals": false,
+  "pivot": [
+    0.5,
+    0.0
+  ]
+}

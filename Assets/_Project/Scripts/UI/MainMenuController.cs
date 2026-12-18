@@ -9,13 +9,17 @@ using UnityEngine.UI;
 namespace KeeperOfMemories.UI
 {
     /// <summary>
-    /// Menú principal: JUGAR (nueva partida → historia de introducción), DIFICULTAD (Fácil / Normal /
+    /// Menú principal: CONTINUAR (solo si hay partida guardada: vuelve a la última vela encendida con todo el
+    /// progreso), JUGAR (nueva partida → historia de introducción), DIFICULTAD (Fácil / Normal /
     /// Difícil, se cambia con cada pulsación y se recuerda entre sesiones), CONTROLES (teclado y mando),
     /// CRÉDITOS (panel con los datos del proyecto) y SALIR. Música melancólica de órgano y piano.
     /// Los paneles se abren con un fundido; Esc o VOLVER los cierran.
     /// </summary>
     public class MainMenuController : MonoBehaviour
     {
+        [SerializeField] private Button continueButton;
+        [SerializeField] private TMP_Text saveSummaryText;
+        [SerializeField] private TMP_Text emblemText;
         [SerializeField] private Button playButton;
         [SerializeField] private Button difficultyButton;
         [SerializeField] private TMP_Text difficultyLabel;
@@ -35,6 +39,7 @@ namespace KeeperOfMemories.UI
 
         private void Awake()
         {
+            if (continueButton != null) continueButton.onClick.AddListener(Continue);
             if (playButton != null) playButton.onClick.AddListener(Play);
             if (difficultyButton != null) difficultyButton.onClick.AddListener(CycleDifficulty);
             if (controlsButton != null) controlsButton.onClick.AddListener(OpenControls);
@@ -45,6 +50,59 @@ namespace KeeperOfMemories.UI
             SetGroup(creditsPanel, 0f);
             SetGroup(controlsPanel, 0f);
             RefreshDifficulty();
+            RefreshSave();
+        }
+
+        /// <summary>CONTINUAR solo con partida guardada; debajo, la zona, la exploración y el tiempo jugado.</summary>
+        private void RefreshSave()
+        {
+            SaveData save = SaveSystem.HasSave ? SaveSystem.Peek() : null;
+            bool hasSave = save != null;
+            if (continueButton != null)
+            {
+                continueButton.interactable = hasSave;
+                var label = continueButton.GetComponentInChildren<TMP_Text>();
+                if (label != null) label.alpha = hasSave ? 1f : 0.35f;
+                if (!hasSave) SkipInNavigation(continueButton);
+            }
+            if (saveSummaryText != null)
+            {
+                saveSummaryText.text = hasSave
+                    ? $"{SceneNames.LevelTitle(save.scene)} · {save.explorationPercent:0}% · {SaveSystem.FormatPlayTime(save.playSeconds)}"
+                    : string.Empty;
+            }
+            if (emblemText != null)
+            {
+                emblemText.text = EndingConditions.HasTrueEndingEmblem ? "◂ Emblema del Alba: la promesa cumplida ▸" : string.Empty;
+            }
+        }
+
+        /// <summary>Saca un botón deshabilitado de la navegación explícita (mando y teclado lo saltan).</summary>
+        private void SkipInNavigation(Selectable skipped)
+        {
+            Navigation own = skipped.navigation;
+            foreach (Selectable s in GetComponentsInChildren<Selectable>(true))
+            {
+                if (s == skipped || s.navigation.mode != Navigation.Mode.Explicit) continue;
+                Navigation nav = s.navigation;
+                if (nav.selectOnUp == skipped) nav.selectOnUp = own.selectOnUp;
+                if (nav.selectOnDown == skipped) nav.selectOnDown = own.selectOnDown;
+                if (nav.selectOnLeft == skipped) nav.selectOnLeft = own.selectOnLeft;
+                if (nav.selectOnRight == skipped) nav.selectOnRight = own.selectOnRight;
+                s.navigation = nav;
+            }
+        }
+
+        public void Continue()
+        {
+            if (_starting || !SaveSystem.HasSave) return;
+            _starting = true;
+            AudioManager.StopMusic(1.2f);
+            if (!SaveSystem.ContinueGame())
+            {
+                _starting = false;
+                RefreshSave();
+            }
         }
 
         public void CycleDifficulty()
@@ -63,7 +121,7 @@ namespace KeeperOfMemories.UI
             Time.timeScale = 1f;
             AudioManager.PlayMusic(MusicTrack.Menu, 2.5f);
             SceneFlow.FadeInFromBlack(1.2f);
-            Select(playButton);
+            Select(continueButton != null && continueButton.interactable ? continueButton : playButton);
         }
 
         private void Update()

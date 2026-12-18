@@ -58,9 +58,18 @@ namespace KeeperOfMemories.Player
             ApplyBonus();
         }
 
+        /// <summary>PV extra de los amuletos equipados (lo envía el CharmManager); total, no incremento.</summary>
+        public void SetCharmBonusMaxHealth(int totalBonus)
+        {
+            _charmBonus = Mathf.Max(0, totalBonus);
+            ApplyBonus();
+        }
+
+        private int _charmBonus;
+
         private void ApplyBonus()
         {
-            int totalBonus = _memoryBonus + _itemBonus;
+            int totalBonus = _memoryBonus + _itemBonus + _charmBonus;
             if (totalBonus == _appliedBonus) return;
             _appliedBonus = totalBonus;
             _health.SetMaxHealth(_baseMaxHealth + totalBonus);

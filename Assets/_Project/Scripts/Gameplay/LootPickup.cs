@@ -175,7 +175,8 @@ namespace KeeperOfMemories.Gameplay
             Vector2 at = transform.position;
             if (_kind == LootKind.Coin)
             {
-                PlayerProgress.AddCoins(_value);
+                // Amuletos (p. ej., Sello del Juramento) suben la ganancia; los puntos siguen siendo por moneda base.
+                PlayerProgress.AddCoins(Mathf.Max(1, Mathf.RoundToInt(_value * PlayerProgress.CoinGainMultiplier)));
                 ScoreManager.Add(_value * ScoreManager.CoinPoints);
                 AudioManager.PlaySfx(Sfx.Coin, 1f, Random.Range(0.95f, 1.12f));
                 SpriteFx.Burst(at, CoinGold, 5, 1.8f, 0.3f, 0f);

@@ -1,0 +1,12 @@
+{
+  "asset": "env_forest_bg_far",
+  "type": "background",
+  "ppu": 32,
+  "normals": false,
+  "pivot": [
+    0.5,
+    0.0
+  ],
+  "parallax": 0.9,
+  "tileable_x": true
+}

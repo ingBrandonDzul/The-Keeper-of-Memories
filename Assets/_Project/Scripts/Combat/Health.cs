@@ -27,6 +27,11 @@ namespace KeeperOfMemories.Combat
         public bool IsInvulnerable => Time.time < _invulnerableUntil;
         /// <summary>Multiplica el daño recibido (la Ascensión del Guardián lo baja a la mitad).</summary>
         public float DamageTakenMultiplier { get; set; } = 1f;
+        /// <summary>Armadura del equipo (amuletos como Corazón de Hierro). Aparte de la Ascensión para no pisarse.</summary>
+        public float EquipmentDamageTakenMultiplier { get; set; } = 1f;
+        /// <summary>Filtro opcional que ajusta el daño antes de aplicarlo (el escudo del Autómata del Juramento).
+        /// Recibe el golpe y la cantidad; devuelve la cantidad final.</summary>
+        public Func<DamageInfo, int, int> DamageFilter { get; set; }
 
         private void Awake()
         {
@@ -47,7 +52,9 @@ namespace KeeperOfMemories.Combat
 
             int amount = Mathf.Max(0, info.Amount);
             if (team == Team.Player && info.SourceTeam == Team.Enemy) amount = Difficulty.ScaleDamage(amount);
-            if (DamageTakenMultiplier != 1f && amount > 0) amount = Mathf.Max(1, Mathf.RoundToInt(amount * DamageTakenMultiplier));
+            if (DamageFilter != null) amount = Mathf.Max(0, DamageFilter(info, amount));
+            float taken = DamageTakenMultiplier * EquipmentDamageTakenMultiplier;
+            if (taken != 1f && amount > 0) amount = Mathf.Max(1, Mathf.RoundToInt(amount * taken));
             Current = Mathf.Max(0, Current - amount);
             if (invulnerabilityOnHit > 0f) GrantInvulnerability(invulnerabilityOnHit);
 

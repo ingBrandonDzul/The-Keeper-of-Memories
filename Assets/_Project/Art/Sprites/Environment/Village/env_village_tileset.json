@@ -1,0 +1,262 @@
+{
+  "asset": "env_village_tileset",
+  "type": "atlas",
+  "ppu": 32,
+  "width": 512,
+  "height": 256,
+  "normals": true,
+  "sprites": [
+    {
+      "name": "env_village_floor_top_a",
+      "kind": "tile",
+      "x": 416,
+      "y": 160,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_village_floor_top_b",
+      "kind": "tile",
+      "x": 448,
+      "y": 160,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_village_floor_fill_a",
+      "kind": "tile",
+      "x": 480,
+      "y": 160,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_village_floor_fill_b",
+      "kind": "tile",
+      "x": 0,
+      "y": 224,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_village_wall_a",
+      "kind": "tile",
+      "x": 32,
+      "y": 224,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_village_wall_b",
+      "kind": "tile",
+      "x": 64,
+      "y": 224,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_village_ledge_l",
+      "kind": "tile",
+      "x": 192,
+      "y": 224,
+      "w": 32,
+      "h": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_village_ledge_m",
+      "kind": "tile",
+      "x": 224,
+      "y": 224,
+      "w": 32,
+      "h": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_village_ledge_r",
+      "kind": "tile",
+      "x": 256,
+      "y": 224,
+      "w": 32,
+      "h": 16,
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "name": "env_village_cabin_small",
+      "kind": "prop",
+      "x": 352,
+      "y": 0,
+      "w": 128,
+      "h": 128,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "env_village_cabin_large",
+      "kind": "prop",
+      "x": 0,
+      "y": 0,
+      "w": 192,
+      "h": 160,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "env_village_cabin_ruined",
+      "kind": "prop",
+      "x": 192,
+      "y": 0,
+      "w": 160,
+      "h": 128,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "env_village_lantern",
+      "kind": "prop",
+      "x": 480,
+      "y": 0,
+      "w": 32,
+      "h": 96,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "env_village_fence",
+      "kind": "prop",
+      "x": 352,
+      "y": 160,
+      "w": 64,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "env_village_bridge",
+      "kind": "prop",
+      "x": 0,
+      "y": 160,
+      "w": 192,
+      "h": 64,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "env_village_well",
+      "kind": "prop",
+      "x": 192,
+      "y": 160,
+      "w": 64,
+      "h": 64,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "env_village_chest_closed",
+      "kind": "prop",
+      "x": 96,
+      "y": 224,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "env_village_chest_open",
+      "kind": "prop",
+      "x": 128,
+      "y": 224,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "env_village_signpost",
+      "kind": "prop",
+      "x": 320,
+      "y": 160,
+      "w": 32,
+      "h": 64,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "env_village_anvil",
+      "kind": "prop",
+      "x": 160,
+      "y": 224,
+      "w": 32,
+      "h": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "env_village_herb_stall",
+      "kind": "prop",
+      "x": 256,
+      "y": 160,
+      "w": 64,
+      "h": 64,
+      "pivot": [
+        0.5,
+        0.0
+      ]
+    }
+  ]
+}

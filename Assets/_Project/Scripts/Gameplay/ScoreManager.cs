@@ -100,6 +100,16 @@ namespace KeeperOfMemories.Gameplay
             Changed?.Invoke(Score, 0);
         }
 
+        /// <summary>Partida cargada: puntaje y muertes de la partida guardada.</summary>
+        public static void RestoreState(int score, int deaths)
+        {
+            Score = Mathf.Max(0, score);
+            Deaths = Mathf.Max(0, deaths);
+            LastDeathPenalty = 0;
+            RecordAtStart = Record;
+            Changed?.Invoke(Score, 0);
+        }
+
         /// <summary>Suma puntos (ya multiplicados por la dificultad) y actualiza el récord.</summary>
         public static void Add(int basePoints)
         {

@@ -1,0 +1,676 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 290c811bb4e1ff94a893128070c5df13, type: 3}
+  m_Name: KeeperWorldMap
+  m_EditorClassIdentifier: Assembly-CSharp::KeeperOfMemories.Gameplay.MapCatalogSO
+  rooms:
+  - id: HUB_plaza
+    scene: Village_Oakhaven
+    displayName: Plaza de Oakhaven
+    rect:
+      serializedVersion: 2
+      x: -12
+      y: -2
+      width: 28
+      height: 16
+    secret: 0
+  - id: HUB_mercado
+    scene: Village_Oakhaven
+    displayName: Calle del Mercado
+    rect:
+      serializedVersion: 2
+      x: 16
+      y: -2
+      width: 28
+      height: 16
+    secret: 0
+  - id: HUB_molino
+    scene: Village_Oakhaven
+    displayName: Camino del Molino
+    rect:
+      serializedVersion: 2
+      x: 44
+      y: -2
+      width: 28
+      height: 16
+    secret: 0
+  - id: FOR_linde
+    scene: Forest_WhisperingWoods
+    displayName: Linde del Bosque
+    rect:
+      serializedVersion: 2
+      x: -12
+      y: 0
+      width: 34
+      height: 13
+    secret: 0
+  - id: FOR_claro
+    scene: Forest_WhisperingWoods
+    displayName: Claro del Pozo
+    rect:
+      serializedVersion: 2
+      x: 22
+      y: 0
+      width: 22
+      height: 13
+    secret: 0
+  - id: FOR_arbol
+    scene: Forest_WhisperingWoods
+    displayName: "\xC1rbol de los Susurros"
+    rect:
+      serializedVersion: 2
+      x: 44
+      y: 0
+      width: 24
+      height: 13
+    secret: 0
+  - id: FOR_copa
+    scene: Forest_WhisperingWoods
+    displayName: "Copa del \xC1rbol"
+    rect:
+      serializedVersion: 2
+      x: 53
+      y: 8
+      width: 13
+      height: 7
+    secret: 0
+  - id: FOR_ramas
+    scene: Forest_WhisperingWoods
+    displayName: Ruta de las Ramas
+    rect:
+      serializedVersion: 2
+      x: 66
+      y: 13
+      width: 14
+      height: 8
+    secret: 0
+  - id: FOR_nido
+    scene: Forest_WhisperingWoods
+    displayName: "Nido del B\xFAho"
+    rect:
+      serializedVersion: 2
+      x: 80
+      y: 19
+      width: 12
+      height: 5
+    secret: 0
+  - id: FOR_loma
+    scene: Forest_WhisperingWoods
+    displayName: La Loma
+    rect:
+      serializedVersion: 2
+      x: 68
+      y: 1.5
+      width: 22
+      height: 11.5
+    secret: 0
+  - id: FOR_tumbas
+    scene: Forest_WhisperingWoods
+    displayName: Cementerio Olvidado
+    rect:
+      serializedVersion: 2
+      x: 90
+      y: 0
+      width: 26
+      height: 13
+    secret: 0
+  - id: FOR_hondonada
+    scene: Forest_WhisperingWoods
+    displayName: Hondonada
+    rect:
+      serializedVersion: 2
+      x: 116
+      y: 0
+      width: 17
+      height: 13
+    secret: 0
+  - id: FOR_arena
+    scene: Forest_WhisperingWoods
+    displayName: "Arena del Guardi\xE1n de las Ra\xEDces"
+    rect:
+      serializedVersion: 2
+      x: 133
+      y: 0
+      width: 26
+      height: 14
+    secret: 0
+  - id: FOR_senda
+    scene: Forest_WhisperingWoods
+    displayName: Senda al Castillo
+    rect:
+      serializedVersion: 2
+      x: 159
+      y: 0
+      width: 9
+      height: 13
+    secret: 0
+  - id: FOR_pozo
+    scene: Forest_WhisperingWoods
+    displayName: "Pozo de las Ra\xEDces"
+    rect:
+      serializedVersion: 2
+      x: 22
+      y: -14
+      width: 6
+      height: 14
+    secret: 0
+  - id: FOR_cavernas
+    scene: Forest_WhisperingWoods
+    displayName: Cavernas Hundidas
+    rect:
+      serializedVersion: 2
+      x: -4
+      y: -14
+      width: 26
+      height: 10
+    secret: 0
+  - id: FOR_escondite
+    scene: Forest_WhisperingWoods
+    displayName: "Escondite de las Ra\xEDces"
+    rect:
+      serializedVersion: 2
+      x: -12
+      y: -14
+      width: 7
+      height: 10
+    secret: 1
+  - id: FOR_cav_este
+    scene: Forest_WhisperingWoods
+    displayName: Cavernas del Este
+    rect:
+      serializedVersion: 2
+      x: 28
+      y: -14
+      width: 12
+      height: 10
+    secret: 0
+  - id: FOR_bolsa
+    scene: Forest_WhisperingWoods
+    displayName: Bolsa de la Reja
+    rect:
+      serializedVersion: 2
+      x: 41
+      y: -14
+      width: 15
+      height: 14
+    secret: 0
+  - id: FOR_esporas
+    scene: Forest_WhisperingWoods
+    displayName: "Galer\xEDa de Esporas"
+    rect:
+      serializedVersion: 2
+      x: 57
+      y: -14
+      width: 5.5
+      height: 10
+    secret: 0
+  - id: FOR_corazon
+    scene: Forest_WhisperingWoods
+    displayName: "Coraz\xF3n de la Ra\xEDz"
+    rect:
+      serializedVersion: 2
+      x: 63
+      y: -14
+      width: 5
+      height: 10
+    secret: 0
+  - id: L1_vestibulo
+    scene: Castle_Demo
+    displayName: "Vest\xEDbulo de los Archivos"
+    rect:
+      serializedVersion: 2
+      x: -10
+      y: -2
+      width: 20
+      height: 13
+    secret: 0
+  - id: L1_lectura
+    scene: Castle_Demo
+    displayName: Sala de Lectura
+    rect:
+      serializedVersion: 2
+      x: 10
+      y: -2
+      width: 20
+      height: 13
+    secret: 0
+  - id: L1_abismo
+    scene: Castle_Demo
+    displayName: El Abismo
+    rect:
+      serializedVersion: 2
+      x: 30
+      y: -8
+      width: 6.5
+      height: 19
+    secret: 0
+  - id: L1_sello
+    scene: Castle_Demo
+    displayName: "Sal\xF3n del Sello"
+    rect:
+      serializedVersion: 2
+      x: 36.5
+      y: -2
+      width: 16.5
+      height: 13
+    secret: 0
+  - id: L1_galeria
+    scene: Castle_Demo
+    displayName: "Galer\xEDa Alta"
+    rect:
+      serializedVersion: 2
+      x: 17
+      y: 11
+      width: 29
+      height: 15
+    secret: 0
+  - id: L1_escondite
+    scene: Castle_Demo
+    displayName: Escondite del Copista
+    rect:
+      serializedVersion: 2
+      x: 47
+      y: 18
+      width: 6
+      height: 8
+    secret: 1
+  - id: L1_pasillo
+    scene: Castle_Demo
+    displayName: Pasillo Este
+    rect:
+      serializedVersion: 2
+      x: 53
+      y: 0
+      width: 22
+      height: 8
+    secret: 0
+  - id: L1_pozo
+    scene: Castle_Demo
+    displayName: Pozo de Ascenso
+    rect:
+      serializedVersion: 2
+      x: 54
+      y: -14
+      width: 4
+      height: 14
+    secret: 0
+  - id: L1_tunel
+    scene: Castle_Demo
+    displayName: "T\xFAnel de la Reja"
+    rect:
+      serializedVersion: 2
+      x: 58
+      y: -14
+      width: 10
+      height: 4.5
+    secret: 0
+  - id: L1_caida
+    scene: Castle_Demo
+    displayName: "Ca\xEDda a la Cripta"
+    rect:
+      serializedVersion: 2
+      x: 68
+      y: -14
+      width: 7
+      height: 14
+    secret: 0
+  - id: L1_cripta
+    scene: Castle_Demo
+    displayName: Cripta de los Copistas
+    rect:
+      serializedVersion: 2
+      x: 75
+      y: -14
+      width: 9
+      height: 10
+    secret: 0
+  - id: L1_relicario
+    scene: Castle_Demo
+    displayName: Relicario de la Resonancia
+    rect:
+      serializedVersion: 2
+      x: 84
+      y: -14
+      width: 19
+      height: 10
+    secret: 0
+  - id: L1_terraza
+    scene: Castle_Demo
+    displayName: Terraza de Tinta
+    rect:
+      serializedVersion: 2
+      x: 75
+      y: 0
+      width: 15
+      height: 8
+    secret: 0
+  - id: L1_boveda
+    scene: Castle_Demo
+    displayName: "B\xF3veda Sellada"
+    rect:
+      serializedVersion: 2
+      x: 91
+      y: 0
+      width: 12
+      height: 8
+    secret: 1
+  - id: L2_vestibulo
+    scene: Level2_ClockworkScriptorium
+    displayName: "Vest\xEDbulo del Scriptorium"
+    rect:
+      serializedVersion: 2
+      x: -9
+      y: 0
+      width: 29
+      height: 12
+    secret: 0
+  - id: L2_pozo_entrada
+    scene: Level2_ClockworkScriptorium
+    displayName: Pozo de la Entrada
+    rect:
+      serializedVersion: 2
+      x: -9
+      y: -6
+      width: 8
+      height: 4.5
+    secret: 0
+  - id: L2_tunel
+    scene: Level2_ClockworkScriptorium
+    displayName: "T\xFAnel Olvidado"
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: -6
+      width: 19
+      height: 4.5
+    secret: 1
+  - id: L2_engranajes
+    scene: Level2_ClockworkScriptorium
+    displayName: Pozo de Engranajes
+    rect:
+      serializedVersion: 2
+      x: 20
+      y: -6
+      width: 10
+      height: 18
+    secret: 0
+  - id: L2_salon
+    scene: Level2_ClockworkScriptorium
+    displayName: "Sal\xF3n de los Relojes"
+    rect:
+      serializedVersion: 2
+      x: 30
+      y: 0
+      width: 37
+      height: 12
+    secret: 0
+  - id: L2_galeria
+    scene: Level2_ClockworkScriptorium
+    displayName: "Galer\xEDa Superior"
+    rect:
+      serializedVersion: 2
+      x: 67
+      y: 8
+      width: 44
+      height: 10
+    secret: 0
+  - id: L2_torre
+    scene: Level2_ClockworkScriptorium
+    displayName: Escalera de la Torre
+    rect:
+      serializedVersion: 2
+      x: 72
+      y: 11
+      width: 12
+      height: 8
+    secret: 0
+  - id: L2_reloj
+    scene: Level2_ClockworkScriptorium
+    displayName: "Galer\xEDa del Reloj"
+    rect:
+      serializedVersion: 2
+      x: 84
+      y: 19
+      width: 14
+      height: 4.5
+    secret: 0
+  - id: L2_camara
+    scene: Level2_ClockworkScriptorium
+    displayName: "C\xE1mara del Copista"
+    rect:
+      serializedVersion: 2
+      x: 99
+      y: 19
+      width: 5
+      height: 4.5
+    secret: 1
+  - id: L2_juramento
+    scene: Level2_ClockworkScriptorium
+    displayName: Sala del Juramento
+    rect:
+      serializedVersion: 2
+      x: 113
+      y: 8
+      width: 26
+      height: 14
+    secret: 0
+  - id: L2_antecamara
+    scene: Level2_ClockworkScriptorium
+    displayName: "Antec\xE1mara del Santuario"
+    rect:
+      serializedVersion: 2
+      x: 139
+      y: 8
+      width: 8
+      height: 14
+    secret: 0
+  - id: L3_umbral
+    scene: Level3_SanctumOfTheDevourer
+    displayName: Umbral del Santuario
+    rect:
+      serializedVersion: 2
+      x: -8
+      y: 0
+      width: 12
+      height: 14
+    secret: 0
+  - id: L3_nave
+    scene: Level3_SanctumOfTheDevourer
+    displayName: Nave del Devorador
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 0
+      width: 38
+      height: 14
+    secret: 0
+  markers:
+  - scene: Village_Oakhaven
+    id: HUB_cabana
+    type: 0
+    position: {x: -1.5, y: 0}
+    label: Vela
+  - scene: Village_Oakhaven
+    id: Portal_ToForest
+    type: 4
+    position: {x: 70, y: 0}
+    label: Portal
+  - scene: Forest_WhisperingWoods
+    id: gate:FOR_gate_pocket
+    type: 3
+    position: {x: 40.5, y: -14}
+    label: Reja
+  - scene: Forest_WhisperingWoods
+    id: InkCurtain_FOR_curtain_spores
+    type: 5
+    position: {x: 56.5, y: -11.5}
+    label: Cortina de Tinta
+  - scene: Forest_WhisperingWoods
+    id: FOR_cavernas
+    type: 0
+    position: {x: 10, y: -14}
+    label: Vela
+  - scene: Forest_WhisperingWoods
+    id: FOR_arena
+    type: 0
+    position: {x: 125, y: 0}
+    label: Vela
+  - scene: Forest_WhisperingWoods
+    id: BOSS_ROOTWARDEN
+    type: 1
+    position: {x: 150, y: 0.05}
+    label: "El Guardi\xE1n de las Ra\xEDces"
+  - scene: Forest_WhisperingWoods
+    id: FOR_seal_root
+    type: 2
+    position: {x: 62.5, y: -14}
+    label: Sello de Memoria
+  - scene: Forest_WhisperingWoods
+    id: FOR_entrada
+    type: 0
+    position: {x: 1, y: 0}
+    label: Vela
+  - scene: Forest_WhisperingWoods
+    id: FOR_arbol
+    type: 0
+    position: {x: 50.5, y: 0}
+    label: Vela
+  - scene: Forest_WhisperingWoods
+    id: FOR_tumbas
+    type: 0
+    position: {x: 91.5, y: 0}
+    label: Vela
+  - scene: Forest_WhisperingWoods
+    id: Portal_ToVillage
+    type: 4
+    position: {x: -9.5, y: 0}
+    label: Portal
+  - scene: Forest_WhisperingWoods
+    id: Portal_ToCastle
+    type: 4
+    position: {x: 165.8, y: 0}
+    label: Portal
+  - scene: Castle_Demo
+    id: L1_seal_promise
+    type: 2
+    position: {x: 49, y: 0}
+    label: Sello de Memoria
+  - scene: Castle_Demo
+    id: L1_entrada
+    type: 0
+    position: {x: 2.5, y: 0}
+    label: Vela
+  - scene: Castle_Demo
+    id: L1_abismo
+    type: 0
+    position: {x: 26, y: 0}
+    label: Vela
+  - scene: Castle_Demo
+    id: L1_sello
+    type: 0
+    position: {x: 42, y: 0}
+    label: Vela
+  - scene: Castle_Demo
+    id: Portal_ToForest
+    type: 4
+    position: {x: -9, y: 0}
+    label: Portal
+  - scene: Castle_Demo
+    id: L1_galeria
+    type: 0
+    position: {x: 31, y: 18}
+    label: Vela
+  - scene: Castle_Demo
+    id: L1_cripta
+    type: 0
+    position: {x: 71.5, y: -14}
+    label: Vela
+  - scene: Castle_Demo
+    id: L1_seal_reliquary
+    type: 2
+    position: {x: 84, y: -14}
+    label: Sello de Memoria
+  - scene: Castle_Demo
+    id: gate:L1_gate_crypt
+    type: 3
+    position: {x: 58.5, y: -14}
+    label: Reja
+  - scene: Castle_Demo
+    id: InkCurtain_L1_curtain_vault
+    type: 5
+    position: {x: 90.5, y: 2.5}
+    label: Cortina de Tinta
+  - scene: Castle_Demo
+    id: Portal_ToScriptorium
+    type: 4
+    position: {x: 78.5, y: -14}
+    label: Portal
+  - scene: Level2_ClockworkScriptorium
+    id: gate:L2_gate_tunnel
+    type: 3
+    position: {x: -0.5, y: -6}
+    label: Reja
+  - scene: Level2_ClockworkScriptorium
+    id: InkCurtain_L2_curtain_clock
+    type: 5
+    position: {x: 98.5, y: 19.75}
+    label: Cortina de Tinta
+  - scene: Level2_ClockworkScriptorium
+    id: L2_torre
+    type: 0
+    position: {x: 86, y: 19}
+    label: Vela
+  - scene: Level2_ClockworkScriptorium
+    id: L2_antesala
+    type: 0
+    position: {x: 107.5, y: 8}
+    label: Vela
+  - scene: Level2_ClockworkScriptorium
+    id: BOSS_OATHBREAKER
+    type: 1
+    position: {x: 130, y: 8.05}
+    label: "El Aut\xF3mata del Juramento"
+  - scene: Level2_ClockworkScriptorium
+    id: L2_entrada
+    type: 0
+    position: {x: 2, y: 0}
+    label: Vela
+  - scene: Level2_ClockworkScriptorium
+    id: L2_salon
+    type: 0
+    position: {x: 33, y: 0}
+    label: Vela
+  - scene: Level2_ClockworkScriptorium
+    id: L2_galeria
+    type: 0
+    position: {x: 70, y: 8}
+    label: Vela
+  - scene: Level2_ClockworkScriptorium
+    id: L2_seal_resonance
+    type: 2
+    position: {x: 101, y: 8}
+    label: Sello de Memoria
+  - scene: Level2_ClockworkScriptorium
+    id: Portal_Exit
+    type: 4
+    position: {x: 144, y: 8}
+    label: Portal
+  - scene: Level3_SanctumOfTheDevourer
+    id: L3_umbral
+    type: 0
+    position: {x: -3, y: 0}
+    label: Vela
+  - scene: Level3_SanctumOfTheDevourer
+    id: BOSS_DEVOURER
+    type: 1
+    position: {x: 30, y: 0.05}
+    label: El Devorador de Memorias

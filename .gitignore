@@ -77,3 +77,6 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
+
+# Caché de Python de Tools/
+__pycache__/

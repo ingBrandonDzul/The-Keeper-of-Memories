@@ -1,0 +1,24 @@
+{
+  "asset": "bos_oathbreaker",
+  "animation": "guard_break",
+  "cell_w": 960,
+  "cell_h": 672,
+  "frames": 4,
+  "columns": 4,
+  "rows": 1,
+  "fps": 8,
+  "ppu": 96,
+  "pixel_scale": 3,
+  "pivot": [
+    0.5,
+    0.035714
+  ],
+  "normals": true,
+  "loop": false,
+  "durations": [
+    0.08,
+    0.14,
+    0.2,
+    0.4
+  ]
+}

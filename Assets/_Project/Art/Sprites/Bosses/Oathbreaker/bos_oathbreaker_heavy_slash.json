@@ -1,0 +1,26 @@
+{
+  "asset": "bos_oathbreaker",
+  "animation": "heavy_slash",
+  "cell_w": 960,
+  "cell_h": 672,
+  "frames": 6,
+  "columns": 4,
+  "rows": 2,
+  "fps": 10,
+  "ppu": 96,
+  "pixel_scale": 3,
+  "pivot": [
+    0.5,
+    0.035714
+  ],
+  "normals": true,
+  "loop": false,
+  "durations": [
+    0.2,
+    0.26,
+    0.24,
+    0.06,
+    0.14,
+    0.2
+  ]
+}

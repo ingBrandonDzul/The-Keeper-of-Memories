@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 650756e096cfdfb4baf6c717736d4b63, type: 3}
+  m_Name: quest_villager_locket
+  m_EditorClassIdentifier: Assembly-CSharp::KeeperOfMemories.Quests.QuestSO
+  questId: quest_villager_locket
+  title: El Relicario de la Aldeana
+  description: "Marta perdi\xF3 el relicario con el retrato de su hija en el Bosque de los Susurros. B\xFAscalo entre las ra\xEDces."
+  giverName: Marta, la Aldeana
+  objective: 2
+  targetId: villager_locket
+  requiredAmount: 1
+  consumeOnTurnIn: 1
+  offerLines:
+  - "Guardi\xE1n... \xBFde verdad eres t\xFA? Pens\xE9 que el castillo te hab\xEDa tragado como a todos."
+  - "Perd\xED mi relicario en el bosque, cuando hu\xEDamos de las ra\xEDces que caminan. Dentro est\xE1 el retrato de mi hija."
+  - "Es lo \xFAnico que me queda de ella. Si lo encuentras... tr\xE1emelo, por favor."
+  progressLines:
+  - "El relicario brillaba como una l\xE1grima de oro. Lo perd\xED cerca de las tumbas del bosque."
+  completeLines:
+  - "Mi relicario... A\xFAn huele a ella."
+  - "T\xFA tambi\xE9n perdiste a alguien, \xBFverdad? Lo veo en tus ojos. Toma: era de mi marido. Que te d\xE9 suerte."
+  rewardCoins: 120
+  rewardCharm: {fileID: 11400000, guid: 33e59d7c98e11d74d8b6b230e755b1b2, type: 2}
+  rewardWeapon: {fileID: 0}
+  rewardCharmSlots: 0
+  rewardPotionCapacity: 0
+  rewardScore: 400

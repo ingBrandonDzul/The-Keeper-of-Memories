@@ -76,6 +76,14 @@ namespace KeeperOfMemories.EditorTools
             { "fx_inkbolt", "FX" },
             { "fx_orbitbook", "FX" },
             { "bos_memorydevourer", "Bosses/MemoryDevourer" },
+            { "enm_rootstalker", "Enemies/WhisperingWoods" },
+            { "npc_blacksmith", "Characters/NPC" },
+            { "npc_herbalist", "Characters/NPC" },
+            { "npc_villager", "Characters/NPC" },
+            { "npc_elder", "Characters/NPC" },
+            { "bos_rootwarden", "Bosses/RootWarden" },
+            { "bos_oathbreaker", "Bosses/Oathbreaker" },
+            { "fx_rootspike", "FX" },
         };
 
         /// <summary>Frame de una hoja cortada por PixelArtVisuals: {asset}_{anim}_{i}.</summary>
@@ -166,6 +174,7 @@ namespace KeeperOfMemories.EditorTools
         private static void SaveScene(Scene scene, string name)
         {
             EditorSceneManager.MarkSceneDirty(scene);
+            RegisterMapScene(scene, name);
             if (!EditorSceneManager.SaveScene(scene, ScenePath(name)))
                 throw new InvalidOperationException($"No se pudo guardar {name}.");
         }
@@ -552,16 +561,38 @@ namespace KeeperOfMemories.EditorTools
                 Controller("prp_checkpoint", "Checkpoint"), Vector2.zero, "Gameplay", 2, Lit);
             Light2D flame = PointLight("Flame Light", go.transform, position + new Vector2(0f, 2.4f), Candle, 0.15f, 0.8f);
             flame.gameObject.AddComponent<LightFlicker2D>();
-            var checkpoint = go.AddComponent<Gameplay.Checkpoint>();
-            Set(checkpoint, "checkpointId", id);
-            Set(checkpoint, "animator", sprite.GetComponent<Animator>());
-            Set(checkpoint, "flameLight", flame);
-            // Tienda de la vela: el cartel aparece con el jugador cerca y la vela encendida.
-            GameObject shop = WorldLabel(go.transform, $"E · Poción de Éter  {Gameplay.PlayerProgress.PotionPrice} monedas",
-                                         new Vector2(0f, 3.4f), Teal);
-            shop.name = "Shop Prompt";
-            shop.SetActive(false);
-            Set(checkpoint, "shopLabel", shop);
+            // Vela de descanso: E restaura vida y pociones, y guarda la partida en disco.
+            var candle = go.AddComponent<Gameplay.RestCandle>();
+            Set(candle, "checkpointId", id);
+            Set(candle, "displayName", CandleName(id));
+            Set(candle, "animator", sprite.GetComponent<Animator>());
+            Set(candle, "flameLight", flame);
+            GameObject rest = WorldLabel(go.transform, "E · Descansar", new Vector2(0f, 3.4f), Candle);
+            rest.name = "Rest Prompt";
+            rest.SetActive(false);
+            Set(candle, "restLabel", rest);
+        }
+
+        /// <summary>Nombre legible de una vela a partir de su id (FOR_arbol → "Vela del Árbol").</summary>
+        private static string CandleName(string id)
+        {
+            string key = id.Contains("_") ? id.Substring(id.IndexOf('_') + 1) : id;
+            switch (key)
+            {
+                case "entrada": return "Vela de la Entrada";
+                case "arbol": return "Vela del Árbol";
+                case "tumbas": return "Vela de las Tumbas";
+                case "abismo": return "Vela del Abismo";
+                case "sello": return "Vela del Sello";
+                case "cavernas": return "Vela de las Cavernas";
+                case "arena": return "Vela de la Arena";
+                case "galeria": return "Vela de la Galería";
+                case "cripta": return "Vela de la Cripta";
+                case "torre": return "Vela de la Torre";
+                case "plaza": return "Vela de la Plaza";
+                case "santuario": return "Vela del Santuario";
+                default: return "Vela de Descanso";
+            }
         }
 
         private static void Item(Transform parent, ItemType type, Vector2 position, string id)
@@ -718,7 +749,7 @@ namespace KeeperOfMemories.EditorTools
             Set(seal, "sealedVisual", null);
         }
 
-        private static MemorySeal NewSeal(Transform parent, Vector2 position, AbilityType ability, MemorySO memory, string prompt, string hint)
+        private static MemorySeal NewSeal(Transform parent, Vector2 position, AbilityType ability, MemorySO memory, string prompt, string hint, string id = null)
         {
             var go = new GameObject("MemorySeal");
             go.transform.SetParent(parent, false);
@@ -736,6 +767,7 @@ namespace KeeperOfMemories.EditorTools
             Set(seal, "prompt", prompt);
             Set(seal, "rejectedHint", hint);
             Set(seal, "blockingCollider", collider);
+            if (!string.IsNullOrEmpty(id)) Set(seal, "sealId", id);
             DressSeal(seal);
             return seal;
         }

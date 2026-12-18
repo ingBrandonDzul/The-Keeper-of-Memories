@@ -1,0 +1,18 @@
+{
+  "asset": "fx_rootspike",
+  "animation": "emerge",
+  "cell_w": 192,
+  "cell_h": 288,
+  "frames": 4,
+  "columns": 4,
+  "rows": 1,
+  "fps": 20,
+  "ppu": 96,
+  "pixel_scale": 3,
+  "pivot": [
+    0.5,
+    0.083333
+  ],
+  "normals": true,
+  "loop": false
+}

@@ -155,7 +155,8 @@ namespace KeeperOfMemories.EditorTools
 
         /// <summary>
         /// HUD de juego: vida (barra con retraso), recuerdos, objetos, iconos de habilidades, nombre del nivel
-        /// con minimapa lineal, avisos, diálogo, panel de recuerdos, aviso de habilidad, barra del jefe y pausa.
+        /// con minimapa Metroidvania y % de exploración, mapa completo (M), avisos, diálogo, panel de recuerdos, aviso de
+        /// habilidad, barra del jefe (grande, abajo) y pausa.
         /// </summary>
         private static Canvas BuildHud(bool bossBar)
         {
@@ -260,43 +261,92 @@ namespace KeeperOfMemories.EditorTools
             }
             iconsSo.ApplyModifiedPropertiesWithoutUndo();
 
-            // --- Nivel y minimapa ---
-            Img(Rect("Level Icon", root, topRight, topRight, new Vector2(-8f, -6f), new Vector2(24f, 24f)), UiSprite("icon_level"), Color.white);
-            TextMeshProUGUI levelText = Label("Level Name", root, topRight, topRight, new Vector2(-36f, -12f), new Vector2(260f, 12f),
+            // --- Nivel, minimapa Metroidvania y exploración (esquina superior derecha) ---
+            TextMeshProUGUI levelText = Label("Level Name", root, topRight, topRight, new Vector2(-8f, -6f), new Vector2(260f, 12f),
                                               "", 10f, Gold, TextAlignmentOptions.Right);
-            RectTransform trackFrame = Rect("Minimap", root, topRight, topRight, new Vector2(-8f, -32f), new Vector2(150f, 12f));
-            Img(trackFrame, frame, Color.white, sliced: true);
-            RectTransform track = Stretch("Track", trackFrame, 4f);
-            Img(track, white, new Color(0.18f, 0.16f, 0.26f));
-            RectTransform checkpointMarker = Rect("Checkpoint Marker", track, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(3f, 8f));
-            Img(checkpointMarker, white, Candle);
-            RectTransform playerMarker = Rect("Player Marker", track, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4f, 8f));
-            Img(playerMarker, white, Gold);
-            var minimap = trackFrame.gameObject.AddComponent<LevelMinimapUI>();
+            RectTransform mapFrame = Rect("Minimap", root, topRight, topRight, new Vector2(-8f, -20f), new Vector2(124f, 68f));
+            Img(mapFrame, frame, Color.white, sliced: true);
+            RectTransform viewport = Stretch("Viewport", mapFrame, 4f);
+            Img(viewport, white, new Color(0.05f, 0.04f, 0.09f, 0.85f));
+            viewport.gameObject.AddComponent<RectMask2D>();
+            RectTransform mapContent = Rect("Content", viewport, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            TextMeshProUGUI percentText = Label("Exploration", root, topRight, topRight, new Vector2(-8f, -90f), new Vector2(150f, 12f),
+                                                "Exploración 0%", 10f, Teal, TextAlignmentOptions.Right);
+
+            // Mapa completo (M / clic del stick izquierdo): pausa el juego.
+            RectTransform fullMap = Stretch("Full Map", root);
+            Img(fullMap, white, new Color(0.02f, 0.02f, 0.05f, 0.9f), raycast: true);
+            CanvasGroup fullGroup = Group(fullMap.gameObject, 0f);
+            RectTransform mapCard = Rect("Card", fullMap, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(600f, 330f));
+            Img(mapCard, UiSprite("ui_panel_frame"), Color.white, sliced: true);
+            TextMeshProUGUI mapTitle = Label("Title", mapCard, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -10f), new Vector2(560f, 22f),
+                                             "MAPA", 20f, Gold);
+            FitText(mapTitle, 10f, 20f);
+            RectTransform mapArea = Rect("Map Area", mapCard, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -38f), new Vector2(430f, 236f));
+            Img(mapArea, white, new Color(0.05f, 0.04f, 0.09f, 0.95f));
+            mapArea.gameObject.AddComponent<RectMask2D>();
+            RectTransform fullContent = Rect("Content", mapArea, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            Label("Zones Header", mapCard, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-14f, -38f), new Vector2(136f, 12f), "ZONAS", 10f, Silver,
+                  TextAlignmentOptions.Left);
+            TextMeshProUGUI zones = Label("Zones", mapCard, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-14f, -54f), new Vector2(136f, 120f), "", 10f,
+                                          Parchment, TextAlignmentOptions.TopLeft);
+            zones.richText = true;
+            zones.lineSpacing = 2f;
+            zones.textWrappingMode = TextWrappingModes.NoWrap;
+            // Leyenda: cuadrados de color como los marcadores del mapa.
+            (string text, Color color)[] legend =
+            {
+                ("Vela", new Color(1f, 0.69f, 0.31f)), ("Jefe pendiente", new Color(0.86f, 0.16f, 0.24f)),
+                ("Sello de Memoria", new Color(0.56f, 0.66f, 0.95f)), ("Reja cerrada", new Color(0.72f, 0.72f, 0.78f)),
+                ("Cortina de Tinta", new Color(0.66f, 0.42f, 0.92f)), ("Portal", new Color(0.56f, 0.89f, 0.82f)),
+                ("Guardián", Gold),
+            };
+            for (int i = 0; i < legend.Length; i++)
+            {
+                float y = -180f - i * 14f;
+                Img(Rect($"Legend_{i}", mapCard, new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(-144f, y - 6f), new Vector2(7f, 7f)), white,
+                    legend[i].color);
+                Label($"Legend_{i}_Text", mapCard, new Vector2(1f, 1f), new Vector2(0f, 1f), new Vector2(-136f, y), new Vector2(124f, 12f), legend[i].text,
+                      10f, Parchment, TextAlignmentOptions.Left);
+            }
+            TextMeshProUGUI mapStats = Label("Stats", mapCard, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 12f), new Vector2(570f, 12f), "",
+                                             10f, Teal);
+            FitText(mapStats, 8f, 10f);
+            Label("Close Hint", mapCard, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-14f, -12f), new Vector2(120f, 12f), "M / Esc cerrar", 10f,
+                  new Color(Silver.r, Silver.g, Silver.b, 0.6f), TextAlignmentOptions.Right);
+
+            var minimap = mapFrame.gameObject.AddComponent<MinimapUI>();
+            Set(minimap, "viewport", viewport);
+            Set(minimap, "content", mapContent);
             Set(minimap, "levelText", levelText);
-            Set(minimap, "track", track);
-            Set(minimap, "playerMarker", playerMarker);
-            Set(minimap, "checkpointMarker", checkpointMarker);
+            Set(minimap, "percentText", percentText);
+            Set(minimap, "fullMapGroup", fullGroup);
+            Set(minimap, "fullMapArea", mapArea);
+            Set(minimap, "fullMapContent", fullContent);
+            Set(minimap, "fullMapTitle", mapTitle);
+            Set(minimap, "fullMapStats", mapStats);
+            Set(minimap, "fullMapZones", zones);
+            Set(minimap, "whiteSprite", white);
 
             // --- Puntaje (bajo el minimapa) ---
-            TextMeshProUGUI scoreText = Label("Score", root, topRight, topRight, new Vector2(-8f, -48f), new Vector2(150f, 12f),
+            TextMeshProUGUI scoreText = Label("Score", root, topRight, topRight, new Vector2(-8f, -103f), new Vector2(150f, 12f),
                                               "Puntaje 000000", 10f, Gold, TextAlignmentOptions.Right);
-            TextMeshProUGUI scoreDelta = Label("Score Delta", root, topRight, topRight, new Vector2(-8f, -60f), new Vector2(80f, 12f),
+            TextMeshProUGUI scoreDelta = Label("Score Delta", root, topRight, topRight, new Vector2(-8f, -115f), new Vector2(80f, 12f),
                                                "", 10f, Gold, TextAlignmentOptions.Right);
             var scoreUi = scoreText.gameObject.AddComponent<ScoreUI>();
             Set(scoreUi, "label", scoreText);
             Set(scoreUi, "deltaText", scoreDelta);
 
             // --- Recuerdos (columna derecha, bajo el puntaje) ---
-            Img(Rect("Memory Icon", root, topRight, topRight, new Vector2(-8f, -76f), new Vector2(20f, 20f)), UiSprite("icon_memory"), Color.white);
-            TextMeshProUGUI memoryText = Label("Memory Counter", root, topRight, topRight, new Vector2(-30f, -81f), new Vector2(140f, 12f),
+            Img(Rect("Memory Icon", root, topRight, topRight, new Vector2(-8f, -129f), new Vector2(20f, 20f)), UiSprite("icon_memory"), Color.white);
+            TextMeshProUGUI memoryText = Label("Memory Counter", root, topRight, topRight, new Vector2(-30f, -134f), new Vector2(140f, 12f),
                                                "Recuerdos 0/4", 10f, Gold, TextAlignmentOptions.Right);
             var counter = memoryText.gameObject.AddComponent<MemoryCounterUI>();
             Set(counter, "label", memoryText);
 
             // --- Controles ---
             Label("Controls Hint", root, Vector2.zero, Vector2.zero, new Vector2(8f, 6f), new Vector2(560f, 12f),
-                  "A/D mover · Espacio saltar · J atacar · I arco · R poción · Tab inventario · E interactuar · Esc pausa", 10f,
+                  "A/D mover · Espacio saltar · J atacar · I arco · R poción · Tab inventario · M mapa · E interactuar · Esc pausa", 10f,
                   new Color(Silver.r, Silver.g, Silver.b, 0.55f), TextAlignmentOptions.Left);
 
             // --- Avisos ---
@@ -358,13 +408,15 @@ namespace KeeperOfMemories.EditorTools
             Set(fragmentUi, "illustration", fIllustration);
             Set(fragmentUi, "continueHint", fHint.gameObject);
 
-            // --- Jefe ---
-            if (bossBar)
+            // --- Jefe (siempre: los jefes de zona también la usan; aparece al empezar el combate) ---
             {
-                RectTransform boss = Rect("Boss Bar", root, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 26f), new Vector2(380f, 30f));
+                RectTransform boss = Rect("Boss Bar", root, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 20f), new Vector2(480f, 44f));
                 Group(boss.gameObject, 0f);
-                TextMeshProUGUI bossName = Label("Name", boss, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(380f, 12f), "", 10f, Gold);
-                RectTransform bossFrame = Rect("Frame", boss, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(380f, 14f));
+                TextMeshProUGUI bossSubtitle = Label("Subtitle", boss, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), Vector2.zero, new Vector2(480f, 12f),
+                                                     "JEFE DE ZONA", 10f, new Color(Silver.r, Silver.g, Silver.b, 0.7f));
+                TextMeshProUGUI bossName = Label("Name", boss, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -12f), new Vector2(480f, 14f),
+                                                 "", 14f, Gold);
+                RectTransform bossFrame = Rect("Frame", boss, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), Vector2.zero, new Vector2(480f, 16f));
                 Img(bossFrame, frame, Color.white, sliced: true);
                 Image bossTrail = Img(Stretch("Trailing", bossFrame, 4f), white, new Color(0.9f, 0.85f, 0.7f));
                 bossTrail.type = Image.Type.Filled;
@@ -376,6 +428,7 @@ namespace KeeperOfMemories.EditorTools
                 Set(bossUi, "fill", bossFill);
                 Set(bossUi, "trailingFill", bossTrail);
                 Set(bossUi, "nameText", bossName);
+                Set(bossUi, "subtitleText", bossSubtitle);
             }
 
             // --- Pausa ---

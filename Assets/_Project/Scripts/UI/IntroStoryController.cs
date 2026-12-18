@@ -38,7 +38,7 @@ namespace KeeperOfMemories.UI
         [SerializeField, Min(1f)] private float charactersPerSecond = 30f;
         [SerializeField, Min(0.1f)] private float holdAfterLine = 1.8f;
         [SerializeField, Min(0.05f)] private float fadeSeconds = 1f;
-        [SerializeField] private string nextScene = SceneNames.Level1;
+        [SerializeField] private string nextScene = SceneNames.Hub;
 
         private bool _leaving;
         private Coroutine _kenBurns;
@@ -178,7 +178,9 @@ namespace KeeperOfMemories.UI
             _leaving = true;
             AudioManager.StopVoice();
             AudioManager.StopMusic(1.2f);
-            SceneFlow.Load(nextScene, 1.2f, 1f);
+            // Sin la Aldea en Build Settings (mundo ampliado sin construir) se sigue al primer nivel disponible.
+            string target = SceneNames.IsInBuild(nextScene) ? nextScene : SceneNames.Next(SceneNames.IntroStory);
+            SceneFlow.Load(target, 1.2f, 1f);
         }
     }
 }

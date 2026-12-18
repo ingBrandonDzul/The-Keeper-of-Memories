@@ -1,0 +1,23 @@
+{
+  "asset": "bos_rootwarden",
+  "animation": "hurt",
+  "cell_w": 960,
+  "cell_h": 672,
+  "frames": 3,
+  "columns": 3,
+  "rows": 1,
+  "fps": 8,
+  "ppu": 96,
+  "pixel_scale": 3,
+  "pivot": [
+    0.5,
+    0.035714
+  ],
+  "normals": true,
+  "loop": false,
+  "durations": [
+    0.08,
+    0.16,
+    0.3
+  ]
+}

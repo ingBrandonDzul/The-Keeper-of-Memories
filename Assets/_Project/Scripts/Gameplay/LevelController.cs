@@ -72,7 +72,17 @@ namespace KeeperOfMemories.Gameplay
 
             if (PlayerProgress.HasCheckpoint && PlayerProgress.CheckpointScene != scene && clearForeignCheckpoint)
                 PlayerProgress.ClearCheckpoint();
-            if (player != null && PlayerProgress.HasCheckpoint && PlayerProgress.CheckpointScene == scene)
+            SpawnPoint arrival = SpawnPoint.Find(SpawnPoint.Pending);
+            SpawnPoint.Pending = null;
+            if (player != null && arrival != null)
+            {
+                // Llegada por un portal con destino (backtracking): manda sobre el inicio de la escena.
+                player.transform.position = arrival.transform.position;
+                player.Body.position = arrival.transform.position;
+                player.SetFacing(arrival.Facing);
+                _spawnPosition = arrival.transform.position;
+            }
+            else if (player != null && PlayerProgress.HasCheckpoint && PlayerProgress.CheckpointScene == scene)
             {
                 player.transform.position = PlayerProgress.CheckpointPosition;
                 player.Body.position = PlayerProgress.CheckpointPosition;

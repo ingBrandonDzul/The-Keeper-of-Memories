@@ -1,0 +1,574 @@
+fileFormatVersion: 2
+guid: 6b084c056800d4b42a4e1925ee858f16
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -376044443246521047
+    second: fx_rootspike_emerge_n_0
+  - first:
+      213: -3389328088786392216
+    second: fx_rootspike_emerge_n_1
+  - first:
+      213: 162431343983693739
+    second: fx_rootspike_emerge_n_2
+  - first:
+      213: 1688678837578595562
+    second: fx_rootspike_emerge_n_3
+  - first:
+      213: -6221491796334194628
+    second: fx_rootspike_emerge_n_4
+  - first:
+      213: 5614278146476142500
+    second: fx_rootspike_emerge_n_5
+  - first:
+      213: -3201732338653503444
+    second: fx_rootspike_emerge_n_6
+  - first:
+      213: -5812511928150431134
+    second: fx_rootspike_emerge_n_7
+  - first:
+      213: -2326699185056298555
+    second: fx_rootspike_emerge_n_8
+  - first:
+      213: 5771985314655455028
+    second: fx_rootspike_emerge_n_9
+  - first:
+      213: 6644224857891471246
+    second: fx_rootspike_emerge_n_10
+  - first:
+      213: -1666798048304075314
+    second: fx_rootspike_emerge_n_11
+  - first:
+      213: 9095089552787803634
+    second: fx_rootspike_emerge_n_12
+  - first:
+      213: -7556837910550650352
+    second: fx_rootspike_emerge_n_13
+  - first:
+      213: -5871257749830036853
+    second: fx_rootspike_emerge_n_14
+  - first:
+      213: -2463781068869025030
+    second: fx_rootspike_emerge_n_15
+  - first:
+      213: 1091577269287799273
+    second: fx_rootspike_emerge_n_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 33
+        width: 29
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 925188c329508caf0800000000000000
+      internalID: -376044443246521047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_1
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 33
+        width: 30
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86b22a88f00b6f0d0800000000000000
+      internalID: -3389328088786392216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_2
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 21
+        width: 101
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf898e5272114200800000000000000
+      internalID: 162431343983693739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_3
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 33
+        width: 29
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aec779da4746f6710800000000000000
+      internalID: 1688678837578595562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_4
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 29
+        width: 28
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c305e729c22d8a9a0800000000000000
+      internalID: -6221491796334194628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_5
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 29
+        width: 28
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4afe2fe7a3ce9ed40800000000000000
+      internalID: 5614278146476142500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_6
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 21
+        width: 89
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c206da8c6692193d0800000000000000
+      internalID: -3201732338653503444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_7
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 29
+        width: 28
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26a6fd5823fc55fa0800000000000000
+      internalID: -5812511928150431134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_8
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 29
+        width: 28
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c947872b67e5bfd0800000000000000
+      internalID: -2326699185056298555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_9
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 24
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4374fc8ff063a1050800000000000000
+      internalID: 5771985314655455028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_10
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 24
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8ff07e3e47053c50800000000000000
+      internalID: 6644224857891471246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_11
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 21
+        width: 95
+        height: 267
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecd658291085ed8e0800000000000000
+      internalID: -1666798048304075314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_12
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 24
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd884aa2cf383e70800000000000000
+      internalID: 9095089552787803634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_13
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 24
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0126c6c45f7b02790800000000000000
+      internalID: -7556837910550650352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_14
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 21
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b821f9c0f2a158ea0800000000000000
+      internalID: -5871257749830036853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_15
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 21
+        width: 94
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af2cab9eb24eecdd0800000000000000
+      internalID: -2463781068869025030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fx_rootspike_emerge_n_16
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 21
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e94ac43ebf062f00800000000000000
+      internalID: 1091577269287799273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fx_rootspike_emerge_n_0: -376044443246521047
+      fx_rootspike_emerge_n_1: -3389328088786392216
+      fx_rootspike_emerge_n_10: 6644224857891471246
+      fx_rootspike_emerge_n_11: -1666798048304075314
+      fx_rootspike_emerge_n_12: 9095089552787803634
+      fx_rootspike_emerge_n_13: -7556837910550650352
+      fx_rootspike_emerge_n_14: -5871257749830036853
+      fx_rootspike_emerge_n_15: -2463781068869025030
+      fx_rootspike_emerge_n_16: 1091577269287799273
+      fx_rootspike_emerge_n_2: 162431343983693739
+      fx_rootspike_emerge_n_3: 1688678837578595562
+      fx_rootspike_emerge_n_4: -6221491796334194628
+      fx_rootspike_emerge_n_5: 5614278146476142500
+      fx_rootspike_emerge_n_6: -3201732338653503444
+      fx_rootspike_emerge_n_7: -5812511928150431134
+      fx_rootspike_emerge_n_8: -2326699185056298555
+      fx_rootspike_emerge_n_9: 5771985314655455028
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

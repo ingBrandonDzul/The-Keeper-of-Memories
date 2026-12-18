@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 650756e096cfdfb4baf6c717736d4b63, type: 3}
+  m_Name: quest_restless_roots
+  m_EditorClassIdentifier: Assembly-CSharp::KeeperOfMemories.Quests.QuestSO
+  questId: quest_restless_roots
+  title: "Ra\xEDces Inquietas"
+  description: "El anciano Tob\xEDas pide que acabes con los Root Stalkers que acechan el camino del bosque."
+  giverName: "Tob\xEDas, el Anciano"
+  objective: 1
+  targetId: root_stalker
+  requiredAmount: 5
+  consumeOnTurnIn: 0
+  offerLines:
+  - "Las ra\xEDces del bosque se levantan y caminan. Se llevaron a mi nieto cuando fue a por le\xF1a."
+  - "Dicen que el Devorador les dio hambre de recuerdos. Acaba con cinco de esas cosas, Guardi\xE1n."
+  progressLines:
+  - 'Llevas {progress}. Se esconden bajo tierra: espera a que asomen las astas.'
+  completeLines:
+  - El camino vuelve a estar en silencio. Gracias, muchacho.
+  - "Este sello era de la orden de los Guardianes. Te dejar\xE1 llevar un amuleto m\xE1s."
+  rewardCoins: 150
+  rewardCharm: {fileID: 0}
+  rewardWeapon: {fileID: 0}
+  rewardCharmSlots: 1
+  rewardPotionCapacity: 0
+  rewardScore: 500

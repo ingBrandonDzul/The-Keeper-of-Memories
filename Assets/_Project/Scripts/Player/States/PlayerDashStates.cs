@@ -32,7 +32,7 @@ namespace KeeperOfMemories.Player
         protected override void OnFixedTick()
         {
             float t = Mathf.Clamp01((float)TicksInState / _durationTicks);
-            float speed = Player.Dash.backdashSpeed * (1f - t * t);
+            float speed = Player.Dash.backdashSpeed * Player.DashDistanceMultiplier * (1f - t * t);
             Player.SetVelocity(_direction * speed, Player.ComputeVerticalVelocity(false));
 
             if (TicksInState >= _durationTicks) Player.ChangeToGroundedOrAirborne();
@@ -61,7 +61,7 @@ namespace KeeperOfMemories.Player
 
         protected override void OnFixedTick()
         {
-            Player.SetVelocity(_direction * Player.Dash.airDashSpeed, 0f);
+            Player.SetVelocity(_direction * Player.Dash.airDashSpeed * Player.DashDistanceMultiplier, 0f);
 
             if (TicksInState < _durationTicks) return;
 

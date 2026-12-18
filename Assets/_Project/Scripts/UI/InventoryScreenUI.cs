@@ -1,6 +1,7 @@
 using System;
 using KeeperOfMemories.Audio;
 using KeeperOfMemories.Core;
+using KeeperOfMemories.Equipment;
 using KeeperOfMemories.Gameplay;
 using KeeperOfMemories.Memories;
 using KeeperOfMemories.Player;
@@ -106,7 +107,7 @@ namespace KeeperOfMemories.UI
         }
 
         private static bool CanOpen() =>
-            !TimeScaleController.IsPaused && !SceneFlow.IsTransitioning && !GameOverScreenUI.IsOpen &&
+            !TimeScaleController.IsPaused && !SceneFlow.IsTransitioning && !GameOverScreenUI.IsOpen && !MinimapUI.BlocksPause &&
             PlayerEvents.PlayerTransform != null;
 
         private void Open()
@@ -145,7 +146,15 @@ namespace KeeperOfMemories.UI
 
         private void Use()
         {
-            if (_selected >= slots.Length || slots[_selected].entry != InventoryEntry.Potion) return;
+            if (_selected >= slots.Length) return;
+            if (slots[_selected].entry == InventoryEntry.Sword)
+            {
+                // Equipo: armas, amuletos, diario de misiones y materiales (sigue en pausa).
+                Close();
+                EquipmentMenuUI.Open();
+                return;
+            }
+            if (slots[_selected].entry != InventoryEntry.Potion) return;
             Transform player = PlayerEvents.PlayerTransform;
             var potions = player != null ? player.GetComponent<PlayerPotionUser>() : null;
             Close(); // primero se quita la pausa: beber necesita el tiempo en marcha
@@ -178,7 +187,7 @@ namespace KeeperOfMemories.UI
             if (actionText != null)
                 actionText.text = current.entry == InventoryEntry.Potion
                     ? (PlayerProgress.Potions > 0 ? "Confirmar ▸ beber" : "Sin pociones")
-                    : string.Empty;
+                    : current.entry == InventoryEntry.Sword ? "Confirmar ▸ equipo y amuletos" : string.Empty;
             if (footerText != null)
                 footerText.text = $"Monedas {PlayerProgress.Coins}   ·   Puntaje {ScoreManager.Score:000000}   ·   " +
                                   "Flechas mover · Tab cerrar";
@@ -245,8 +254,12 @@ namespace KeeperOfMemories.UI
                             ? $"{MemoryManager.Instance.RecoveredRequiredCount}/{MemoryManager.Instance.RequiredCount} recuperados"
                             : string.Empty);
                 case InventoryEntry.Sword:
-                    return ("Espada Espectral", "Combo de tres golpes con J / clic izquierdo (X). También ataca en el aire.",
-                        $"Daño x{PlayerProgress.DamageMultiplier:0.00} · vel. x{PlayerProgress.AttackSpeedMultiplier:0.00}");
+                    WeaponSO weapon = WeaponSystem.Equipped;
+                    int level = WeaponSystem.GetUpgradeLevel(weapon);
+                    return (level > 0 ? $"{weapon.DisplayName} +{level}" : weapon.DisplayName,
+                        "Combo de tres golpes con J / clic izquierdo (X). También ataca en el aire. C cambia de arma; " +
+                        $"confirmar abre el equipo (amuletos {CharmManager.UsedSlots}/{CharmManager.Slots}).",
+                        weapon.StatSummary(level));
                 default:
                     return ("Arco del Guardián",
                         "Dispara la Flecha de Luz con I / clic derecho (B). Arriba o abajo inclina el tiro 30°. " +

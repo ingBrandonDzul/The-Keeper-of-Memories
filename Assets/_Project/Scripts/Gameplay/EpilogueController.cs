@@ -4,14 +4,18 @@ using KeeperOfMemories.Audio;
 using KeeperOfMemories.Core;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 namespace KeeperOfMemories.Gameplay
 {
     /// <summary>
-    /// Epílogo en el Árbol de los Susurros: el Guardián camina hasta el árbol al amanecer, el Eco de Ella
-    /// aparece, él comprende que ella murió hace años, lo acepta y cumple la promesa bajo el árbol.
-    /// El eco se disuelve en motas doradas, caen las hojas y siguen los créditos.
+    /// Epílogo en el Árbol de los Susurros, con dos finales (<see cref="EndingConditions"/>):
+    /// · Final Normal: el Devorador cayó, el Guardián recupera su nombre y mira el castillo liberado a lo
+    ///   lejos. Ella no aparece: la promesa queda pendiente.
+    /// · Final Verdadero (4 recuerdos + 2 misiones de aldeanos): amanecer extendido bajo el árbol. El Eco de
+    ///   Ella aparece, él comprende que ella murió hace años, lo acepta y cumple la promesa. El eco se disuelve
+    ///   en motas doradas y se desbloquea el Emblema del Alba (se ve en el menú principal).
     /// </summary>
     public class EpilogueController : MonoBehaviour
     {
@@ -26,7 +30,7 @@ namespace KeeperOfMemories.Gameplay
             public AudioClip voice;
         }
 
-        public enum BeatAction { None, EchoAppears, KneelAtTree, EchoFades }
+        public enum BeatAction { None, EchoAppears, KneelAtTree, EchoFades, LookAtCastle, Dawn }
 
         [SerializeField] private Transform keeper;
         [SerializeField] private Animator keeperAnimator;
@@ -40,19 +44,37 @@ namespace KeeperOfMemories.Gameplay
         [SerializeField] private TMP_Text speakerText;
         [SerializeField] private TMP_Text bodyText;
         [SerializeField] private Button skipButton;
+        [Tooltip("Final Verdadero.")]
         [SerializeField] private Beat[] beats = Array.Empty<Beat>();
+        [Tooltip("Final Normal.")]
+        [SerializeField] private Beat[] normalBeats = Array.Empty<Beat>();
+
+        [Header("Finales")]
+        [SerializeField] private SpriteRenderer castleSilhouette;
+        [SerializeField] private Light2D dawnLight;
+        [SerializeField] private Color dawnColor = new Color(1f, 0.82f, 0.62f, 1f);
+        [SerializeField, Min(0f)] private float dawnIntensity = 1.25f;
+        [SerializeField] private CanvasGroup endingBanner;
+        [SerializeField] private TMP_Text endingBannerText;
+        [Tooltip("Forzar un final desde el editor: 0 = según el progreso, 1 = normal, 2 = verdadero.")]
+        [SerializeField, Range(0, 2)] private int debugForceEnding;
         [SerializeField, Min(1f)] private float charactersPerSecond = 28f;
         [SerializeField, Min(0.2f)] private float holdPerLine = 2.4f;
 
         private static readonly int StateHash = Animator.StringToHash("State");
         private static readonly int GroundedHash = Animator.StringToHash("Grounded");
         private bool _leaving;
+        private bool _trueEnding;
 
         private void Awake()
         {
             if (skipButton != null) skipButton.onClick.AddListener(Leave);
             SetEchoAlpha(0f);
             if (textGroup != null) textGroup.alpha = 0f;
+            if (endingBanner != null) endingBanner.alpha = 0f;
+            _trueEnding = debugForceEnding == 0 ? EndingConditions.TrueEndingUnlocked : debugForceEnding == 2;
+            if (castleSilhouette != null)
+                castleSilhouette.color = new Color(castleSilhouette.color.r, castleSilhouette.color.g, castleSilhouette.color.b, 0f);
         }
 
         private void Start()
@@ -79,7 +101,8 @@ namespace KeeperOfMemories.Gameplay
             yield return new WaitForSeconds(0.8f);
 
             if (textGroup != null) yield return FadeGroup(textGroup, 0f, 1f, 0.6f);
-            foreach (Beat beat in beats)
+            Beat[] script = _trueEnding || normalBeats == null || normalBeats.Length == 0 ? beats : normalBeats;
+            foreach (Beat beat in script)
             {
                 if (_leaving) yield break;
                 yield return DoAction(beat.action);
@@ -87,7 +110,8 @@ namespace KeeperOfMemories.Gameplay
             }
             AudioManager.StopVoice();
             if (textGroup != null) yield return FadeGroup(textGroup, 1f, 0f, 1f);
-            yield return new WaitForSeconds(2.5f);
+            yield return ShowEndingBanner();
+            yield return new WaitForSeconds(1.5f);
             Leave();
         }
 
@@ -105,6 +129,35 @@ namespace KeeperOfMemories.Gameplay
                 case BeatAction.KneelAtTree:
                     AudioManager.PlaySfx(Sfx.Purify, 0.8f, 0.9f);
                     if (tree != null) SpriteFx.Burst((Vector2)tree.position + Vector2.up * 4f, new Color(0.91f, 0.77f, 0.41f), 30, 2.5f, 2f, -0.4f);
+                    break;
+                case BeatAction.LookAtCastle:
+                    // Se gira hacia el castillo liberado, que asoma en el horizonte sin la niebla de tinta.
+                    if (keeper != null) keeper.localScale = new Vector3(-Mathf.Abs(keeper.localScale.x), keeper.localScale.y, keeper.localScale.z);
+                    for (float t = 0f; t < 2.5f; t += Time.deltaTime)
+                    {
+                        if (castleSilhouette != null)
+                            castleSilhouette.color = new Color(castleSilhouette.color.r, castleSilhouette.color.g, castleSilhouette.color.b, t / 2.5f);
+                        yield return null;
+                    }
+                    break;
+                case BeatAction.Dawn:
+                    // Amanecer extendido: la luz global se calienta y sube.
+                    AudioManager.PlaySfx(Sfx.Purify, 0.6f, 0.7f);
+                    if (dawnLight != null)
+                    {
+                        Color c0 = dawnLight.color;
+                        float i0 = dawnLight.intensity;
+                        for (float t = 0f; t < 4f; t += Time.deltaTime)
+                        {
+                            float k = Mathf.SmoothStep(0f, 1f, t / 4f);
+                            dawnLight.color = Color.Lerp(c0, dawnColor, k);
+                            dawnLight.intensity = Mathf.Lerp(i0, dawnIntensity, k);
+                            if (tree != null && UnityEngine.Random.value < 0.2f)
+                                SpriteFx.Burst((Vector2)tree.position + new Vector2(UnityEngine.Random.Range(-3f, 3f), UnityEngine.Random.Range(3f, 6f)),
+                                               new Color(1f, 0.85f, 0.55f), 1, 0.6f, 2.5f, -0.3f);
+                            yield return null;
+                        }
+                    }
                     break;
                 case BeatAction.EchoFades:
                     AudioManager.PlaySfx(Sfx.SealOpen, 0.7f, 1.2f);
@@ -151,6 +204,23 @@ namespace KeeperOfMemories.Gameplay
             if (skipped) AudioManager.StopVoice(false);
         }
 
+        private IEnumerator ShowEndingBanner()
+        {
+            EndingConditions.RecordEnding(_trueEnding);
+            if (endingBanner == null) yield break;
+            if (endingBannerText != null)
+            {
+                endingBannerText.text = _trueEnding
+                    ? "FINAL VERDADERO\n<size=60%>La promesa bajo el Árbol de los Susurros · Emblema del Alba desbloqueado</size>"
+                    : $"FINAL\n<size=60%>El castillo es libre, pero la promesa sigue esperando · {EndingConditions.ProgressLine}</size>";
+            }
+            if (_trueEnding) AudioManager.PlaySfx(Sfx.SealOpen, 0.8f, 1.1f);
+            yield return FadeGroup(endingBanner, 0f, 1f, 1.2f);
+            float until = Time.time + 4.5f;
+            while (Time.time < until && !UIInput.ConfirmPressedThisFrame() && !_leaving) yield return null;
+            yield return FadeGroup(endingBanner, 1f, 0f, 1f);
+        }
+
         private void SetKeeperState(int state)
         {
             if (keeperAnimator == null || keeperAnimator.runtimeAnimatorController == null) return;
@@ -179,6 +249,8 @@ namespace KeeperOfMemories.Gameplay
         {
             if (_leaving) return;
             _leaving = true;
+            // Saltar el epílogo también cuenta: el emblema no se pierde por pulsar OMITIR.
+            EndingConditions.RecordEnding(_trueEnding);
             AudioManager.StopVoice();
             SceneFlow.Load(SceneNames.Credits, 2f, 1.2f);
         }

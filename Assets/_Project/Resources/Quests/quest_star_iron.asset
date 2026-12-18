@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 650756e096cfdfb4baf6c717736d4b63, type: 3}
+  m_Name: quest_star_iron
+  m_EditorClassIdentifier: Assembly-CSharp::KeeperOfMemories.Quests.QuestSO
+  questId: quest_star_iron
+  title: Hierro Estelar para el Herrero
+  description: Bram, el Herrero, necesita Hierro Estelar del bosque para volver a encender su fragua.
+  giverName: Bram, el Herrero
+  objective: 0
+  targetId: star_iron
+  requiredAmount: 3
+  consumeOnTurnIn: 1
+  offerLines:
+  - "La fragua lleva a\xF1os fr\xEDa. Sin Hierro Estelar no puedo templar nada que aguante a esas bestias."
+  - "En el bosque hay rocas ca\xEDdas del cielo, con cristales azules. Tr\xE1eme tres trozos."
+  - "Y a cambio te forjar\xE9 algo que la Espada del Juramento envidiar\xE1."
+  progressLines:
+  - "Llevas {progress}. Tres trozos, Guardi\xE1n: el bosque los esconde junto a las ra\xEDces."
+  completeLines:
+  - "\xA1Por las barbas de mi padre! Escucha c\xF3mo canta el metal."
+  - "Con esto forj\xE9 un par de dagas de plata para la guardia que nunca volvi\xF3. Ahora son tuyas."
+  rewardCoins: 80
+  rewardCharm: {fileID: 0}
+  rewardWeapon: {fileID: 11400000, guid: 25f8e0bae6ae97d4cb8a82d226946fd2, type: 2}
+  rewardCharmSlots: 0
+  rewardPotionCapacity: 0
+  rewardScore: 350
