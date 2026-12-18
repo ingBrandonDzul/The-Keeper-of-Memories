@@ -11,10 +11,15 @@ namespace KeeperOfMemories.Core
     public class ParallaxLayer : MonoBehaviour
     {
         [SerializeField] private Transform cameraTransform;
-        [Tooltip("bg_far 0,9 · bg_mid 0,6 · bg_near 0,3 · fg −0,2")]
+        [Tooltip("bg_far 0,9 · bg_mid 0,6 · bg_near 0,3 · fg −0,25")]
         [SerializeField] private Vector2 factor = new Vector2(0.9f, 1f);
         [SerializeField] private bool pixelSnap = true;
         [SerializeField, Min(1)] private int pixelsPerUnit = 32;
+        [Tooltip("Usa una posición de cámara fija como origen en lugar de la que tenga la cámara al empezar. Las piezas " +
+                 "repartidas por todo el nivel (KeeperGameBuilder.OpenWorld) la necesitan: si no, se desplazarían según el " +
+                 "punto de llegada (portal, vela o inicio).")]
+        [SerializeField] private bool useReferenceCamera;
+        [SerializeField] private Vector2 referenceCameraPosition;
 
         private Vector3 _startPosition;
         private Vector3 _cameraStart;
@@ -25,7 +30,9 @@ namespace KeeperOfMemories.Core
             if (cameraTransform == null && Camera.main != null) cameraTransform = Camera.main.transform;
             if (cameraTransform == null) return;
             _startPosition = transform.position;
-            _cameraStart = cameraTransform.position;
+            _cameraStart = useReferenceCamera
+                ? new Vector3(referenceCameraPosition.x, referenceCameraPosition.y, cameraTransform.position.z)
+                : cameraTransform.position;
             _ready = true;
         }
 

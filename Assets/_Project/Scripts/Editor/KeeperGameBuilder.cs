@@ -150,6 +150,7 @@ namespace KeeperOfMemories.EditorTools
             ExpandCastleLabyrinth();
             BuildLevel2();
             BuildLevel3();
+            BuildOpenWorld(); // OpenWorld · Fase 1: cámara, zonas de cámara y parallax de 4 capas
             BuildEpilogue();
             BuildMainMenu();
             BuildIntroStory();

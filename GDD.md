@@ -235,6 +235,7 @@ Para diseñar niveles: un hueco que se cruza con salto a máxima velocidad mide 
 | Misiones | done | MVP | Recoger, derrotar y entregar; 4 misiones de Oakhaven | [Quests/](Assets/_Project/Scripts/Quests/) |
 | Habitantes y servicios | done | MVP | Herrero (forja), Herbolaria (pociones), aldeanos con misiones; menú de elecciones | [NPCInteractable](Assets/_Project/Scripts/Gameplay/NPCInteractable.cs), [ChoiceMenuUI](Assets/_Project/Scripts/UI/ChoiceMenuUI.cs), [EquipmentMenuUI](Assets/_Project/Scripts/UI/EquipmentMenuUI.cs) |
 | Cofres y materiales | done | MVP | Cofres que recuerdan si se abrieron; Hierro Estelar, Flor de Luna, Relicario | [EquipmentChest](Assets/_Project/Scripts/Gameplay/EquipmentChest.cs), [MaterialBag](Assets/_Project/Scripts/Gameplay/MaterialBag.cs), [QuestItemPickup](Assets/_Project/Scripts/Gameplay/QuestItemPickup.cs) |
+| Cámara y parallax OpenWorld | in progress | MVP | Fase 1 de la expansión OpenWorld: cámara con más aire (desfase 2,5), adelanto horizontal de 2,5 u, mirada al caer y con Arriba/Abajo; `CameraZone` encuadra las arenas de los jefes de zona; parallax de 4 capas (lejana 0,9, media 0,6, cercana 0,3 con franja de base y primer plano −0,25 casi negro, translúcido y pegado al borde); el Santuario ya no tiene la cámara fija en vertical | [CameraFollow2D](Assets/_Project/Scripts/Core/CameraFollow2D.cs), [CameraZone](Assets/_Project/Scripts/Core/CameraZone.cs), [OpenWorld](Assets/_Project/Scripts/Editor/KeeperGameBuilder.OpenWorld.cs) |
 
 ## Build del proyecto final (Graficación, 2026)
 
@@ -281,6 +282,7 @@ Transformaciones visibles: **traslación** (plataformas oscuras, libros flotante
 | D-014 | 2026-12-13 | Descansar en una vela es gratis y rellena las pociones; desaparece la tienda de la vela | Mantener la venta por 30 monedas | Las velas son ahora el punto de guardado; las monedas se gastan en la Aldea | RestCandle, economía |
 | D-015 | 2026-12-13 | Salas del mapa como triggers en la escena, catalogadas por el constructor en un ScriptableObject | Mapa dibujado a mano | El mapa no se desincroniza nunca de la geometría al regenerar escenas (D-008) | MapSystem, Editor |
 | D-016 | 2026-12-13 | El final verdadero pide 4 recuerdos y 2 misiones completadas | Solo recuerdos; 100 % de mapa | Premia explorar y ayudar a la Aldea sin exigir completarlo todo | Epílogo |
+| D-017 | 2026-12-17 | La expansión OpenWorld se añade con pasadas del constructor que reabren las escenas y crean su propio raíz (`--- OpenWorld ---`), sin tocar la geometría ni los IDs | Reescribir `BuildVillage`/`BuildForest`; editar escenas a mano | Cada fase se puede repetir y deshacer sin romper la generación automática (D-008) ni las partidas guardadas | Editor, niveles |
 
 ## Open questions
 
@@ -313,3 +315,5 @@ Transformaciones visibles: **traslación** (plataformas oscuras, libros flotante
 **0.8 (2026-12-12):** personajes renderizados a 3× de detalle con contorno más grueso; el Guardián usa arco y Flecha de Luz (antes Pluma de Luz) con aljaba y arco a la espalda; pociones que se guardan y animación de beber; monedas y tienda en las velas; pantalla de inventario; HUD de vida con retrato y marcas.
 
 **1.0 (2026-12-13):** profundidad Metroidvania para Steam. Guardado en disco con CONTINUAR en el menú; velas de descanso que curan, rellenan pociones y guardan. Minimapa con % de exploración y mapa completo (M). Dos jefes de zona renderizados en Blender con normal maps: Guardián de Raíces (Bosque) y Autómata Perjuro (Scriptorium), con arenas de rejas y barra de jefe grande. Bosque, Nivel 1 y Nivel 2 rediseñados como laberintos: cavernas, galerías altas, criptas, muros secretos, rejas con palanca, cortinas de tinta y sellos de Resonancia. Final normal y final verdadero con Emblema del Alba.
+
+**1.1 (2026-12-17):** expansión OpenWorld, Fase 1. Cámara con más espacio sobre el Guardián, adelanto horizontal mayor, mirada vertical (al caer y manteniendo Arriba/Abajo quieto) y zonas de cámara que encuadran las arenas del Guardián de Raíces y del Autómata Perjuro. Parallax de 4 capas en la Aldea, el Bosque y los tres niveles del castillo: siluetas medias y cercanas con franjas de base y un primer plano oscuro que asoma por el borde de la pantalla (y por arriba en el Bosque). La cámara del Santuario puede subir 1 u. Menú `OpenWorld: cámara y parallax (solo esta pasada)`.
